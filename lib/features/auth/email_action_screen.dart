@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../../core/router/recovery_return.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/password_field.dart';
@@ -9,15 +11,22 @@ import '../../l10n/app_localizations.dart';
 import 'auth_error_message.dart';
 import 'auth_provider.dart';
 
+final nativeRecoveryLauncherProvider = Provider<Future<bool> Function(Uri)>(
+  (_) =>
+      (uri) => launchUrl(uri, webOnlyWindowName: '_self'),
+);
+
 class EmailActionScreen extends ConsumerStatefulWidget {
   const EmailActionScreen({
     required this.mode,
     required this.actionCode,
+    this.continueUrl,
     super.key,
   });
 
   final String? mode;
   final String? actionCode;
+  final String? continueUrl;
 
   @override
   ConsumerState<EmailActionScreen> createState() => _EmailActionScreenState();
@@ -33,6 +42,19 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
   bool _checking = true;
   bool _saving = false;
   bool _completed = false;
+  bool _openingApp = false;
+
+  Future<void> _openApp() async {
+    setState(() => _openingApp = true);
+    try {
+      // Start directly from the click to preserve the browser's user gesture.
+      await ref.read(nativeRecoveryLauncherProvider)(RecoveryReturn.loginUri);
+    } catch (_) {
+      // Browsers cannot reliably detect installation. Keep fallback visible.
+    } finally {
+      if (mounted) setState(() => _openingApp = false);
+    }
+  }
 
   @override
   void initState() {
@@ -160,10 +182,24 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
             textAlign: TextAlign.center,
           ),
           AppSpacing.gapLg,
-          FilledButton(
-            onPressed: () => context.go('/login'),
-            child: Text(l10n.backToLogin),
-          ),
+          if (widget.mode == 'resetPassword' &&
+              RecoveryReturn.targetFromContinueUrl(widget.continueUrl) !=
+                  null) ...[
+            FilledButton(
+              onPressed: _openingApp ? null : _openApp,
+              child: Text(l10n.openNativeApp),
+            ),
+            AppSpacing.gapMd,
+            Text(l10n.nativeAppReturnHint, textAlign: TextAlign.center),
+            TextButton(
+              onPressed: () => context.go('/login'),
+              child: Text(l10n.loginInBrowser),
+            ),
+          ] else
+            FilledButton(
+              onPressed: () => context.go('/login'),
+              child: Text(l10n.backToLogin),
+            ),
         ],
       );
     }

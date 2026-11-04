@@ -75,6 +75,7 @@ final GoRouter appRouter = GoRouter(
           child: EmailActionScreen(
             mode: state.uri.queryParameters['mode'],
             actionCode: state.uri.queryParameters['oobCode'],
+            continueUrl: state.uri.queryParameters['continueUrl'],
           ),
         );
       },

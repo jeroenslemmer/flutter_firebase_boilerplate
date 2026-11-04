@@ -669,6 +669,24 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Deze link is ongeldig of verlopen. Vraag een nieuwe e-mail aan in de app.'**
   String get invalidEmailActionLink;
+
+  /// Knop op de geslaagde herstelpagina om de native app te openen.
+  ///
+  /// In nl, this message translates to:
+  /// **'Open de app'**
+  String get openNativeApp;
+
+  /// Fallback wanneer de native app niet opent na wachtwoordherstel.
+  ///
+  /// In nl, this message translates to:
+  /// **'Opent de app op dit apparaat. Lukt dat niet? Open de app handmatig of log hieronder in via de browser.'**
+  String get nativeAppReturnHint;
+
+  /// Alternatief voor native terugkeer: inloggen in de webapp.
+  ///
+  /// In nl, this message translates to:
+  /// **'Inloggen in de browser'**
+  String get loginInBrowser;
 }
 
 class _AppLocalizationsDelegate

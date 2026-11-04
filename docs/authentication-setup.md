@@ -90,6 +90,13 @@ app-links zijn niet nodig. Na verificatie keer je terug naar de app en kies je
 configuratie komt uit de app; `apiKey` uit de URL wordt niet gebruikt.
 Een eventuele `continueUrl` wordt niet automatisch geopend.
 
+Nieuwe native aanvragen voor wachtwoordherstel geven nu een gecontroleerde
+platformmarkering mee. Na geslaagd herstel biedt de nieuwe handler **Open de
+app** met een vaste retourlink. Installatie van de nieuwe native builds en
+deployment van de nieuwe webhandler zijn hiervoor vereist. Zie
+[native terugkeer na wachtwoordherstel](native-password-recovery-return.md).
+Verificatiemails en bestaande mails zonder markering behouden de web-inlogknop.
+
 Ingebruikname voor dit project:
 
 1. Bouw met `flutter build web` en deploy met `firebase deploy --only hosting`.

@@ -335,4 +335,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get invalidEmailActionLink =>
       'This link is invalid or expired. Request a new email in the app.';
+
+  @override
+  String get openNativeApp => 'Open the app';
+
+  @override
+  String get nativeAppReturnHint =>
+      'Opens the app on this device. If it does not open, open it manually or sign in below in the browser.';
+
+  @override
+  String get loginInBrowser => 'Sign in in the browser';
 }

@@ -2,6 +2,8 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../models/app_user.dart';
+import '../router/recovery_return.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthService {
   static const _googleWebClientId =
@@ -59,7 +61,20 @@ class AuthService {
     required String languageCode,
   }) async {
     await _auth.setLanguageCode(languageCode);
-    await _auth.sendPasswordResetEmail(email: email);
+    final target = RecoveryReturn.currentTarget;
+    final prefs = target == null ? null : await SharedPreferences.getInstance();
+    await _auth.sendPasswordResetEmail(
+      email: email,
+      actionCodeSettings: target == null
+          ? null
+          : ActionCodeSettings(
+              url: RecoveryReturn.continueUri(target).toString(),
+              handleCodeInApp: false,
+            ),
+    );
+    if (prefs != null) {
+      await RecoveryReturn.rememberRequest(prefs, _auth.currentUser?.uid);
+    }
   }
 
   Future<String> verifyPasswordResetCode(String code) {

@@ -31,6 +31,14 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
+			<key>CFBundleURLName</key>
+			<string>Password recovery return</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>baseapp-f5a6e</string>
+			</array>
+		</dict>
+		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>com.googleusercontent.apps.208926840684-l4aacndb2dup0jkkoq2962hfi9ibtlkv</string>

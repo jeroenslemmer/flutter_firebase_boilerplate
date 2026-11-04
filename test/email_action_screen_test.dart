@@ -6,21 +6,32 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/email_action_screen.dart';
 import 'package:flutter_firebase_boilerplate/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_firebase_boilerplate/core/router/recovery_return.dart';
 
 void main() {
   Future<void> showAction(
     WidgetTester tester,
     FakeActionController controller,
-    String mode,
-  ) async {
+    String mode, {
+    String? continueUrl,
+    Future<bool> Function(Uri)? launcher,
+  }) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authControllerProvider.overrideWithValue(controller)],
+        overrides: [
+          authControllerProvider.overrideWithValue(controller),
+          if (launcher != null)
+            nativeRecoveryLauncherProvider.overrideWithValue(launcher),
+        ],
         child: MaterialApp(
           locale: const Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: EmailActionScreen(mode: mode, actionCode: 'test-code'),
+          home: EmailActionScreen(
+            mode: mode,
+            actionCode: 'test-code',
+            continueUrl: continueUrl,
+          ),
         ),
       ),
     );
@@ -86,6 +97,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.reset, ['test-code', 'new-password']);
     expect(find.text(l10n.passwordChanged), findsOneWidget);
+  });
+
+  testWidgets('offers native return only after reset; keeps browser fallback', (
+    tester,
+  ) async {
+    Uri? launched;
+    await showAction(
+      tester,
+      FakeActionController(),
+      'resetPassword',
+      continueUrl: RecoveryReturn.continueUri('ios').toString(),
+      launcher: (uri) async {
+        launched = uri;
+        throw Exception('App unavailable');
+      },
+    );
+    expect(find.text('Open the app'), findsNothing);
+    await tester.enterText(find.byType(TextFormField).at(0), 'new-password');
+    await tester.enterText(find.byType(TextFormField).at(1), 'new-password');
+    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+    await tester.ensureVisible(find.text(l10n.savePassword));
+    await tester.tap(find.text(l10n.savePassword));
+    await tester.pumpAndSettle();
+    expect(find.text('Open the app'), findsOneWidget);
+    expect(find.text('Sign in in the browser'), findsOneWidget);
+    await tester.tap(find.text('Open the app'));
+    await tester.pumpAndSettle();
+    expect(launched, RecoveryReturn.loginUri);
+    expect(find.text(l10n.nativeAppReturnHint), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Sign in in the browser'), findsOneWidget);
+  });
+
+  testWidgets('verification never offers native password recovery return', (
+    tester,
+  ) async {
+    await showAction(
+      tester,
+      FakeActionController(),
+      'verifyEmail',
+      continueUrl: RecoveryReturn.continueUri('android').toString(),
+    );
+    expect(find.text('Open the app'), findsNothing);
+    expect(find.text('Back to login'), findsOneWidget);
   });
 
   for (final mode in [null, 'signIn', 'unknown', 'verifyEmail']) {

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:app_links/app_links.dart';
 
 import 'core/firebase/firebase_service.dart';
 import 'core/router/app_router.dart';
 import 'core/router/url_strategy.dart';
+import 'core/router/recovery_return.dart';
+import 'core/router/native_recovery_listener.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/user_profile_provider.dart';
 import 'l10n/app_localizations.dart';
@@ -18,6 +21,7 @@ import 'core/preferences/preferences_provider.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureUrlStrategy();
+  final nativeLinks = RecoveryReturn.currentTarget == null ? null : AppLinks();
 
   await FirebaseService.init();
 
@@ -29,7 +33,15 @@ void main() async {
 
   await container.read(deviceSettingsControllerProvider).loadSettings();
 
-  runApp(UncontrolledProviderScope(container: container, child: const MyApp()));
+  Widget app = const MyApp();
+  if (nativeLinks != null) {
+    app = NativeRecoveryListener(
+      links: nativeLinks,
+      preferences: prefs,
+      child: app,
+    );
+  }
+  runApp(UncontrolledProviderScope(container: container, child: app));
 }
 
 class MyApp extends ConsumerWidget {
