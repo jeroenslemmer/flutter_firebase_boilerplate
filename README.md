@@ -2,6 +2,13 @@
 
 A new Flutter project.
 
+## Werk hervatten
+
+Zeg tegen Codex **“Pak de draad op”**. De actuele overdracht staat in
+[voortgang en volgende stap](docs/voortgang.md). Codex controleert die tegen de
+repository, geeft een korte terugblik en hervat de afgesproken stap.
+De vaste werk- en overdrachtsafspraken staan in [AGENTS.md](AGENTS.md).
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.
