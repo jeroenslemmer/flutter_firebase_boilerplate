@@ -117,7 +117,44 @@ Handmatige acceptatie, afzonderlijk op web, macOS, iOS en Android:
 
 Vervang domein en Firebase-project voor iedere afgeleide app.
 
-### Verificatiestatus 27 oktober 2026
+### Actuele herstelteststatus 4 november 2026
+
+Update 4 november: de live Firebase Console toont voor verificatie en herstel
+de gewenste `https://base-app-f5a6e.web.app/auth/action`. De gebruiker meldt dat
+de webflow goed lijkt te werken. Een herhaalde macOS-debugbuild en runtime zijn
+na Xcode-profielcontrole geslaagd; de gebruiker bevestigt ook succesvol
+wachtwoordherstel en opnieuw aanmelden in de macOS-app.
+
+Op 4 november zijn ook debugbuild en runtime op de iPhone 17 Pro-simulator en
+debugbuild, installatie en runtime op de Pixel 8-emulator geslaagd. De gebruiker
+bevestigt geslaagd Android-wachtwoordherstel na de hieronder beschreven
+emulatorherstart. iOS-herstelacceptatie en fysieke iOS-/Android-tests staan nog
+open. Dit bevestigt geen inboxbezorging; Gmail-spamonderzoek is geparkeerd.
+De knop **Terug naar inloggen**
+opent het web-inlogscherm; terugkeren naar de native app gebeurt nu handmatig.
+
+#### Wit scherm in Chrome op de Android-emulator
+
+Tijdens deze test bleef de gehoste herstelpagina wit in zowel de Gmail-
+browserweergave als Chrome. Logs toonden WebGL-fouten en overschreden grafische
+geheugenlimieten. Stop eerst de bestaande Pixel 8-emulator en start hem opnieuw:
+
+```sh
+"$HOME/Library/Android/sdk/emulator/emulator" -avd Pixel_8 -gpu host -feature -Vulkan -no-snapshot
+```
+
+Pas het SDK-pad en de AVD-naam aan voor je installatie. Dit wist geen appgegevens
+en verandert de blijvende AVD-configuratie niet. Na deze herstart bevestigde de
+gebruiker een werkende hersteltest. Bij een ander systeem kan een andere
+grafische modus nodig zijn; zie de
+[Android-handleiding](https://developer.android.com/studio/run/emulator-troubleshooting#cannot-open-webpage-correctly).
+Een tijdelijke opslagfout bij herinstallatie is met het opruimen van appcaches
+verholpen. Er is geen appcode gewijzigd of opnieuw naar Hosting gedeployed.
+
+### Historische verificatiestatus 27 oktober 2026
+
+Onderstaande resultaten en externe instellingen zijn een momentopname;
+de herstelteststatus hierboven is recenter.
 
 - `flutter analyze`: geslaagd; `flutter test`: 19 tests geslaagd.
 - Webrelease en Android debug-APK: gebouwd.
