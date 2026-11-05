@@ -7,15 +7,16 @@ app**. Eén klik opent de geïnstalleerde app op hetzelfde apparaat. De browser 
 het besturingssysteem kan hiervoor toestemming vragen; er is geen automatische
 sprong zonder klik.
 
-Bij aanvragen vanuit de webapp blijft **Terug naar inloggen** de webapp openen.
-Oude mails zonder markering houden ook deze bestaande webflow. De nieuwe knop
-geldt uitsluitend voor geslaagd wachtwoordherstel, niet voor e-mailverificatie.
+Bij mails zonder geldige platformmarkering blijft **Terug naar inloggen** de
+primaire knop voor de webapp. **Open de app** staat daar als tweede optie. Zo kan
+ook een oudere herstelmail na succes terugleiden naar een geïnstalleerde app.
+De optie verschijnt uitsluitend na geslaagd wachtwoordherstel.
 De daadwerkelijke retourlink is `baseapp-f5a6e://auth/login`: zonder account,
 wachtwoord, herstelcode of willekeurige retourbestemming.
 
 ## Als de app niet opent
 
-De succesmelding en **Inloggen in de browser** blijven beschikbaar. Open de
+De succesmelding en de knop voor inloggen in de browser blijven beschikbaar. Open de
 native app eventueel handmatig. De browser kan niet betrouwbaar vaststellen of
 de app geïnstalleerd is en een geweigerde systeemprompt is geen herstelprobleem.
 Dit mechanisme installeert geen app en heeft geen uitgestelde terugkeer na een
@@ -115,7 +116,8 @@ Voer op **macOS, iOS en Android** elk afzonderlijk uit:
    geen Firebase-sessie wist. Test Google-login opnieuw na de linkconfiguratie.
 
 Op **web**: aanvraag → nieuwe mail → wachtwoord wijzigen → **Terug naar
-inloggen**. Controleer ook oude mails, ongeldige/verlopen codes en NL/EN/FR.
+inloggen**. Controleer dat **Open de app** ook als tweede optie verschijnt.
+Controleer ook oude mails, ongeldige/verlopen codes en NL/EN/FR.
 Een al gebruikte herstelcode hoort bij opnieuw openen te worden geweigerd.
 
 De tests isoleren Firebase en de URL-launcher: ze bewijzen geen echte mailflow,

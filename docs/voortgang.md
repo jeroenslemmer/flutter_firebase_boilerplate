@@ -1,6 +1,6 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt: 4 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+Laatst bijgewerkt op 5 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
 
 ## Huidig doel
 
@@ -14,12 +14,14 @@ Vorige testronde gecommit als `b35b5d2` (`Document password recovery acceptance
 tests`). Bij aanvang stond alleen deze overdracht open. Alle huidige wijzigingen
 horen bij native terugkeer na wachtwoordherstel. Niet automatisch committen of
 losstaande functionaliteit starten. Implementatie en lokale checks zijn klaar
-voor één commit: `Add native app return after password recovery`.
+gecommit als `9efb984` (`Add native app return after password recovery`).
+De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
 
 ## Implementatie
 
 - Nieuwe native herstelmails geven een vaste HTTPS-platformmarkering via Firebase
-  ActionCodeSettings mee. Webmails en oude mails behouden de web-inlogknop.
+  ActionCodeSettings mee. Webmails en oude mails krijgen na geslaagd herstel
+  de web-inlogknop als eerste keuze en **Open de app** als tweede keuze.
 - Na geslaagd herstel opent **Open de app** uitsluitend
   `baseapp-f5a6e://auth/login`, zonder accountgegevens of herstelcode.
 - Schema geregistreerd naast Google Sign-In op macOS en iOS en via een apart
@@ -37,7 +39,8 @@ voor één commit: `Add native app return after password recovery`.
 - `flutter test`: alle 24 tests geslaagd, inclusief URL-validatie, lokale
   herstelmarkering en de terugkeerknop/browserfallback.
 - Vertaalcontrole: 98 teksten in 3 talen geldig.
-- Webrelease: geslaagd; nog niet gedeployed.
+- Webrelease: geslaagd; de live JavaScript bevat nu het native schema en
+  “Open de app” (na gebruikersdeployment gecontroleerd).
 - macOS-debugbuild: geslaagd; retourregistratie in de gebouwde plist gecontroleerd.
 - iOS-simulatorbuild: geslaagd; retourregistratie en pluginroutering in de
   gebouwde plist gecontroleerd. Geen fysieke build/apparaattest uitgevoerd.
@@ -72,7 +75,13 @@ voor één commit: `Add native app return after password recovery`.
 
 ## Volgende stap
 
-Commit deze implementatie als één functionele wijziging. Daarna nieuwe native
-builds installeren en de gehoste webhandler publiceren om met nieuwe echte
-herstelmails de native terugkeer te accepteren. Deployment is nog niet uitgevoerd.
+De gebruiker bevestigt dat de vaste retourlink vanuit Terminal en Chrome de
+macOS-app opent. De herstelpagina toonde na succes alleen de web-inlogknop.
+De handler biedt daarom **Open de app** ook bij ontbrekende of ongeldige
+platformmarkering, met web als primaire keuze. De precieze reden dat de markering
+bij deze mail niet tot de primaire appknop leidde, is nog niet vastgesteld.
+Analyse, 24 tests en builds voor web, macOS, iOS-simulator en Android zijn
+geslaagd. De correctie is klaar voor commit als
+`Offer native app return without recovery marker`. Publiceer daarna de
+aangepaste webbuild en test met een nieuwe herstelmail.
 Gebruik alleen eigen testaccounts; deel geen herstelcode of wachtwoord.

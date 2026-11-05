@@ -97,6 +97,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.reset, ['test-code', 'new-password']);
     expect(find.text(l10n.passwordChanged), findsOneWidget);
+    expect(find.widgetWithText(FilledButton, l10n.backToLogin), findsOneWidget);
+    expect(find.widgetWithText(TextButton, l10n.openNativeApp), findsOneWidget);
   });
 
   testWidgets('offers native return only after reset; keeps browser fallback', (

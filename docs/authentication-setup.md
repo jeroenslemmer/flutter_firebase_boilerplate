@@ -95,7 +95,9 @@ platformmarkering mee. Na geslaagd herstel biedt de nieuwe handler **Open de
 app** met een vaste retourlink. Installatie van de nieuwe native builds en
 deployment van de nieuwe webhandler zijn hiervoor vereist. Zie
 [native terugkeer na wachtwoordherstel](native-password-recovery-return.md).
-Verificatiemails en bestaande mails zonder markering behouden de web-inlogknop.
+Bij geslaagd wachtwoordherstel zonder geldige markering blijft de web-inlogknop
+primair en verschijnt **Open de app** als tweede optie. Verificatie behoudt de
+bestaande inlogknop.
 
 Ingebruikname voor dit project:
 

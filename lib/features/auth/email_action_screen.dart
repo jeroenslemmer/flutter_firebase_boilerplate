@@ -167,6 +167,7 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
     }
 
     if (_completed) {
+      final isPasswordReset = widget.mode == 'resetPassword';
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -182,7 +183,7 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
             textAlign: TextAlign.center,
           ),
           AppSpacing.gapLg,
-          if (widget.mode == 'resetPassword' &&
+          if (isPasswordReset &&
               RecoveryReturn.targetFromContinueUrl(widget.continueUrl) !=
                   null) ...[
             FilledButton(
@@ -195,11 +196,17 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
               onPressed: () => context.go('/login'),
               child: Text(l10n.loginInBrowser),
             ),
-          ] else
+          ] else ...[
             FilledButton(
               onPressed: () => context.go('/login'),
               child: Text(l10n.backToLogin),
             ),
+            if (isPasswordReset)
+              TextButton(
+                onPressed: _openingApp ? null : _openApp,
+                child: Text(l10n.openNativeApp),
+              ),
+          ],
         ],
       );
     }
