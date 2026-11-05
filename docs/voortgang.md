@@ -84,4 +84,30 @@ Analyse, 24 tests en builds voor web, macOS, iOS-simulator en Android zijn
 geslaagd. De correctie is klaar voor commit als
 `Offer native app return without recovery marker`. Publiceer daarna de
 aangepaste webbuild en test met een nieuwe herstelmail.
+
+Correctie gecommit als `64f475b` en door gebruiker gedeployed. De publieke
+`/auth/action`, bootstrap, JavaScript en serviceworker komen byte voor byte
+overeen met de lokale webbuild. Hosting geeft `max-age=3600` terug. Chrome
+toonde na de deploy nog alleen de oude web-inlogknop. Test met een nieuwe
+herstelmail in een Chrome-incognitovenster om een oude cache uit te sluiten.
+Daar toont de actuele build beide knoppen. Volgens de gebruiker doet klikken
+op **Open de app** niets zichtbaars, terwijl het vaste adres in Chrome de
+macOS-app wel opent. De webknop gebruikt nu een HTML-link via `Link`, zodat
+Chrome de link direct bij de klik kan volgen. Hertest met een echte herstelmail
+na deployment staat open.
+Analyse, 24 tests en builds voor web, macOS, iOS-simulator en Android zijn
+geslaagd. De gebruiker heeft de browsercorrectie gedeployed en meldt dat klikken
+nog steeds niets zichtbaar doet. De live bootstrap en JavaScript komen overeen
+met de lokale build. Commit uitgesteld tot de hertest slaagt. Volgende stap:
+de Chrome-stacktrace wijst op een ontbrekende platformkanaalmethode in de
+webbuild. Vervang de `Link`-widget door een rechtstreekse `location.assign`
+binnen de klik. De foutgevende tussenstap is daarmee verwijderd. Controleer
+de echte Chrome-overgang na publicatie van de nieuwe webbuild. Analyse, 24 tests
+en builds voor web, macOS, iOS-simulator en Android zijn opnieuw geslaagd.
+De gebruiker bevestigt dat de terugkeer vanuit het herstelscherm na publicatie
+werkt op macOS. Klaar voor commit als `Fix browser launch after password recovery`.
+Volgende acceptatietest is de volledige terugkeer op de Pixel 8-emulator via
+Chrome en daarna op de iPhone-simulator via Safari. Mobiele builds zijn geslaagd,
+maar de klik vanuit de browser en het native inlogscherm zijn daar nog niet
+bevestigd. Test vervolgens ook op fysieke toestellen.
 Gebruik alleen eigen testaccounts; deel geen herstelcode of wachtwoord.

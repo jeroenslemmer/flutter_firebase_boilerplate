@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
+import '../../core/router/open_recovery_link.dart';
 import '../../core/router/recovery_return.dart';
 
 import '../../core/theme/app_spacing.dart';
@@ -12,8 +12,7 @@ import 'auth_error_message.dart';
 import 'auth_provider.dart';
 
 final nativeRecoveryLauncherProvider = Provider<Future<bool> Function(Uri)>(
-  (_) =>
-      (uri) => launchUrl(uri, webOnlyWindowName: '_self'),
+  (_) => openRecoveryLink,
 );
 
 class EmailActionScreen extends ConsumerStatefulWidget {
@@ -43,6 +42,14 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
   bool _saving = false;
   bool _completed = false;
   bool _openingApp = false;
+
+  Widget _appReturnButton(String label, {required bool primary}) {
+    Widget button(VoidCallback? onPressed) => primary
+        ? FilledButton(onPressed: onPressed, child: Text(label))
+        : TextButton(onPressed: onPressed, child: Text(label));
+
+    return button(_openingApp ? null : _openApp);
+  }
 
   Future<void> _openApp() async {
     setState(() => _openingApp = true);
@@ -186,10 +193,7 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
           if (isPasswordReset &&
               RecoveryReturn.targetFromContinueUrl(widget.continueUrl) !=
                   null) ...[
-            FilledButton(
-              onPressed: _openingApp ? null : _openApp,
-              child: Text(l10n.openNativeApp),
-            ),
+            _appReturnButton(l10n.openNativeApp, primary: true),
             AppSpacing.gapMd,
             Text(l10n.nativeAppReturnHint, textAlign: TextAlign.center),
             TextButton(
@@ -202,10 +206,7 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
               child: Text(l10n.backToLogin),
             ),
             if (isPasswordReset)
-              TextButton(
-                onPressed: _openingApp ? null : _openApp,
-                child: Text(l10n.openNativeApp),
-              ),
+              _appReturnButton(l10n.openNativeApp, primary: false),
           ],
         ],
       );

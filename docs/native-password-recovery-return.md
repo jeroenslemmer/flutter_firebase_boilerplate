@@ -19,6 +19,9 @@ wachtwoord, herstelcode of willekeurige retourbestemming.
 De succesmelding en de knop voor inloggen in de browser blijven beschikbaar. Open de
 native app eventueel handmatig. De browser kan niet betrouwbaar vaststellen of
 de app geïnstalleerd is en een geweigerde systeemprompt is geen herstelprobleem.
+De webknop geeft het app-adres direct door aan de browser bij de klik.
+Controleer bij een hertest na een
+Hosting-deploy eerst in een nieuw incognitovenster of de actuele build laadt.
 Dit mechanisme installeert geen app en heeft geen uitgestelde terugkeer na een
 latere installatie. Open een iPhone-herstelmail op de iPhone als je naar de
 iPhone-app wilt terugkeren; een link op de Mac opent hoogstens de Mac-app.
