@@ -446,7 +446,7 @@
   "emailAddressRestored": "Het oorspronkelijke e-mailadres is hersteld. Log opnieuw in en wijzig je wachtwoord als je deze wijziging niet hebt aangevraagd.",
   "@invalidEmailActionLink": { "description": "Result message for an email action link." },
   "invalidEmailActionLink": "Deze link is ongeldig of verlopen. Vraag een nieuwe e-mail aan in de app.",
-  "openNativeApp": "Open de app",
+  "openNativeApp": "Inloggen op app",
   "@openNativeApp": {
     "description": "Knop op de geslaagde herstelpagina om de native app te openen."
   },
@@ -454,7 +454,7 @@
   "@nativeAppReturnHint": {
     "description": "Fallback wanneer de native app niet opent na wachtwoordherstel."
   },
-  "loginInBrowser": "Inloggen in de browser",
+  "loginInBrowser": "Inloggen op web",
   "@loginInBrowser": {
     "description": "Alternatief voor native terugkeer: inloggen in de webapp."
   }

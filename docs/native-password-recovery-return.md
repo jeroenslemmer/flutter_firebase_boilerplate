@@ -2,14 +2,14 @@
 
 Nieuwe herstelmails die vanuit de macOS-, iOS- of Android-app worden aangevraagd,
 bevatten een platformmarkering in de Firebase `continueUrl`. Het wachtwoord wordt
-nog steeds op de HTTPS-herstelpagina gewijzigd. Na succes verschijnt **Open de
+nog steeds op de HTTPS-herstelpagina gewijzigd. Na succes verschijnt **Inloggen op
 app**. Eén klik opent de geïnstalleerde app op hetzelfde apparaat. De browser of
 het besturingssysteem kan hiervoor toestemming vragen; er is geen automatische
 sprong zonder klik.
 
-Bij mails zonder geldige platformmarkering blijft **Terug naar inloggen** de
-primaire knop voor de webapp. **Open de app** staat daar als tweede optie. Zo kan
-ook een oudere herstelmail na succes terugleiden naar een geïnstalleerde app.
+Bij mails zonder geldige platformmarkering blijft **Inloggen op web** de
+primaire knop voor de webapp. **Inloggen op app** staat daar als tweede optie.
+Zo kan ook een oudere herstelmail terugleiden naar een geïnstalleerde app.
 De optie verschijnt uitsluitend na geslaagd wachtwoordherstel.
 De daadwerkelijke retourlink is `baseapp-f5a6e://auth/login`: zonder account,
 wachtwoord, herstelcode of willekeurige retourbestemming.
@@ -108,7 +108,7 @@ Voer op **macOS, iOS en Android** elk afzonderlijk uit:
    e-mail/wachtwoord-testaccount aan.
 2. Open de link in de browser op hetzelfde apparaat. Stel zelf een nieuw
    wachtwoord in; deel de link en het wachtwoord niet.
-3. Klik op **Open de app**, bevestig eventueel de systeemprompt en controleer
+3. Klik op **Inloggen op app**, bevestig eventueel de systeemprompt en controleer
    dat het native inlogscherm verschijnt. Meld je met het nieuwe wachtwoord aan.
 4. Herhaal met de native app volledig afgesloten vóór het klikken (koude start).
    Gebruik een release/profilebuild waar iOS debugstart buiten Flutter-tooling
@@ -118,8 +118,8 @@ Voer op **macOS, iOS en Android** elk afzonderlijk uit:
 6. Controleer dat een afwijkende URL, extra queryparameter of Google-callback
    geen Firebase-sessie wist. Test Google-login opnieuw na de linkconfiguratie.
 
-Op **web**: aanvraag → nieuwe mail → wachtwoord wijzigen → **Terug naar
-inloggen**. Controleer dat **Open de app** ook als tweede optie verschijnt.
+Vraag op **web** een nieuwe herstelmail aan, wijzig het wachtwoord en kies
+**Inloggen op web**. Controleer dat **Inloggen op app** als tweede optie verschijnt.
 Controleer ook oude mails, ongeldige/verlopen codes en NL/EN/FR.
 Een al gebruikte herstelcode hoort bij opnieuw openen te worden geweigerd.
 

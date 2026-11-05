@@ -91,12 +91,12 @@ configuratie komt uit de app; `apiKey` uit de URL wordt niet gebruikt.
 Een eventuele `continueUrl` wordt niet automatisch geopend.
 
 Nieuwe native aanvragen voor wachtwoordherstel geven nu een gecontroleerde
-platformmarkering mee. Na geslaagd herstel biedt de nieuwe handler **Open de
+platformmarkering mee. Na geslaagd herstel biedt de nieuwe handler **Inloggen op
 app** met een vaste retourlink. Installatie van de nieuwe native builds en
 deployment van de nieuwe webhandler zijn hiervoor vereist. Zie
 [native terugkeer na wachtwoordherstel](native-password-recovery-return.md).
 Bij geslaagd wachtwoordherstel zonder geldige markering blijft de web-inlogknop
-primair en verschijnt **Open de app** als tweede optie. Verificatie behoudt de
+primair en verschijnt **Inloggen op app** als tweede optie. Verificatie behoudt de
 bestaande inlogknop.
 
 Ingebruikname voor dit project:

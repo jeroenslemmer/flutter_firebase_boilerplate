@@ -673,7 +673,7 @@ abstract class AppLocalizations {
   /// Knop op de geslaagde herstelpagina om de native app te openen.
   ///
   /// In nl, this message translates to:
-  /// **'Open de app'**
+  /// **'Inloggen op app'**
   String get openNativeApp;
 
   /// Fallback wanneer de native app niet opent na wachtwoordherstel.
@@ -685,7 +685,7 @@ abstract class AppLocalizations {
   /// Alternatief voor native terugkeer: inloggen in de webapp.
   ///
   /// In nl, this message translates to:
-  /// **'Inloggen in de browser'**
+  /// **'Inloggen op web'**
   String get loginInBrowser;
 }
 

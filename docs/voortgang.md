@@ -111,3 +111,11 @@ Chrome en daarna op de iPhone-simulator via Safari. Mobiele builds zijn geslaagd
 maar de klik vanuit de browser en het native inlogscherm zijn daar nog niet
 bevestigd. Test vervolgens ook op fysieke toestellen.
 Gebruik alleen eigen testaccounts; deel geen herstelcode of wachtwoord.
+
+De browsercorrectie is gecommit als `2199d57`. Op het successcherm voor
+wachtwoordherstel heten de keuzes nu **Inloggen op web** en **Inloggen op app**.
+NL, EN en FR zijn bijgewerkt. Publiceer de nieuwe webbuild om de teksten live
+te zien. Vertaalcontrole, analyse, 24 tests en builds voor web, macOS,
+iOS-simulator en Android zijn geslaagd. Klaar voor commit als
+`Clarify password recovery sign-in buttons`. De mobiele acceptatietest van
+terugkeren naar de app staat nog open.

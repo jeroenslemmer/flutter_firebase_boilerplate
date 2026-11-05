@@ -97,7 +97,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(controller.reset, ['test-code', 'new-password']);
     expect(find.text(l10n.passwordChanged), findsOneWidget);
-    expect(find.widgetWithText(FilledButton, l10n.backToLogin), findsOneWidget);
+    expect(
+      find.widgetWithText(FilledButton, l10n.loginInBrowser),
+      findsOneWidget,
+    );
     expect(find.widgetWithText(TextButton, l10n.openNativeApp), findsOneWidget);
   });
 
@@ -115,21 +118,21 @@ void main() {
         throw Exception('App unavailable');
       },
     );
-    expect(find.text('Open the app'), findsNothing);
+    expect(find.text('Sign in to the app'), findsNothing);
     await tester.enterText(find.byType(TextFormField).at(0), 'new-password');
     await tester.enterText(find.byType(TextFormField).at(1), 'new-password');
     final l10n = await AppLocalizations.delegate.load(const Locale('en'));
     await tester.ensureVisible(find.text(l10n.savePassword));
     await tester.tap(find.text(l10n.savePassword));
     await tester.pumpAndSettle();
-    expect(find.text('Open the app'), findsOneWidget);
-    expect(find.text('Sign in in the browser'), findsOneWidget);
-    await tester.tap(find.text('Open the app'));
+    expect(find.text('Sign in to the app'), findsOneWidget);
+    expect(find.text('Sign in on the web'), findsOneWidget);
+    await tester.tap(find.text('Sign in to the app'));
     await tester.pumpAndSettle();
     expect(launched, RecoveryReturn.loginUri);
     expect(find.text(l10n.nativeAppReturnHint), findsOneWidget);
     expect(tester.takeException(), isNull);
-    expect(find.text('Sign in in the browser'), findsOneWidget);
+    expect(find.text('Sign in on the web'), findsOneWidget);
   });
 
   testWidgets('verification never offers native password recovery return', (
@@ -141,7 +144,7 @@ void main() {
       'verifyEmail',
       continueUrl: RecoveryReturn.continueUri('android').toString(),
     );
-    expect(find.text('Open the app'), findsNothing);
+    expect(find.text('Sign in to the app'), findsNothing);
     expect(find.text('Back to login'), findsOneWidget);
   });
 

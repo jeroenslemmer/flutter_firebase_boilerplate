@@ -82,7 +82,7 @@ Voor eigen hosting, zoals een Strato-subdomein, maak je met
 Authenticatiemails gebruiken de browserhandler `/auth/action` op web, macOS,
 iOS en Android. Zie [configuratie en acceptatietests](docs/authentication-setup.md#6-gedeelde-action-url), inclusief de vereiste Firebase Support-wijziging.
 
-Nieuwe herstelmails vanuit de native apps kunnen na succes via **Open de app**
+Nieuwe herstelmails vanuit de native apps kunnen na succes via **Inloggen op app**
 naar het native inlogscherm terugkeren. Hiervoor zijn de nieuwe native builds
 en de nieuwe gehoste webhandler nodig. Zie
 [native terugkeer na wachtwoordherstel](docs/native-password-recovery-return.md)

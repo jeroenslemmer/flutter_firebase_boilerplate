@@ -203,7 +203,9 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
           ] else ...[
             FilledButton(
               onPressed: () => context.go('/login'),
-              child: Text(l10n.backToLogin),
+              child: Text(
+                isPasswordReset ? l10n.loginInBrowser : l10n.backToLogin,
+              ),
             ),
             if (isPasswordReset)
               _appReturnButton(l10n.openNativeApp, primary: false),

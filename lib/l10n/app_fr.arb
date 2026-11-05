@@ -98,7 +98,7 @@
   "emailAddressRestored": "L’adresse e-mail d’origine a été restaurée. Reconnectez-vous et modifiez votre mot de passe si vous n’avez pas demandé ce changement.",
   "@invalidEmailActionLink": { "description": "Result message for an email action link." },
   "invalidEmailActionLink": "Ce lien est invalide ou a expiré. Demandez un nouvel e-mail dans l’application.",
-  "openNativeApp": "Ouvrir l’application",
+  "openNativeApp": "Se connecter dans l’application",
   "nativeAppReturnHint": "Ouvre l’application sur cet appareil. Si elle ne s’ouvre pas, ouvrez-la manuellement ou connectez-vous ci-dessous dans le navigateur.",
-  "loginInBrowser": "Se connecter dans le navigateur"
+  "loginInBrowser": "Se connecter sur le web"
 }

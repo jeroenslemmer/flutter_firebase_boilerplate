@@ -98,7 +98,7 @@
   "emailAddressRestored": "The original email address has been restored. Sign in again and change your password if you did not request this change.",
   "@invalidEmailActionLink": { "description": "Result message for an email action link." },
   "invalidEmailActionLink": "This link is invalid or expired. Request a new email in the app.",
-  "openNativeApp": "Open the app",
+  "openNativeApp": "Sign in to the app",
   "nativeAppReturnHint": "Opens the app on this device. If it does not open, open it manually or sign in below in the browser.",
-  "loginInBrowser": "Sign in in the browser"
+  "loginInBrowser": "Sign in on the web"
 }

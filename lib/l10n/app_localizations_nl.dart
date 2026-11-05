@@ -338,12 +338,12 @@ class AppLocalizationsNl extends AppLocalizations {
       'Deze link is ongeldig of verlopen. Vraag een nieuwe e-mail aan in de app.';
 
   @override
-  String get openNativeApp => 'Open de app';
+  String get openNativeApp => 'Inloggen op app';
 
   @override
   String get nativeAppReturnHint =>
       'Opent de app op dit apparaat. Lukt dat niet? Open de app handmatig of log hieronder in via de browser.';
 
   @override
-  String get loginInBrowser => 'Inloggen in de browser';
+  String get loginInBrowser => 'Inloggen op web';
 }

@@ -341,12 +341,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce lien est invalide ou a expiré. Demandez un nouvel e-mail dans l’application.';
 
   @override
-  String get openNativeApp => 'Ouvrir l’application';
+  String get openNativeApp => 'Se connecter dans l’application';
 
   @override
   String get nativeAppReturnHint =>
       'Ouvre l’application sur cet appareil. Si elle ne s’ouvre pas, ouvrez-la manuellement ou connectez-vous ci-dessous dans le navigateur.';
 
   @override
-  String get loginInBrowser => 'Se connecter dans le navigateur';
+  String get loginInBrowser => 'Se connecter sur le web';
 }
