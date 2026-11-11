@@ -34,6 +34,9 @@ samples, guidance on mobile development, and a full API reference.
 - [ ] Google Sign-In (Android: OAuth-configuratie aanwezig; apparaatacceptatie nog nodig)
 - [x] Apple Sign-In (iOS; configuratie per afgeleide app vereist)
 
+Voor tests op een fysieke iPhone met een Personal Team gebruiken iOS Debug en Profile
+geen Sign in with Apple-entitlement. Zie [iOS-authenticatie instellen](docs/authentication-setup.md).
+
 ### Fase 2
 - [ ] Settings
 - [ ] Meertaligheid

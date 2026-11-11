@@ -193,3 +193,16 @@ De aparte [beheerwebapp](admin-web-app-setup.md) gebruikt dezelfde Authenticatio
 accounts en Firestore-profielen. Beheerrollen zijn geen door gebruikers wijzigbare
 profielvelden. De handleiding beschrijft bootstrap, rechten, deployment en
 acceptatietests op web, macOS, iOS en Android.
+
+## iOS-test op een fysieke iPhone
+
+Kies in Xcode bij **Runner → Signing & Capabilities** je Personal Team
+en gebruik automatische signing. Installeer vanuit de projectmap met
+`flutter run --profile -d <device-id>`. Open de app eenmaal, sluit hem
+helemaal af en test vervolgens **Open de app** vanuit Safari na
+wachtwoordherstel. Profile kan zelfstandig starten.
+
+iOS Debug en Profile bevatten standaard geen Sign in with Apple-entitlement.
+Voor een Apple Sign-In-test is een geschikt team nodig. Release gebruikt
+`Runner/Runner.entitlements`. Voor een test in Debug of Profile moet
+`CODE_SIGN_ENTITLEMENTS` voor die configuratie naar dat bestand verwijzen.

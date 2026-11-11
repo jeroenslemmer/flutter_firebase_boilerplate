@@ -1,6 +1,18 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 5 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+Laatst bijgewerkt op 11 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+
+## Fysieke iPhone-test
+
+De gebruiker bevestigt dat wachtwoordherstel en terugkeer naar de native app
+werken op iPhone (3) met de Profile-build. Debug en Profile gebruiken geen
+Apple Sign-In-entitlement. Release gebruikt dit entitlement. Google-inloggen
+werkt op web. Op de iPhone werd Face ID geaccepteerd. Google wees het
+ingevoerde wachtwoord af. De oorzaak daarvan is onbekend.
+
+De signingwijziging en testdocumentatie zijn klaar voor commit als
+`Allow iOS debug and profile builds with a Personal Team`.
+Volgende acceptatiestap: test de native terugkeer op een fysiek Android-toestel.
 
 ## Huidig doel
 
@@ -47,7 +59,8 @@ De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
 - Android-debugbuild: geslaagd. Nieuwe build nog niet geïnstalleerd voor acceptatie.
 - Echte herstelmail → native terugkeer, koud en warm gestart: op alle native
   platforms nog handmatig accepteren na nieuwe installatie en webdeployment.
-- Fysieke iPhone-/Android-acceptatie en Google-loginregressie: nog open.
+- Wachtwoordherstel en native terugkeer op fysieke iPhone: geslaagd.
+- Fysieke Android-acceptatie en Google-loginregressie staan nog open.
 
 ## Eerder bevestigde hersteltests (zonder nieuwe terugkeerfunctie)
 
