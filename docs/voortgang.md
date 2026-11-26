@@ -6,15 +6,23 @@ Laatst bijgewerkt op 26 november 2026. Zeg **“Pak de draad op”** om hiermee 
 
 De debugbuild is via ADB geïnstalleerd op een fysieke Samsung Galaxy A35.
 De gebruiker bevestigt dat wachtwoordherstel via Chrome en **Inloggen op app**
-werken. Webherstel en terugkeer naar de app op macOS en een fysieke iPhone waren
-eerder bevestigd. Koude en warme starts zijn niet afzonderlijk gerapporteerd.
+werken. Webherstel en terugkeer naar de app op macOS waren eerder bevestigd.
+Koude en warme starts zijn niet afzonderlijk gerapporteerd.
 
-Volgende acceptatiestap: controleer Google-inloggen op de fysieke iPhone.
+Volgende acceptatiestap op een fysieke iPhone:
+
+1. Vraag een herstelmail aan in de webapp in Safari, herstel het wachtwoord en
+   log opnieuw in via **Inloggen op web**.
+2. Vraag een nieuwe herstelmail aan vanuit de native iOS-app, open de link in
+   Safari en controleer of **Inloggen op app** terugkeert naar het native
+   inlogscherm. Log opnieuw in met het nieuwe wachtwoord.
+
+Google-inloggen staat ook nog open.
 
 ## Fysieke iPhone-test
 
-De gebruiker bevestigt dat wachtwoordherstel en terugkeer naar de native app
-werken op iPhone (3) met de Profile-build. Debug en Profile gebruiken geen
+De notitie van 11 november vermeldt een geslaagde test met de Profile-build.
+De gebruiker twijfelt of iOS al is getest. De iOS-acceptatie staat daarom open. Debug en Profile gebruiken geen
 Apple Sign-In-entitlement. Release gebruikt dit entitlement. Google-inloggen
 werkt op web. Op de iPhone werd Face ID geaccepteerd. Google wees het
 ingevoerde wachtwoord af. De oorzaak daarvan is onbekend.
@@ -66,7 +74,7 @@ De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
 - Android-debugbuild: geslaagd. Nieuwe build nog niet geïnstalleerd voor acceptatie.
 - Echte herstelmail → native terugkeer, koud en warm gestart: op alle native
   platforms nog handmatig accepteren na nieuwe installatie en webdeployment.
-- Wachtwoordherstel en native terugkeer op fysieke iPhone: geslaagd.
+- Wachtwoordherstel en native terugkeer op fysieke iPhone: opnieuw te bevestigen.
 - Fysieke Android-acceptatie: geslaagd volgens gebruiker.
 - Google-inloggen op de fysieke iPhone staat nog open.
 
