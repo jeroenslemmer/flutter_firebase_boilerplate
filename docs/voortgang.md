@@ -9,20 +9,15 @@ De gebruiker bevestigt dat wachtwoordherstel via Chrome en **Inloggen op app**
 werken. Webherstel en terugkeer naar de app op macOS waren eerder bevestigd.
 Koude en warme starts zijn niet afzonderlijk gerapporteerd.
 
-Volgende acceptatiestap op een fysieke iPhone:
-
-1. Vraag een herstelmail aan in de webapp in Safari, herstel het wachtwoord en
-   log opnieuw in via **Inloggen op web**.
-2. Vraag een nieuwe herstelmail aan vanuit de native iOS-app, open de link in
-   Safari en controleer of **Inloggen op app** terugkeert naar het native
-   inlogscherm. Log opnieuw in met het nieuwe wachtwoord.
-
-Google-inloggen staat ook nog open.
-
 ## Fysieke iPhone-test
 
-De notitie van 11 november vermeldt een geslaagde test met de Profile-build.
-De gebruiker twijfelt of iOS al is getest. De iOS-acceptatie staat daarom open. Debug en Profile gebruiken geen
+De Profile-build is geïnstalleerd op een fysieke iPhone. De gebruiker meldt op
+26 november dat de iPhone-test naar verwachting werkt. De afgesproken test omvatte
+wachtwoordherstel in Safari en terugkeer via **Inloggen op app** naar de native
+iOS-app. De scenario's zijn niet afzonderlijk gerapporteerd.
+Google-inloggen op de fysieke iPhone staat nog open.
+
+Debug en Profile gebruiken geen
 Apple Sign-In-entitlement. Release gebruikt dit entitlement. Google-inloggen
 werkt op web. Op de iPhone werd Face ID geaccepteerd. Google wees het
 ingevoerde wachtwoord af. De oorzaak daarvan is onbekend.
@@ -74,7 +69,7 @@ De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
 - Android-debugbuild: geslaagd. Nieuwe build nog niet geïnstalleerd voor acceptatie.
 - Echte herstelmail → native terugkeer, koud en warm gestart: op alle native
   platforms nog handmatig accepteren na nieuwe installatie en webdeployment.
-- Wachtwoordherstel en native terugkeer op fysieke iPhone: opnieuw te bevestigen.
+- Wachtwoordhersteltest op fysieke iPhone: geslaagd volgens gebruiker.
 - Fysieke Android-acceptatie: geslaagd volgens gebruiker.
 - Google-inloggen op de fysieke iPhone staat nog open.
 
