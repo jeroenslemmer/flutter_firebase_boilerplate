@@ -1,6 +1,15 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 11 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+Laatst bijgewerkt op 26 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+
+## Fysieke Android-test
+
+De debugbuild is via ADB geïnstalleerd op een fysieke Samsung Galaxy A35.
+De gebruiker bevestigt dat wachtwoordherstel via Chrome en **Inloggen op app**
+werken. Webherstel en terugkeer naar de app op macOS en een fysieke iPhone waren
+eerder bevestigd. Koude en warme starts zijn niet afzonderlijk gerapporteerd.
+
+Volgende acceptatiestap: controleer Google-inloggen op de fysieke iPhone.
 
 ## Fysieke iPhone-test
 
@@ -10,9 +19,7 @@ Apple Sign-In-entitlement. Release gebruikt dit entitlement. Google-inloggen
 werkt op web. Op de iPhone werd Face ID geaccepteerd. Google wees het
 ingevoerde wachtwoord af. De oorzaak daarvan is onbekend.
 
-De signingwijziging en testdocumentatie zijn klaar voor commit als
-`Allow iOS debug and profile builds with a Personal Team`.
-Volgende acceptatiestap: test de native terugkeer op een fysiek Android-toestel.
+De signingwijziging en testdocumentatie staan in commit `3c71904`.
 
 ## Huidig doel
 
@@ -60,7 +67,8 @@ De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
 - Echte herstelmail → native terugkeer, koud en warm gestart: op alle native
   platforms nog handmatig accepteren na nieuwe installatie en webdeployment.
 - Wachtwoordherstel en native terugkeer op fysieke iPhone: geslaagd.
-- Fysieke Android-acceptatie en Google-loginregressie staan nog open.
+- Fysieke Android-acceptatie: geslaagd volgens gebruiker.
+- Google-inloggen op de fysieke iPhone staat nog open.
 
 ## Eerder bevestigde hersteltests (zonder nieuwe terugkeerfunctie)
 
@@ -86,7 +94,7 @@ De eerste echte macOS-terugkeertest faalt volgens gebruiker; diagnose loopt.
   open; zie bestaande beheerhandleidingen. README-roadmap later beoordelen:
   taal/thema zijn aanwezig terwijl de vinkjes nog openstaan.
 
-## Volgende stap
+## Eerdere stappen
 
 De gebruiker bevestigt dat de vaste retourlink vanuit Terminal en Chrome de
 macOS-app opent. De herstelpagina toonde na succes alleen de web-inlogknop.
