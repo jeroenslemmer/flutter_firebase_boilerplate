@@ -100,6 +100,5 @@ Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
 
 ## Android-testversie delen
 
-Bouw een APK met `flutter build apk --release`. Zie
-[APK bouwen en delen buiten Google Play](docs/android-test-distribution.md)
-voor downloadlinks, installatie, Firebase App Distribution en testondertekening.
+Zie [Android-testdistributie](docs/android-test-distribution.md) voor de interne
+testtrack op Google Play, APK-downloadlinks, Firebase App Distribution en signing.

@@ -1,4 +1,26 @@
-# Android-testversie delen buiten Google Play
+# Android-testversies delen
+
+## Interne test via Google Play
+
+De Play-app **Base App Test** gebruikt Android-pakketnaam `app.baseapp.f5a6e`
+en heeft een eigen Android-registratie binnen Firebase-project `base-app-f5a6e`.
+De eerdere debug-APK met de voorbeeldpakketnaam is een aparte installatie.
+
+Bouw met `flutter build appbundle --release`. Upload
+`build/app/outputs/bundle/release/app-release.aab` in Play Console onder
+**Intern testen → Nieuwe release**. Gebruik Play App Signing, voeg de
+testaccounts toe en deel de deelname-link zodra de release beschikbaar is.
+Verhoog het buildnummer in `pubspec.yaml` voor volgende uploads.
+
+De lokale uploadsleutel en het wachtwoord staan in de door Git genegeerde
+bestanden `android/play-upload.p12` en `android/key.properties`. Bewaar een
+beveiligde back-up van beide. Voeg voor Google-inloggen op een via Play
+geïnstalleerde build de SHA-1 van het **app-ondertekeningscertificaat** uit
+Play Console toe aan de nieuwe Android-app in Firebase. Download daarna
+opnieuw `google-services.json` en test Google-inloggen op het toestel.
+Test ook wachtwoordherstel via Chrome en terugkeer via **Inloggen op app**.
+
+## Android-testversie delen buiten Google Play
 
 ## APK bouwen
 
@@ -12,12 +34,10 @@ Het bestand staat vervolgens in `build/app/outputs/flutter-apk/app-release.apk`.
 Deze universele APK bevat de ondersteunde Android-architecturen; testers hoeven
 niet zelf een variant te kiezen. Opnieuw bouwen vervangt het bestand op dit pad.
 
-De huidige releaseconfiguratie gebruikt de lokale **debug-ondertekening**.
-Dit is bedoeld voor besloten ontwikkeltests. Voor structurele distributie is
-aparte release-ondertekening met een veilig bewaarde sleutel nodig. Bouw updates
-met dezelfde sleutel en verhoog zo nodig het buildnummer; een andere handtekening
-kan niet over een bestaande installatie heen worden geïnstalleerd. Verwijderen
-van de bestaande app kan lokale appgegevens wissen.
+Het releasecommando gebruikt de uploadsleutel als de lokale signingconfiguratie
+aanwezig is. Gebruik voor een lokale debugtest `flutter build apk --debug`.
+Android vereist dezelfde handtekening om een bestaande installatie bij te
+werken. Verwijderen van de bestaande app kan lokale appgegevens wissen.
 
 De APK bevat de bestaande Firebase-configuratie en gebruikt het echte project;
 het is geen lokale emulatorversie. Gebruik persoonlijke testaccounts en fictieve
