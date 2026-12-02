@@ -1,6 +1,28 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 26 november 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+Laatst bijgewerkt op 2 december 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+
+## Android-test via Google Play
+
+Play Console heeft pakketnaam `app.baseapp.f5a6e` geaccepteerd voor **Base App
+Test**. De Android-configuratie verwijst naar de nieuwe Android-registratie
+binnen hetzelfde Firebase-project. De uploadsleutel wordt lokaal buiten Git
+bewaard. Zie [Android-testdistributie](android-test-distribution.md).
+
+Op 2 december is **1.0.0 (build 2)** uit de Play-bundelbibliotheek
+gepubliceerd op **Interne tests**. Play Console toont de release als actief
+en beschikbaar voor interne testers.
+
+Build 2 is via Google Play geïnstalleerd op de Galaxy A35. De gebruiker
+bevestigt dat Google-inloggen werkt nadat de SHA-1 van het certificaat van
+de geïnstalleerde APK in Firebase is geregistreerd. De APK gebruikte een
+vorige Play-ondertekeningssleutel. De klassieke huidige Play-SHA-1 is ook
+geregistreerd. Het lokale `google-services.json` is nog niet ververst.
+
+Volgende stap: test op dezelfde Play-installatie wachtwoordherstel via Chrome
+en terugkeer via **Inloggen op app**. De distributieconfiguratie staat in
+commit `55cf1ca`.
+Web, macOS en iOS zijn deze ronde niet opnieuw getest.
 
 ## Fysieke Android-test
 
