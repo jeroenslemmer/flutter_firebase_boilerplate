@@ -92,6 +92,10 @@
   "@profile": {
     "description": "Titel en navigatielabel van het gebruikersprofiel."
   },
+  "info": "Info",
+  "@info": {
+    "description": "Menuoptie die informatie over de app opent."
+  },
   "settings": "Instellingen",
   "@settings": {
     "description": "Titel en navigatielabel van de instellingenpagina."
@@ -217,6 +221,11 @@
         "description": "Identificatie van de Git-commit."
       }
     }
+  },
+  "buildNumberValue": "Buildnummer: {value}",
+  "@buildNumberValue": {
+    "description": "Buildnummer van de app.",
+    "placeholders": { "value": { "type": "String", "description": "Het buildnummer." } }
   },
   "builtValue": "Gebouwd: {value}",
   "@builtValue": {

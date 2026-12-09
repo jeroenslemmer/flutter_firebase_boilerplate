@@ -220,6 +220,12 @@ abstract class AppLocalizations {
   /// **'Profiel'**
   String get profile;
 
+  /// Menuoptie die informatie over de app opent.
+  ///
+  /// In nl, this message translates to:
+  /// **'Info'**
+  String get info;
+
   /// Titel en navigatielabel van de instellingenpagina.
   ///
   /// In nl, this message translates to:
@@ -345,6 +351,12 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Commit: {value}'**
   String commitValue(String value);
+
+  /// Buildnummer van de app.
+  ///
+  /// In nl, this message translates to:
+  /// **'Buildnummer: {value}'**
+  String buildNumberValue(String value);
 
   /// Debug-informatie met het buildtijdstip. Laat {value} ongewijzigd.
   ///

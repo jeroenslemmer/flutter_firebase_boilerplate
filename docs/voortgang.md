@@ -1,6 +1,56 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 2 december 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+Laatst bijgewerkt op 9 december 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
+
+## macOS-build op 9 december
+
+De Debug-build strandde op het ontbrekende Mac-ontwikkelprofiel. Xcode heeft
+met `-allowProvisioningUpdates` het profiel opgehaald. Daarna slaagde ook
+`dart tool/flutter_dev.dart build macos --debug --no-pub`. De app is in deze
+sessie niet handmatig gestart. Web, iOS en Android zijn niet opnieuw getest.
+Er zijn geen broncode- of signinginstellingen gewijzigd. Zie
+[macOS-ondertekening](authentication-setup.md#macos-ondertekening).
+Volgende stap: start de herbouwde macOS-app en controleer **Menu → Info**.
+De bestaande Info-wijziging staat nog ongecommit.
+
+## Info in het hoofdmenu
+
+Alle platforms lezen standaard buildnummer `3` uit `pubspec.yaml`.
+De buildrunner weigert een afwijkend buildnummer. Verhoog het gedeelde nummer
+daar vóór de volgende Play-upload. Reeds geïnstalleerde builds behouden
+hun eigen nummer. Versiecode 3 is geverifieerd in de webbundel en de
+Android-debug-APK. Analyse en alle 25 tests zijn geslaagd. De iOS-build
+strandde op 2 december in Xcode. De macOS-debugbuild is op 9 december geslaagd.
+
+De lokale bouwdatum gebruikt nu `DD-MM-YYYY HH:mm`. Op web geverifieerd
+als `02-12-2026 22:50`. De gebruiker bevestigt ook de datumopmaak op macOS.
+Analyse, 25 tests en de Android-debugbuild waren geslaagd.
+De iOS-simulator- en macOS-builds stranden in Xcode. De eerdere tests op
+de iPhone en op Android-build 3 gingen vooraf aan de datumwijziging.
+
+**Info** staat direct onder **Instellingen** en toont de appnaam, versie,
+buildnummer, Git-branch, korte Git-commit, lokale bouwdatum, platform en
+opensourcelicenties. Home toont geen buildgegevens of e-mailadres meer.
+De buildrunner geeft actuele metadata mee. README en buildinstructies zijn
+bijgewerkt.
+
+Analyse, 25 Flutter-tests en de webreleasebuild zijn geslaagd. In de lokale
+webapp toont Info branch `main` en platform `web`. Home toont geen buildgegevens
+of e-mailadres. Xcode blokkeerde macOS en iOS. Gradle blokkeerde Android.
+
+De ondertekende Android-releasebundel **1.0.0 (build 3)** is lokaal gebouwd
+met `GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false"`
+en `dart tool/flutter_dev.dart build appbundle --release --build-number=3 --no-pub`.
+Op 2 december is build 3 gepubliceerd op **Interne tests**. Play Console toont
+build 3 als actief en beschikbaar voor interne testers. De gebruiker bevestigt
+dat **Info** en Home werken op de Galaxy A35. Google-inloggen en herstel op build 3
+zijn niet afzonderlijk bevestigd. Op de fysieke iPhone 14 heeft de gebruiker
+**Menu → Info** en Home bevestigd na installatie via USB (iOS-build 2).
+Volgende stap: controleer het gedeelde buildnummer bij de volgende
+installatie op elk platform.
+
+Commitgrens: de menuwijziging is ongecommit. De bundel bevat deze wijzigingen
+boven op de getoonde Git-commit.
 
 ## Android-test via Google Play
 
@@ -10,8 +60,7 @@ binnen hetzelfde Firebase-project. De uploadsleutel wordt lokaal buiten Git
 bewaard. Zie [Android-testdistributie](android-test-distribution.md).
 
 Op 2 december is **1.0.0 (build 2)** uit de Play-bundelbibliotheek
-gepubliceerd op **Interne tests**. Play Console toont de release als actief
-en beschikbaar voor interne testers.
+gepubliceerd op **Interne tests**. Build 3 volgde later die dag.
 
 Build 2 is via Google Play geïnstalleerd op de Galaxy A35. De gebruiker
 bevestigt dat Google-inloggen werkt nadat de SHA-1 van het certificaat van
@@ -19,8 +68,8 @@ de geïnstalleerde APK in Firebase is geregistreerd. De APK gebruikte een
 vorige Play-ondertekeningssleutel. De klassieke huidige Play-SHA-1 is ook
 geregistreerd. Het lokale `google-services.json` is nog niet ververst.
 
-Volgende stap: test op dezelfde Play-installatie wachtwoordherstel via Chrome
-en terugkeer via **Inloggen op app**. De distributieconfiguratie staat in
+Wachtwoordherstel via Chrome en terugkeer via **Inloggen op app**
+staan nog open op de Play-installatie. De distributieconfiguratie staat in
 commit `55cf1ca`.
 Web, macOS en iOS zijn deze ronde niet opnieuw getest.
 

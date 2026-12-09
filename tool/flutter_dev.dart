@@ -1,37 +1,42 @@
 import 'dart:io';
 
-void main(List<String> args) async {
-  stdout.writeln('Generating build information...');
+import 'generate_build_info.dart';
 
-  final generateResult = await Process.run(
-    'dart',
-    [
-      'run',
-      'tool/generate_build_info.dart',
-    ],
-  );
-
-  stdout.write(generateResult.stdout);
-  stderr.write(generateResult.stderr);
-
-  if (generateResult.exitCode != 0) {
-    exit(generateResult.exitCode);
+Future<void> main(List<String> args) async {
+  final isBuild = args.firstOrNull == 'build';
+  if (isBuild && args.length < 2) {
+    stderr.writeln(
+      'Usage: dart tool/flutter_dev.dart build <platform> [options]',
+    );
+    exitCode = 64;
+    return;
   }
 
-  stdout.writeln('Starting Flutter...');
+  final command = isBuild ? args.take(2) : ['run'];
+  final options = isBuild ? args.skip(2).toList() : args;
+  final separator = options.indexOf('--');
+  final flutterOptions = separator == -1
+      ? options
+      : options.take(separator).toList();
+  final trailingArguments = separator == -1
+      ? <String>[]
+      : options.skip(separator);
 
-final flutterArguments = [
-  'run',
-  ...args,
-];
+  final List<String> defines;
+  try {
+    defines = buildInfoDefines(flutterOptions);
+  } on FormatException catch (error) {
+    stderr.writeln(error.message);
+    exitCode = 64;
+    return;
+  }
 
-final flutterResult = await Process.start(
-  'flutter',
-  flutterArguments,
-  mode: ProcessStartMode.inheritStdio,
-);
+  final flutter = await Process.start('flutter', [
+    ...command,
+    ...flutterOptions,
+    ...defines,
+    ...trailingArguments,
+  ], mode: ProcessStartMode.inheritStdio);
 
-  final exitCode = await flutterResult.exitCode;
-
-  exit(exitCode);
+  exitCode = await flutter.exitCode;
 }

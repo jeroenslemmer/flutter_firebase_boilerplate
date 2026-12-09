@@ -68,7 +68,7 @@ app aan volgens [authenticatie instellen](authentication-setup.md).
 Voor een afgeleide app met andere waarden, bijvoorbeeld:
 
 ```sh
-flutter build web --release --dart-define=EMAIL_ACTION_ORIGIN=https://app.example.com --dart-define=NATIVE_RETURN_SCHEME=com.example.myapp
+dart tool/flutter_dev.dart build web --release --dart-define=EMAIL_ACTION_ORIGIN=https://app.example.com --dart-define=NATIVE_RETURN_SCHEME=com.example.myapp
 ```
 
 Gebruik dezelfde twee defines bij native builds/runs. De definitie van het schema
@@ -83,10 +83,10 @@ flutter pub get
 flutter gen-l10n
 flutter analyze
 flutter test
-flutter build web --release
-flutter build macos --debug
-flutter build ios --simulator --debug
-flutter build apk --debug
+dart tool/flutter_dev.dart build web --release
+dart tool/flutter_dev.dart build macos --debug
+dart tool/flutter_dev.dart build ios --simulator --debug
+dart tool/flutter_dev.dart build apk --debug
 ```
 
 De browserhandler moet met de nieuwe webbuild naar de gebruikersapp-Hosting

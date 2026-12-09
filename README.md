@@ -49,9 +49,12 @@ geen Sign in with Apple-entitlement. Zie [iOS-authenticatie instellen](docs/auth
 - [ ] Analytics
 
 ## Test
-- web app (local): flutter run -d chrome --web-hostname localhost --web-port 7357
+- web app (local): dart tool/flutter_dev.dart -d chrome --web-hostname localhost --web-port 7357
 - Flutter: `flutter test`
 - Firestore Security Rules: `cd firebase-tests && npm install && npm test`
+
+Meldt de macOS-build `No profiles for … were found`? Zie
+[macOS-ondertekening](docs/authentication-setup.md#macos-ondertekening).
 
 Voor de Firestore-tests zijn Node.js 20+ en JDK 21+ nodig. De tests draaien
 uitsluitend tegen een lokale `demo-*` Firebase-emulator.
@@ -80,7 +83,7 @@ Voor eigen hosting, zoals een Strato-subdomein, maak je met
 `python3 tool/package_admin_web.py` een uploadpakket. Zie de
 [Strato-installatiehandleiding](docs/admin-strato-install.md).
 
-- web app (host): flutter build web --releasename: flutter_firebase_boilerplate
+- web app (host): `dart tool/flutter_dev.dart build web --release`
 
 Authenticatiemails gebruiken de browserhandler `/auth/action` op web, macOS,
 iOS en Android. Zie [configuratie en acceptatietests](docs/authentication-setup.md#6-gedeelde-action-url), inclusief de vereiste Firebase Support-wijziging.
@@ -97,6 +100,21 @@ Maak met `python3 tool/package_admin_windows.py` een deelbaar testpakket.
 Pak `build/admin-windows-test.zip` op de Windows-pc uit en start `start.cmd`.
 Node.js 22 en Java 21+ zijn eenmalig nodig; Blaze en productieaccounts niet.
 Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
+
+## App-informatie
+
+Open na het inloggen het menu en kies **Info**, direct onder **Instellingen**.
+Het infovenster toont de appnaam, versie, buildnummer, Git-branch, korte
+Git-commit, lokale bouwdatum in `DD-MM-YYYY HH:mm` en platform. Via het venster kun je de
+opensourcelicenties bekijken.
+
+Start of bouw vanaf de hoofdmap met `dart tool/flutter_dev.dart`. Gebruik
+`dart tool/flutter_dev.dart build <platform> [opties]` voor de build.
+De runner leest het gedeelde buildnummer uit `pubspec.yaml`, verwerkt
+eventueel `--build-name` en stempelt de actuele bouwtijd. Verhoog het
+buildnummer in `pubspec.yaml` voor een volgende Play-upload. De runner weigert
+een afwijkend `--build-number`. Bij een rechtstreeks `flutter build` of
+`flutter run` levert Flutter deze appmetadata niet mee.
 
 ## Android-testversie delen
 

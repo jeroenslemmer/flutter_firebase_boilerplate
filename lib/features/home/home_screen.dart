@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../../core/widgets/debug_info.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../auth/auth_provider.dart';
 import '../../core/theme/app_spacing.dart';
@@ -46,11 +45,8 @@ class HomeScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 AppSpacing.gapLg,
-                Text(appUser?.email ?? l10n.noEmail),
                 Text(appUser?.displayName ?? l10n.noName),
                 Text(appUser?.uid ?? l10n.noUid),
-                AppSpacing.gapLg,
-                const DebugInfo(),
               ],
             ),
           ),

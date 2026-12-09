@@ -73,6 +73,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get profile => 'Profiel';
 
   @override
+  String get info => 'Info';
+
+  @override
   String get settings => 'Instellingen';
 
   @override
@@ -147,6 +150,11 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String commitValue(String value) {
     return 'Commit: $value';
+  }
+
+  @override
+  String buildNumberValue(String value) {
+    return 'Buildnummer: $value';
   }
 
   @override

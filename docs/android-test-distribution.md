@@ -6,7 +6,7 @@ De Play-app **Base App Test** gebruikt Android-pakketnaam `app.baseapp.f5a6e`
 en heeft een eigen Android-registratie binnen Firebase-project `base-app-f5a6e`.
 De eerdere debug-APK met de voorbeeldpakketnaam is een aparte installatie.
 
-Bouw met `flutter build appbundle --release`. Upload
+Bouw met `dart tool/flutter_dev.dart build appbundle --release`. Upload
 `build/app/outputs/bundle/release/app-release.aab` in Play Console onder
 **Intern testen → Nieuwe release**. Gebruik Play App Signing, voeg de
 testaccounts toe en deel de deelname-link zodra de release beschikbaar is.
@@ -27,7 +27,7 @@ Test ook wachtwoordherstel via Chrome en terugkeer via **Inloggen op app**.
 Vanuit de projectmap:
 
 ```sh
-flutter build apk --release
+dart tool/flutter_dev.dart build apk --release
 ```
 
 Het bestand staat vervolgens in `build/app/outputs/flutter-apk/app-release.apk`.
@@ -35,7 +35,7 @@ Deze universele APK bevat de ondersteunde Android-architecturen; testers hoeven
 niet zelf een variant te kiezen. Opnieuw bouwen vervangt het bestand op dit pad.
 
 Het releasecommando gebruikt de uploadsleutel als de lokale signingconfiguratie
-aanwezig is. Gebruik voor een lokale debugtest `flutter build apk --debug`.
+aanwezig is. Gebruik voor een lokale debugtest `dart tool/flutter_dev.dart build apk --debug`.
 Android vereist dezelfde handtekening om een bestaande installatie bij te
 werken. Verwijderen van de bestaande app kan lokale appgegevens wissen.
 

@@ -101,7 +101,7 @@ bestaande inlogknop.
 
 Ingebruikname voor dit project:
 
-1. Bouw met `flutter build web` en deploy met `firebase deploy --only hosting`.
+1. Bouw met `dart tool/flutter_dev.dart build web` en deploy met `firebase deploy --only hosting`.
 2. Controleer `https://base-app-f5a6e.web.app/auth/action` en controleer dat
    `base-app-f5a6e.web.app` onder Authorized domains staat.
 3. Vraag bij `EMAIL_TEMPLATE_UPDATE_NOT_ALLOWED` Firebase Support om de gedeelde
@@ -194,11 +194,19 @@ accounts en Firestore-profielen. Beheerrollen zijn geen door gebruikers wijzigba
 profielvelden. De handleiding beschrijft bootstrap, rechten, deployment en
 acceptatietests op web, macOS, iOS en Android.
 
+## macOS-ondertekening
+
+Bij `No profiles for … were found` heeft Xcode een ontwikkelprofiel voor de
+macOS-bundle-ID nodig. Meld je zo nodig in Xcode aan bij het Apple-account voor
+het team onder **Runner → Signing & Capabilities**. Laat Xcode het profiel
+ophalen door **Runner** eenmaal op **My Mac** te bouwen met automatische
+ondertekening. Bouw daarna opnieuw met `dart tool/flutter_dev.dart build macos --debug`.
+
 ## iOS-test op een fysieke iPhone
 
 Kies in Xcode bij **Runner → Signing & Capabilities** je Personal Team
 en gebruik automatische signing. Installeer vanuit de projectmap met
-`flutter run --profile -d <device-id>`. Open de app eenmaal, sluit hem
+`dart tool/flutter_dev.dart --profile -d <device-id>`. Open de app eenmaal, sluit hem
 helemaal af en test vervolgens **Open de app** vanuit Safari na
 wachtwoordherstel. Profile kan zelfstandig starten.
 

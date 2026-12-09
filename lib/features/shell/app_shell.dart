@@ -4,6 +4,7 @@ import '../home/home_screen.dart';
 import '../profile/profile_screen.dart';
 import '../settings/settings_screen.dart';
 import '../../l10n/app_localizations.dart';
+import '../../core/build_info.dart';
 
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
@@ -45,12 +46,32 @@ class _AppShellState extends State<AppShell> {
               tooltip: l10n.menu,
               icon: const Icon(Icons.menu),
               onSelected: (destination) {
-                setState(() {
-                  _index = switch (destination) {
-                    _MenuDestination.profile => 1,
-                    _MenuDestination.settings => 2,
-                  };
-                });
+                switch (destination) {
+                  case _MenuDestination.profile:
+                    setState(() => _index = 1);
+                  case _MenuDestination.settings:
+                    setState(() => _index = 2);
+                  case _MenuDestination.info:
+                    showAboutDialog(
+                      context: context,
+                      applicationName: 'Base App',
+                      applicationVersion: BuildInfo.version.isEmpty
+                          ? null
+                          : l10n.versionValue(BuildInfo.versionName),
+                      children: [
+                        const SizedBox(height: 8),
+                        if (BuildInfo.buildNumber case final number?)
+                          Text(l10n.buildNumberValue(number)),
+                        if (BuildInfo.gitBranch.isNotEmpty)
+                          Text(l10n.branchValue(BuildInfo.gitBranch)),
+                        if (BuildInfo.gitCommit.isNotEmpty)
+                          Text(l10n.commitValue(BuildInfo.gitCommit)),
+                        if (BuildInfo.formattedBuildDate case final date?)
+                          Text(l10n.builtValue(date)),
+                        Text(l10n.platformValue(BuildInfo.platform)),
+                      ],
+                    );
+                }
               },
               itemBuilder: (context) => [
                 PopupMenuItem(
@@ -67,6 +88,13 @@ class _AppShellState extends State<AppShell> {
                     title: Text(l10n.settings),
                   ),
                 ),
+                PopupMenuItem(
+                  value: _MenuDestination.info,
+                  child: ListTile(
+                    leading: const Icon(Icons.info_outline),
+                    title: Text(l10n.info),
+                  ),
+                ),
               ],
             ),
           ],
@@ -76,4 +104,4 @@ class _AppShellState extends State<AppShell> {
   }
 }
 
-enum _MenuDestination { profile, settings }
+enum _MenuDestination { profile, settings, info }
