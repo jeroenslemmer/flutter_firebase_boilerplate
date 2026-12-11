@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/auth_provider.dart';
@@ -44,7 +44,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _deleteAccount() async {
     final l10n = AppLocalizations.of(context)!;
-    final appUser = ref.read(authStateProvider).valueOrNull;
+    final appUser = ref.read(authStateProvider).value;
     if (appUser == null) {
       return;
     }
@@ -278,7 +278,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               AppSpacing.gapMd,
               Text(l10n.account, style: Theme.of(context).textTheme.titleLarge),
               AppSpacing.gapMd,
-              if (ref.watch(authStateProvider).valueOrNull?.usesPassword ==
+              if (ref.watch(authStateProvider).value?.usesPassword ==
                   true) ...[
                 FilledButton.tonalIcon(
                   onPressed: _isChangingPassword ? null : _changePassword,

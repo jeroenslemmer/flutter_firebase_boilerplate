@@ -1,5 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_firebase_boilerplate/core/models/app_user.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_error_message.dart';
 import 'package:flutter_firebase_boilerplate/l10n/app_localizations.dart';

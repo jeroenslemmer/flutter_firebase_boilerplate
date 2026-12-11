@@ -48,6 +48,11 @@ geen Sign in with Apple-entitlement. Zie [iOS-authenticatie instellen](docs/auth
 - [ ] Crash reporting
 - [ ] Analytics
 
+## Installatie
+
+Zie de [buildinstructies voor een verse checkout](docs/flutter-upgrade.md) voor de
+SDK-versies, lokale configuratie en buildcommando’s voor de vier platforms.
+
 ## Test
 - web app (local): dart tool/flutter_dev.dart -d chrome --web-hostname localhost --web-port 7357
 - Flutter: `flutter test`

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_links/app_links.dart';
 
@@ -28,6 +28,7 @@ void main() async {
   final prefs = await SharedPreferences.getInstance();
 
   final container = ProviderContainer(
+    retry: (_, _) => null,
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
   );
 
@@ -50,7 +51,7 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(deviceSettingsProvider);
-    final profile = ref.watch(userProfileProvider).valueOrNull;
+    final profile = ref.watch(userProfileProvider).value;
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

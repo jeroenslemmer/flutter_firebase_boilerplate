@@ -1,3 +1,15 @@
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+    }
+}
+
+// Use the current Firebase Android BoM across the FlutterFire plugins.
+extra["FlutterFire"] = mapOf("FirebaseSDKVersion" to "35.3.0")
+
 allprojects {
     repositories {
         google()
