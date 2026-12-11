@@ -2,6 +2,24 @@
 
 Laatst bijgewerkt op 9 december 2026. Zeg **“Pak de draad op”** om hiermee te hervatten.
 
+## Webreleasebuild op 9 december
+
+De lokale releasebuild vanaf `b405748` is geslaagd en staat in `build/web`.
+De build is niet gedeployed of handmatig in een browser getest. macOS, iOS en
+Android zijn in deze ronde niet opnieuw getest. Alleen de voortgang is
+bijgewerkt. Volgende stap: open de webbuild lokaal en controleer **Menu → Info**.
+
+## iPhone-debugbuild op 9 december
+
+De eerste run meldde een ontbrekende `TARGET_BUILD_DIR`. Bij herhaling gaf
+Xcode de buildmap wel terug en lukten de Debug-build en installatie op de
+fysieke iPhone. iOS weigerde de app te starten vanwege ondertekening,
+entitlements of een niet-vertrouwd ontwikkelaarsprofiel. Volgende stap: open
+de app op het toestel en vertrouw het ontwikkelaarsprofiel als iOS daarom
+vraagt. Daarna `./run_dev -d <apparaat-id>` opnieuw uitvoeren.
+Geen broncode- of signingwijzigingen. Web, macOS en Android zijn voor deze
+diagnose niet opnieuw getest. Info staat in commit `b405748`.
+
 ## macOS-build op 9 december
 
 De Debug-build strandde op het ontbrekende Mac-ontwikkelprofiel. Xcode heeft
