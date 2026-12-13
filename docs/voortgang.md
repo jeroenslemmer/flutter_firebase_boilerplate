@@ -2,6 +2,16 @@
 
 Laatst bijgewerkt op 13 december 2026.
 
+## Handmatige starttest · 13 december 2026
+
+- [MAN-INSTANCE](testing/acceptatie.md#starttest-per-platform) is nu een
+  vaste controle voor web, macOS, iOS en Android. Meerdere webtabbladen
+  zijn toegestaan. Windows en Linux volgen bij toekomstige ondersteuning.
+- Alleen de testprocedure is uitgebreid. Geen nieuwe tests uitgevoerd.
+  De eerdere macOS-uitkomst staat hieronder. Web, iOS en Android staan open.
+- Volgende stap: neem de starttest en terugkeer via de herstellink mee
+  bij de fysieke iPhone-test op woensdag 16 december.
+
 ## Eén macOS-app tegelijk · 13 december 2026
 
 - De macOS-app vergrendelt vóór Flutter-start een bestand per bundel-ID
