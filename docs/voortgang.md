@@ -2,6 +2,40 @@
 
 Laatst bijgewerkt op 13 december 2026.
 
+## Overdracht tussen beide Macs · 13 december 2026
+
+Controleer op elke Mac eerst `git status -sb`. Haal bij een schone werkmap
+de laatste versie van main op met `git pull --ff-only origin main`. Controleer
+de recente commits en draai `dart tool/testing/run.dart checks`.
+
+### Beveiliging stap 1 · wachtwoordherstel
+
+- Native herstelregistratie gebruikt per aanvraag een nieuwe salt en SHA-256
+  in plaats van de leesbare UID (cedf11c). Dit is geen versleuteling.
+- Web onthoudt het bevestigde hersteladres (f24c5a2), controleert de cache
+  opnieuw (779a8e6) en gebruikt de e-mailhint bij een onthouden adres (fa91aab).
+  Hosting gepubliceerd. Beide routes en vier webbestanden live gecontroleerd.
+- Laatste controle vóór overdracht geslaagd: analyse, 35 Flutter-tests en
+  vertalingen. Geen nieuwe platformbuild tijdens de overdracht.
+- Web: herstel geslaagd in incognito. Na de laatste wijziging verscheen het
+  adres ook in het normale profiel na verversen. Volledige herhaling in dat
+  profiel en de aparte geautomatiseerde Chrome-test blijven open.
+- macOS: reguliere hersteltest geslaagd vóór de laatste webcorrecties.
+  Android 16-emulator en iOS-simulator: herstel, terugkeer, ingevuld adres
+  en opnieuw inloggen bevestigd. Fysieke apparaten nog niet getest.
+- [Spiekbrief](testing/cheatsheet.md) toegevoegd (cc5ee76). macOS-projectformaat
+  apart bijgewerkt (ac1d97a), projectbestand met plutil gecontroleerd.
+
+### Eerstvolgende test
+
+Vraag op de iOS-simulator uitgelogd herstel aan voor testaccount A, meld in
+de app B aan en keer na herstel van A terug. B moet ingelogd blijven.
+Herhaal op Android en macOS, controleer hergebruik van de link en test op
+web dat de browserflow geen andere sessie afmeldt. Zie de
+[herstelhandleiding](native-password-recovery-return.md). Noteer resultaten
+per platform vóór stap 2 (Secure Storage). Gebruik voor de fysieke iPhone op
+woensdag 16 december de [testprocedure](testing/cheatsheet.md).
+
 ## Handmatige starttest · 13 december 2026
 
 - [MAN-INSTANCE](testing/acceptatie.md#starttest-per-platform) is nu een
