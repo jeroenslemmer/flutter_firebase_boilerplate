@@ -9,6 +9,10 @@ Zeg tegen Codex **“Pak de draad op”**. De actuele overdracht staat in
 repository, geeft een korte terugblik en hervat de afgesproken stap.
 De vaste werk- en overdrachtsafspraken staan in [AGENTS.md](AGENTS.md).
 
+Op macOS kan per gebruiker één exemplaar met dezelfde bundel-ID draaien.
+Sluit de app met ⌘Q voordat je wisselt tussen een Xcode- en Flutter-build.
+Zie [de handmatige starttest](docs/testing/acceptatie.md).
+
 ## Getting Started
 
 This project is a starting point for a Flutter application.

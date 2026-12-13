@@ -2,6 +2,23 @@
 
 Laatst bijgewerkt op 13 december 2026.
 
+## Eén macOS-app tegelijk · 13 december 2026
+
+- De macOS-app vergrendelt vóór Flutter-start een bestand per bundel-ID
+  in de appcontainer. Een tweede start stopt en probeert de bestaande
+  app te activeren.
+- Swift-typecontrole met FlutterMacOS en een vervangende pluginregistratie
+  geslaagd. Een losse Swift-proef blokkeerde tien extra processen en
+  liet herstart toe na geforceerd en normaal afsluiten.
+- AUTO-MACOS bleef in de sandbox geblokkeerd bij SwiftPM. De nieuwe
+  debugbuild van 18.40 draaide met de vergrendeling actief.
+- [MAN-INSTANCE](testing/acceptatie.md) op macOS: de tweede start bracht
+  de bestaande sessie terug. Eén proces hield zowel de appvergrendeling
+  als de Firestore-vergrendeling vast. Web, iOS en Android zijn ongewijzigd.
+- Afzonderlijke wijziging `Prevent duplicate macOS app launches`. Laat de
+  lokale Xcode-projectwijziging en de e-mailfunctie buiten die commit.
+- Volgende stap: bevestig ook de normale herstart van de app na ⌘Q.
+
 ## Laatst gebruikte e-mailadres · 13 december 2026
 
 - Op `main` vanaf `be58f01` vullen login en herstel het lokaal onthouden

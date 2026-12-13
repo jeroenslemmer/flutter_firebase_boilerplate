@@ -17,6 +17,7 @@ Gebruik per gestart platform deze stappen en meld bijvoorbeeld
 | Code | Verwacht resultaat |
 | --- | --- |
 | `MAN-LOGIN` | Inloggen brengt je naar het beginscherm. |
+| `MAN-INSTANCE` | Alleen macOS. Sluit oude macOS-versies. Open de nieuwe app en probeer met `open -n build/macos/Build/Products/Debug/flutter_firebase_boilerplate.app` een tweede exemplaar te starten. Controleer dat de eerste sessie behouden blijft, er één proces draait en opnieuw starten na ⌘Q lukt. |
 | `MAN-EMAIL` | Log uit en herstart de app. Controleer het vorige adres en het lege wachtwoordveld. Typ een ander testadres en open wachtwoordherstel. Controleer dat dit adres is overgenomen. Vraag herstel aan en controleer het gewijzigde adres bij terugkeer en na een herstart. |
 | `MAN-PROFILE` | Het bestaande Firestore-profiel verschijnt. |
 | `MAN-INFO` | Menu → Info toont de verwachte branch, commit en het platform. |
