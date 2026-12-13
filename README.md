@@ -65,6 +65,8 @@ SDK-versies, lokale configuratie en buildcommando’s voor de vier platforms.
 
 ## Test
 
+[Spiekbrief voor bouwen en testen](docs/testing/cheatsheet.md) · Commando’s per platform, logs en foutmeldingen.
+
 Draai lokaal analyse, Flutter-tests, vertaalcontrole en de vier builds met:
 
 ```sh

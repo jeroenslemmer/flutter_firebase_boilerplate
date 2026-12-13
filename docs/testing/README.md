@@ -1,5 +1,7 @@
 # Lokaal testen
 
+[Spiekbrief voor bouwen en testen](cheatsheet.md) · Snel een build maken, de app starten of een fout onderzoeken.
+
 Gebruik op beide Macs de toolchain uit de [installatiehandleiding](../flutter-upgrade.md).
 Start in de projectmap.
 
