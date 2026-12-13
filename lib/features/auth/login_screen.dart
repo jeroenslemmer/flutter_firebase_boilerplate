@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,6 +14,13 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/password_field.dart';
 import '../../l10n/app_localizations.dart';
 
+// Match the recovery form for a remembered web address. Keep username
+// suggestions for first-time sign-in and native password managers.
+List<String> loginEmailHints({required bool web, required bool remembered}) =>
+    web && remembered
+        ? const [AutofillHints.email]
+        : const [AutofillHints.username, AutofillHints.email];
+
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
 
@@ -23,6 +31,7 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   late final TextEditingController _emailController;
 
+  late final List<String> _emailHints;
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
@@ -35,6 +44,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.initState();
     _emailController = TextEditingController(
       text: ref.read(preferencesServiceProvider).lastEmail,
+    );
+    _emailHints = loginEmailHints(
+      web: kIsWeb,
+      remembered: _emailController.text.isNotEmpty,
     );
   }
 
@@ -107,10 +120,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   TextFormField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [
-                      AutofillHints.username,
-                      AutofillHints.email,
-                    ],
+                    autofillHints: _emailHints,
                     textInputAction: TextInputAction.next,
                     decoration: InputDecoration(labelText: l10n.email),
                     validator: (value) =>

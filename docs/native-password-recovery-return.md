@@ -139,6 +139,12 @@ Vraag op **web** een nieuwe herstelmail aan, wijzig het wachtwoord en kies
 succespagina. Controleer na **Inloggen op web** het ingevulde hersteladres
 en het lege wachtwoordveld zonder browser-autofill. Herhaal met een ander
 eerder opgeslagen adres op het hostingdomein.
+
+Controleer ook in het normale browserprofiel met automatisch invullen aan.
+Open /login opnieuw zonder nieuwe herstelmail. Controleer of het adres
+zichtbaar en bewerkbaar is. Wis het veld, kies **Wachtwoord vergeten** en
+controleer of het opgeslagen adres daar verschijnt. Ga terug zonder verzenden.
+Het bewust gewiste veld blijft leeg tot de pagina opnieuw wordt geladen.
 Controleer ook oude mails, ongeldige/verlopen codes en NL/EN/FR.
 Een al gebruikte herstelcode hoort bij opnieuw openen te worden geweigerd.
 

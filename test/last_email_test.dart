@@ -125,4 +125,47 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('first@example.test'), findsOneWidget);
   });
+
+  test('only remembered web addresses use the recovery email hint', () {
+    for (final web in [true, false]) {
+      for (final remembered in [true, false]) {
+        expect(
+          loginEmailHints(web: web, remembered: remembered),
+          web && remembered
+              ? [AutofillHints.email]
+              : [AutofillHints.username, AutofillHints.email],
+        );
+      }
+    }
+  });
+
+  testWidgets(
+    'a cleared login stays editable and a fresh login restores the address',
+    (tester) async {
+      await PreferencesService(prefs).saveLastEmail('first@example.test');
+      await showLogin(tester);
+      final field = find.byType(EditableText).first;
+      await tester.enterText(field, '');
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      expect(find.text('first@example.test'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(tester.widget<EditableText>(field).controller.text, isEmpty);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await prefs.reload();
+      await showLogin(tester);
+      expect(
+        tester.widget<EditableText>(field).controller.text,
+        'first@example.test',
+      );
+      expect(
+        tester
+            .widget<EditableText>(find.byType(EditableText).last)
+            .controller
+            .text,
+        isEmpty,
+      );
+    },
+  );
 }
