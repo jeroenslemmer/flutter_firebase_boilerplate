@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/app_spacing.dart';
@@ -73,7 +73,7 @@ class _EmailVerificationScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final email = ref.watch(authStateProvider).valueOrNull?.email;
+    final email = ref.watch(authStateProvider).value?.email;
 
     return Scaffold(
       body: Center(

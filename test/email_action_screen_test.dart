@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_controller.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_provider.dart';

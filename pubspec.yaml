@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+3
 
 environment:
-  sdk: ^3.11.4
+  sdk: ^3.14.3
+  flutter: ">=3.50.3"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -34,17 +35,19 @@ dependencies:
     sdk: flutter
   flutter_web_plugins:
     sdk: flutter
-  flutter_riverpod: ^2.6.1
+  flutter_riverpod: ^3.5.0
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.8
-  firebase_core: ^4.10.0
-  firebase_auth: ^6.5.2
+  cupertino_icons: ^2.0.0
+  firebase_core: ^5.2.0
+  firebase_auth: ^7.1.0
   google_sign_in: ^7.2.0
   google_sign_in_web: ^1.1.3
   local_auth: ^3.0.1
-  go_router: ^16.2.0
-  cloud_firestore: ^6.0.0
+  go_router: ^18.2.0
+  cloud_firestore: ^7.2.0
   shared_preferences: ^2.5.3
   app_links: ^7.0.0
   url_launcher: ^6.3.3

@@ -14,8 +14,7 @@ class AuthService {
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
   late final Future<void> _googleInitialization;
 
-  AuthService({Future<void> Function(String uid)? onSignedIn})
-    : _onSignedIn = onSignedIn {
+  AuthService({this._onSignedIn}) {
     _googleInitialization = _initGoogle();
   }
 
