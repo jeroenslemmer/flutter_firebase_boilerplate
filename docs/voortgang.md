@@ -2,6 +2,27 @@
 
 Laatst bijgewerkt op 13 december 2026.
 
+## Laatst gebruikte e-mailadres · 13 december 2026
+
+- Op `main` vanaf `be58f01` vullen login en herstel het lokaal onthouden
+  adres in, ook na uitloggen. Eigen invoer krijgt voorrang. Een geslaagde
+  herstelaanvraag werkt het adres bij. Het wachtwoord wordt niet opgeslagen.
+- Analyse, 29 tests en vertalingen geslaagd na correctie van de testlistener.
+  Web-release en Android-debug gebouwd (Android met `GRADLE_OPTS=-Dorg.gradle.daemon=false`).
+  Ook macOS-debug en iOS-simulator zijn in Terminal gebouwd (exitcode 0).
+  Zie `.test-logs/2026-12-13T16-30-53.107332Z-tvgkK8/summary.log`.
+- MAN-EMAIL op macOS handmatig getest zonder gemelde problemen.
+  Web, iOS en Android zijn nog niet handmatig bevestigd.
+  De fysieke iPhone-test staat gepland voor woensdag 16 december.
+- Bij de eerste MAN-EMAIL-test op macOS crashte de oudere Xcode-app bij het openen van
+  de lokale Firestore-database. De app uit de projectmap hield het
+  databasebestand vergrendeld.
+- Afzonderlijke wijziging `Remember the last email for sign-in and password recovery`.
+  Houd de bestaande lokale Xcode-wijziging buiten deze commit.
+- Volgende stap: bevestig [MAN-EMAIL](testing/acceptatie.md) op web, iOS en Android.
+
+## Eerdere upgrade en acceptatie
+
 - Doel: de upgrade op `6c555a8` accepteren op beide Macs vóór een merge.
 - Rene: builds, starts, inloggen, Firestore-profielen, Info en volledig
   wachtwoordherstel bevestigd op web, macOS, iOS-simulator en Android-emulator.

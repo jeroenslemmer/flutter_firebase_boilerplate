@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/preferences/preferences_service_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../l10n/app_localizations.dart';
 import 'auth_error_message.dart';
@@ -24,7 +25,12 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   @override
   void initState() {
     super.initState();
-    _emailController = TextEditingController(text: widget.initialEmail);
+    final email = widget.initialEmail.trim();
+    _emailController = TextEditingController(
+      text: email.isEmpty
+          ? ref.read(preferencesServiceProvider).lastEmail
+          : email,
+    );
   }
 
   @override
@@ -40,15 +46,16 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
     setState(() => _loading = true);
     final l10n = AppLocalizations.of(context)!;
+    final email = _emailController.text.trim();
     try {
       await ref
           .read(authControllerProvider)
           .sendPasswordResetEmail(
-            _emailController.text.trim(),
+            email,
             languageCode: Localizations.localeOf(context).languageCode,
           );
       if (mounted) {
-        Navigator.pop(context, true);
+        Navigator.pop(context, email);
       }
     } catch (error) {
       if (mounted) {

@@ -17,6 +17,7 @@ Gebruik per gestart platform deze stappen en meld bijvoorbeeld
 | Code | Verwacht resultaat |
 | --- | --- |
 | `MAN-LOGIN` | Inloggen brengt je naar het beginscherm. |
+| `MAN-EMAIL` | Log uit en herstart de app. Controleer het vorige adres en het lege wachtwoordveld. Typ een ander testadres en open wachtwoordherstel. Controleer dat dit adres is overgenomen. Vraag herstel aan en controleer het gewijzigde adres bij terugkeer en na een herstart. |
 | `MAN-PROFILE` | Het bestaande Firestore-profiel verschijnt. |
 | `MAN-INFO` | Menu → Info toont de verwachte branch, commit en het platform. |
 | `MAN-RECOVERY` | Vraag een nieuwe herstelmail aan. Stel in de browser een nieuw wachtwoord in en log daarmee weer in. |

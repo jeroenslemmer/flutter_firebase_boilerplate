@@ -1,9 +1,13 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/firebase/auth_service.dart';
-import 'auth_controller.dart';
-import '../../core/models/app_user.dart';
-import '../../core/router/router_refresh_notifier.dart';
 import '../../core/firebase/firestore_service.dart';
+import '../../core/models/app_user.dart';
+import '../../core/preferences/preferences_service_provider.dart';
+import '../../core/router/router_refresh_notifier.dart';
+import 'auth_controller.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) {
   return AuthService(
@@ -20,11 +24,19 @@ final authControllerProvider = Provider<AuthController>((ref) {
   return AuthController(
     ref.read(authServiceProvider),
     ref.read(firestoreServiceProvider),
+    ref.read(preferencesServiceProvider),
   );
 });
 
 final authStateProvider = StreamProvider<AppUser?>((ref) {
-  return ref.read(authServiceProvider).appUserChanges;
+  final preferences = ref.read(preferencesServiceProvider);
+  return ref.read(authServiceProvider).appUserChanges.map((user) {
+    final email = user?.email;
+    if (email != null && email.isNotEmpty) {
+      unawaited(preferences.saveLastEmail(email));
+    }
+    return user;
+  });
 });
 
 final routerRefreshProvider = Provider<RouterRefreshNotifier>((ref) {

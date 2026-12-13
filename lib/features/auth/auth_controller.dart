@@ -1,5 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
+
 import '../../core/firebase/auth_service.dart';
+import '../../core/preferences/preferences_service.dart';
 import '../../core/models/app_user.dart';
 import '../../core/firebase/firestore_service.dart';
 
@@ -7,7 +9,9 @@ class AuthController {
   final AuthService _authService;
   final FirestoreService _firestoreService;
 
-  AuthController(this._authService, this._firestoreService);
+  final PreferencesService _preferences;
+
+  AuthController(this._authService, this._firestoreService, this._preferences);
 
   Stream<User?> get authState => _authService.authStateChanges;
 
@@ -45,11 +49,12 @@ class AuthController {
   Future<void> sendPasswordResetEmail(
     String email, {
     required String languageCode,
-  }) {
-    return _authService.sendPasswordResetEmail(
+  }) async {
+    await _authService.sendPasswordResetEmail(
       email,
       languageCode: languageCode,
     );
+    await _preferences.saveLastEmail(email);
   }
 
   Future<String> verifyPasswordResetCode(String code) {
@@ -81,6 +86,7 @@ class AuthController {
     await _authService.reauthenticate(password: password);
     await _firestoreService.deleteUserProfile(appUser.uid);
     await _authService.deleteCurrentUser();
+    await _preferences.saveLastEmail('');
   }
 
   Future<void> changePassword({

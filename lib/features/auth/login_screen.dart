@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'auth_controller.dart';
 import 'auth_error_message.dart';
 import 'auth_provider.dart';
@@ -7,6 +8,7 @@ import 'forgot_password_screen.dart';
 import 'register_screen.dart';
 import 'widgets/apple_sign_in_button.dart';
 import 'widgets/google_sign_in_button.dart';
+import '../../core/preferences/preferences_service_provider.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/password_field.dart';
 import '../../l10n/app_localizations.dart';
@@ -19,7 +21,8 @@ class LoginScreen extends ConsumerStatefulWidget {
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-  final _emailController = TextEditingController();
+  late final TextEditingController _emailController;
+
   final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
@@ -27,8 +30,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   bool _loading = false;
 
+  @override
+  void initState() {
+    super.initState();
+    _emailController = TextEditingController(
+      text: ref.read(preferencesServiceProvider).lastEmail,
+    );
+  }
+
   Future<void> _openForgotPassword() async {
-    final resetEmailSent = await Navigator.push<bool>(
+    final resetEmail = await Navigator.push<String>(
       context,
       MaterialPageRoute(
         builder: (_) =>
@@ -36,7 +47,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ),
     );
 
-    if (resetEmailSent == true && mounted) {
+    if (resetEmail != null && mounted) {
+      _emailController.text = resetEmail;
+      _passwordController.clear();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(AppLocalizations.of(context)!.passwordResetEmailSent),

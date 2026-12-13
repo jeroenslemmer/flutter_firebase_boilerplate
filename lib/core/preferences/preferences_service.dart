@@ -7,16 +7,29 @@ class PreferencesService {
 
   PreferencesService(this.prefs);
 
+  static const _lastEmailKey = 'lastAuthEmail';
+
+  String get lastEmail => prefs.getString(_lastEmailKey) ?? '';
+
+  Future<void> saveLastEmail(String email) async {
+    final value = email.trim();
+    if (value == lastEmail) return;
+    try {
+      if (value.isEmpty) {
+        await prefs.remove(_lastEmailKey);
+      } else {
+        await prefs.setString(_lastEmailKey, value);
+      }
+    } on Exception {
+      // Unavailable local storage must not interrupt authentication.
+    }
+  }
+
   Future<void> saveThemeMode(String value) async {
-    await prefs.setString(
-      _themeModeKey,
-      value,
-    );
+    await prefs.setString(_themeModeKey, value);
   }
 
   String? loadThemeMode() {
-    return prefs.getString(
-      _themeModeKey,
-    );
+    return prefs.getString(_themeModeKey);
   }
 }

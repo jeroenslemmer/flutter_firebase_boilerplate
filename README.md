@@ -34,6 +34,12 @@ samples, guidance on mobile development, and a full API reference.
 - [ ] Google Sign-In (Android: OAuth-configuratie aanwezig; apparaatacceptatie nog nodig)
 - [x] Apple Sign-In (iOS; configuratie per afgeleide app vereist)
 
+Na een aanmelding of geslaagde herstelaanvraag onthoudt de app het
+e-mailadres lokaal. Bij inloggen en wachtwoordherstel blijft het adres
+bewerkbaar. Ook na uitloggen en herstarten is het zichtbaar voor iedereen
+die dezelfde app of hetzelfde browserprofiel gebruikt. Deze functie slaat
+geen wachtwoord op.
+
 Voor tests op een fysieke iPhone met een Personal Team gebruiken iOS Debug en Profile
 geen Sign in with Apple-entitlement. Zie [iOS-authenticatie instellen](docs/authentication-setup.md).
 
