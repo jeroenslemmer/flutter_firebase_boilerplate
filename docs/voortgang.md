@@ -26,8 +26,25 @@ Laatst bijgewerkt op 13 december 2026.
 - Beide Macs zijn afgevinkt voor de vier geteste platforms op `6c555a8`.
 - Commitgrens: upgrade en acceptatieverslagen gemerged naar `main` na
   expliciet akkoord. Er is geen deployment uitgevoerd.
-- Volgende stap vóór publicatie: test een getekende build op een fysieke
-  iPhone en Android-toestel, inclusief inloggen en wachtwoordherstel.
+- Fysiek Android op Galaxy A35 afgevinkt met de debug-APK van `main`
+  (`64f327a`). Inloggen, profiel, Info en wachtwoordherstel via Chrome,
+  inclusief warme en koude terugkeer, zijn bevestigd. Play-distributie
+  en Google-inloggen vielen buiten deze debugtest.
+- Volgende stap vóór publicatie: getekende build en acceptatie op
+  Rene’s fysieke iPhone. Er is niets gedeployed.
+
+## Lokale testprocedure · 13 december 2026
+
+- Doel: één reproduceerbare lokale run op beide Macs met afzonderlijke
+  stapcodes. Zie [testprocedure](testing/README.md) en
+  [handmatige acceptatie](testing/acceptatie.md).
+- Volledige run op Jeroens Mac geslaagd in een verse checkout: lockfile,
+  analyse, 25 Flutter-tests, 100 vertalingen en builds voor web, macOS,
+  iOS-simulator en Android. Losse selectie en foutafhandeling gecontroleerd.
+  De apps zijn in deze ronde niet opnieuw gestart voor acceptatie.
+- Commitgrens: klaar voor `Add local build and test workflow`.
+- Volgende stap: draai de runner ook op Rene’s Mac zodra de wijziging in
+  diens checkout staat. De fysieke iPhone-acceptatie blijft open.
 
 ## Rene’s Mac · 12 december 2026
 

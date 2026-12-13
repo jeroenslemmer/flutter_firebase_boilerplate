@@ -1,0 +1,33 @@
+# Handmatige acceptatie
+
+Noteer per ronde de commit, het platform of toestel, en per stapcode wat
+geslaagd is. Gebruik een bestaand testaccount. De bijbehorende automatische
+buildcodes staan in de [lokale testprocedure](README.md).
+
+| Code | Handmatige stap |
+| --- | --- |
+| `MAN-WEB` | Start met `dart tool/flutter_dev.dart -d chrome --web-hostname localhost --web-port 7357`. Controleer de URL na terugkeer uit de herstelmail, omdat de mail een gehoste pagina kan openen. |
+| `MAN-MACOS` | Open de app uit `AUTO-MACOS` en controleer de handtekening met `codesign --verify --deep --strict <app-pad>`. |
+| `MAN-IOS` | Start op de gewenste iOS-simulator met `dart tool/flutter_dev.dart -d <apparaat-id>`. |
+| `MAN-ANDROID` | Start op de gewenste Android-emulator met `dart tool/flutter_dev.dart -d <apparaat-id>`. |
+
+Gebruik per gestart platform deze stappen en meld bijvoorbeeld
+`MAN-IOS / MAN-INFO` als Info op de iOS-simulator niet klopt.
+
+| Code | Verwacht resultaat |
+| --- | --- |
+| `MAN-LOGIN` | Inloggen brengt je naar het beginscherm. |
+| `MAN-PROFILE` | Het bestaande Firestore-profiel verschijnt. |
+| `MAN-INFO` | Menu → Info toont de verwachte branch, commit en het platform. |
+| `MAN-RECOVERY` | Vraag een nieuwe herstelmail aan. Stel in de browser een nieuw wachtwoord in en log daarmee weer in. |
+| `MAN-RETURN-WARM` | Alleen native. Gebruik **Inloggen op app** na herstel terwijl de app op de achtergrond staat. Het inlogscherm van de app verschijnt. |
+| `MAN-RETURN-COLD` | Alleen native. Vraag een nieuwe herstelmail aan, rond het herstel af en sluit de app volledig voordat je op **Inloggen op app** tikt. De app start op het inlogscherm. |
+
+Vóór publicatie:
+
+- `MAN-IPHONE` volgt de [fysieke iPhone-procedure](../authentication-setup.md#ios-test-op-een-fysieke-iphone) met een getekende build.
+- `MAN-ANDROID-DEVICE` herhaalt de functionele checks op een fysiek toestel. De
+  [Android-distributiehandleiding](../android-test-distribution.md) beschrijft de
+  aparte Play-route en verschillen in signing.
+
+Leg relevante resultaten vast in [voortgang.md](../voortgang.md).

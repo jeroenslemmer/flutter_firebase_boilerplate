@@ -54,9 +54,19 @@ Zie de [buildinstructies voor een verse checkout](docs/flutter-upgrade.md) voor 
 SDK-versies, lokale configuratie en buildcommando’s voor de vier platforms.
 
 ## Test
-- web app (local): dart tool/flutter_dev.dart -d chrome --web-hostname localhost --web-port 7357
-- Flutter: `flutter test`
-- Firestore Security Rules: `cd firebase-tests && npm install && npm test`
+
+Draai lokaal analyse, Flutter-tests, vertaalcontrole en de vier builds met:
+
+```sh
+dart tool/testing/run.dart
+```
+
+Kies losse onderdelen met bijvoorbeeld `checks`, `builds` of `AUTO-IOS`.
+Logs en de samenvatting per uitvoering staan in `.test-logs/`.
+Zie de [testprocedure](docs/testing/README.md) voor de stapcodes en
+de [handmatige acceptatie](docs/testing/acceptatie.md) voor de vervolgtests.
+
+Firestore Security Rules apart: `cd firebase-tests && npm ci && npm test`.
 
 Meldt de macOS-build `No profiles for … were found`? Zie
 [macOS-ondertekening](docs/authentication-setup.md#macos-ondertekening).

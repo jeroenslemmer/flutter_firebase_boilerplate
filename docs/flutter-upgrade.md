@@ -90,10 +90,10 @@ hun eigen packages (1.13.0 en 1.1.8). Zie `pubspec.lock` voor de volledige lijst
    Command-line Tools en NDK 28.2.13676358 via SDK Manager. Accepteer de SDK-licenties
    met `flutter doctor --android-licenses`. Flutter schrijft
    `android/local.properties` en genereert de Gradle-wrapperbestanden.
-4. Open een verse checkout van de upgradebranch zodra die beschikbaar is en
-   voer `flutter doctor -v` uit. Voer vervolgens het blok met buildcommando’s
-   hierboven uit. Chrome is nodig om de webapp te testen. Sla de Dart- en
-   Swift-lockbestanden mee op bij wijzigingen aan packages.
+4. Open een verse checkout van `main` en voer `flutter doctor -v` uit.
+   Draai daarna `dart tool/testing/run.dart` voor de [lokale controles en builds](testing/README.md).
+   Gebruik Chrome voor de webtest en bewaar de Dart- en Swift-lockbestanden
+   bij wijzigingen aan packages.
 
 Stap je over met een bestaande werkmap, voer dan eerst `flutter clean` uit.
 Oude CocoaPods-buildproducten kunnen anders bij de macOS-linkstap worden

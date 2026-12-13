@@ -53,3 +53,6 @@ app.*.map.json
 
 # Generated build information
 lib/core/generated/build_info.dart
+
+# Local test runner output
+/.test-logs/
