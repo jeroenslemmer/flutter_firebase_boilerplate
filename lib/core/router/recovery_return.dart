@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -28,9 +32,8 @@ abstract final class RecoveryReturn {
 
   static Uri continueUri(String target) {
     if (!_targets.contains(target)) throw ArgumentError.value(target);
-    return Uri.parse(
-      origin,
-    ).replace(path: '/auth/return', queryParameters: {'target': target});
+    return Uri.parse(origin)
+        .replace(path: '/auth/return', queryParameters: {'target': target});
   }
 
   /// Never launch an address supplied in the email. Only a known marker is read.
@@ -56,14 +59,23 @@ abstract final class RecoveryReturn {
 
   static bool isLoginLink(Uri uri) => uri.toString() == loginUri.toString();
 
+  // Local account matching only. This digest is not an authentication token.
+  static String _digest(String salt, String? uid) =>
+      sha256.convert(utf8.encode(jsonEncode([salt, uid]))).toString();
+
   /// The public link alone must not log an unrelated signed-in account out.
   static Future<void> rememberRequest(
     SharedPreferences prefs,
     String? uid, {
     DateTime? now,
   }) async {
+    final random = Random.secure();
+    final salt = base64Url.encode(
+      List.generate(16, (_) => random.nextInt(256)),
+    );
     await prefs.setStringList(_requestKey, [
-      uid ?? '',
+      salt,
+      _digest(salt, uid),
       (now ?? DateTime.now()).millisecondsSinceEpoch.toString(),
     ]);
   }
@@ -76,7 +88,9 @@ abstract final class RecoveryReturn {
     final request = prefs.getStringList(_requestKey);
     if (request == null) return false;
     await prefs.remove(_requestKey);
-    if (request.length != 2 || request.first != (uid ?? '')) return false;
+    if (request.length != 3 || request[1] != _digest(request.first, uid)) {
+      return false;
+    }
     final timestamp = int.tryParse(request.last);
     if (timestamp == null) return false;
     final age = (now ?? DateTime.now()).millisecondsSinceEpoch - timestamp;

@@ -34,6 +34,22 @@ tonen. Een andere inmiddels aangemelde gebruiker wordt niet uitgelogd. In dat
 geval kan de normale router naar het bestaande startscherm gaan. Er worden geen
 tokens via de link overgedragen en er vindt geen automatische aanmelding plaats.
 
+## Lokale controle en regressietest
+
+Android, iOS en macOS bewaren per aanvraag 16 willekeurige bytes als salt,
+een SHA-256-hash van de salt en de gebruikers-ID (of null) en het tijdstip.
+Dit is geen encryptie. De app controleert de leeftijd bij terugkeer en verwijdert
+de registratie bij het uitlezen. Zonder terugkeer blijft die staan tot een
+volgende aanvraag. Ook oude registraties met een leesbare ID worden pas bij
+terugkeer verwijderd of bij een nieuwe aanvraag overschreven. Ze leiden na
+een update niet tot automatisch uitloggen. De herstelmail blijft bruikbaar.
+
+Voer op elk native platform met testaccounts een herstel uit, herhaal de link
+en test een accountwissel vóór terugkeer. Alleen de eerste terugkeer binnen
+een uur voor hetzelfde account mag uitloggen. Controleer op web dat herstel
+in de browser blijft en geen lokale terugkeerregistratie aanmaakt.
+`test/recovery_return_test.dart` draait mee met de standaardtests.
+
 ## Configuratie per afgeleide app
 
 | Instelling | Boilerplate | Aanpassen voor een afgeleide app |

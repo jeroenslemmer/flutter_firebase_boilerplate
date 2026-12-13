@@ -86,4 +86,33 @@ void main() {
       );
     },
   );
+
+  const key = 'passwordRecoveryReturnRequest';
+  test(
+    'recovery stores no raw UID and varies the digest per request',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      const uid = 'private-user-id';
+      await RecoveryReturn.rememberRequest(prefs, uid);
+      await prefs.reload();
+      final first = prefs.getStringList(key)!;
+      expect(first.join(), isNot(contains(uid)));
+      await RecoveryReturn.rememberRequest(prefs, uid);
+      await prefs.reload();
+      expect(prefs.getStringList(key)![1], isNot(first[1]));
+      expect(await RecoveryReturn.consumeRequest(prefs, uid), isTrue);
+      expect(await RecoveryReturn.consumeRequest(prefs, uid), isFalse);
+    },
+  );
+
+  test('rejects and clears legacy plaintext requests', () async {
+    SharedPreferences.setMockInitialValues({
+      key: ['alice', DateTime.now().millisecondsSinceEpoch.toString()],
+    });
+    final prefs = await SharedPreferences.getInstance();
+    expect(await RecoveryReturn.consumeRequest(prefs, 'alice'), isFalse);
+    await prefs.reload();
+    expect(prefs.containsKey(key), isFalse);
+  });
 }
