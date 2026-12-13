@@ -135,7 +135,10 @@ Voer op **macOS, iOS en Android** elk afzonderlijk uit:
    geen Firebase-sessie wist. Test Google-login opnieuw na de linkconfiguratie.
 
 Vraag op **web** een nieuwe herstelmail aan, wijzig het wachtwoord en kies
-**Inloggen op web**. Controleer dat **Inloggen op app** als tweede optie verschijnt.
+**Inloggen op web**. Controleer dat **Inloggen op app** als tweede optie verschijnt op de
+succespagina. Controleer na **Inloggen op web** het ingevulde hersteladres
+en het lege wachtwoordveld zonder browser-autofill. Herhaal met een ander
+eerder opgeslagen adres op het hostingdomein.
 Controleer ook oude mails, ongeldige/verlopen codes en NL/EN/FR.
 Een al gebruikte herstelcode hoort bij opnieuw openen te worden geweigerd.
 

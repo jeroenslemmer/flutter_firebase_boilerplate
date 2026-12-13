@@ -1,3 +1,7 @@
+import 'package:flutter_firebase_boilerplate/core/preferences/preferences_provider.dart';
+import 'package:flutter_firebase_boilerplate/features/auth/login_screen.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_controller.dart';
@@ -103,6 +107,68 @@ void main() {
     );
     expect(find.widgetWithText(TextButton, l10n.openNativeApp), findsOneWidget);
   });
+
+  for (final target in [null, 'ios']) {
+    testWidgets('web login remembers verified reset email (target: $target)', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({
+        'lastAuthEmail': 'old@example.test',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final router = GoRouter(
+        routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => EmailActionScreen(
+              mode: 'resetPassword',
+              actionCode: 'test-code',
+              continueUrl: target == null
+                  ? null
+                  : RecoveryReturn.continueUri(target).toString(),
+            ),
+          ),
+          GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+        ],
+      );
+      addTearDown(router.dispose);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWithValue(FakeActionController()),
+            sharedPreferencesProvider.overrideWithValue(prefs),
+          ],
+          child: MaterialApp.router(
+            routerConfig: router,
+            locale: const Locale('en'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      for (final index in [0, 1]) {
+        await tester.enterText(
+          find.byType(TextFormField).at(index),
+          'new-password',
+        );
+      }
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      await tester.ensureVisible(find.text(l10n.savePassword));
+      await tester.tap(find.text(l10n.savePassword));
+      await tester.pumpAndSettle();
+      expect(prefs.getString('lastAuthEmail'), 'old@example.test');
+      await tester.ensureVisible(find.text(l10n.loginInBrowser));
+      await tester.tap(find.text(l10n.loginInBrowser));
+      await tester.pumpAndSettle();
+      expect(find.byType(LoginScreen), findsOneWidget);
+      final fields = tester.widgetList<EditableText>(find.byType(EditableText));
+      expect(fields.first.controller.text, 'test@example.com');
+      expect(fields.last.controller.text, isEmpty);
+      await prefs.reload();
+      expect(prefs.getString('lastAuthEmail'), 'test@example.com');
+    });
+  }
 
   testWidgets('offers native return only after reset; keeps browser fallback', (
     tester,

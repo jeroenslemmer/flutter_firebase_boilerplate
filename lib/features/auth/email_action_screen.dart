@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/preferences/preferences_service_provider.dart';
 import '../../core/router/open_recovery_link.dart';
 import '../../core/router/recovery_return.dart';
 
@@ -118,6 +119,15 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
     }
   }
 
+  Future<void> _openWebLogin() async {
+    // The reset link may open on a different origin from the request.
+    final email = _email;
+    if (_completed && widget.mode == 'resetPassword' && email != null) {
+      await ref.read(preferencesServiceProvider).saveLastEmail(email);
+    }
+    if (mounted) context.go('/login');
+  }
+
   Future<void> _savePassword() async {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -197,12 +207,12 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
             AppSpacing.gapMd,
             Text(l10n.nativeAppReturnHint, textAlign: TextAlign.center),
             TextButton(
-              onPressed: () => context.go('/login'),
+              onPressed: _openWebLogin,
               child: Text(l10n.loginInBrowser),
             ),
           ] else ...[
             FilledButton(
-              onPressed: () => context.go('/login'),
+              onPressed: _openWebLogin,
               child: Text(
                 isPasswordReset ? l10n.loginInBrowser : l10n.backToLogin,
               ),

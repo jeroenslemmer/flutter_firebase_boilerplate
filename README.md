@@ -42,7 +42,8 @@ Na een aanmelding of geslaagde herstelaanvraag onthoudt de app het
 e-mailadres lokaal. Bij inloggen en wachtwoordherstel blijft het adres
 bewerkbaar. Ook na uitloggen en herstarten is het zichtbaar voor iedereen
 die dezelfde app of hetzelfde browserprofiel gebruikt. Deze functie slaat
-geen wachtwoord op.
+geen wachtwoord op. Na een geslaagde reset bewaart **Inloggen op web** het
+door Firebase bevestigde adres ook op het domein van de herstelpagina.
 
 Voor tests op een fysieke iPhone met een Personal Team gebruiken iOS Debug en Profile
 geen Sign in with Apple-entitlement. Zie [iOS-authenticatie instellen](docs/authentication-setup.md).
