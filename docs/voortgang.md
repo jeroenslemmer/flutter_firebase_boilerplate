@@ -42,9 +42,26 @@ Laatst bijgewerkt op 13 december 2026.
   analyse, 25 Flutter-tests, 100 vertalingen en builds voor web, macOS,
   iOS-simulator en Android. Losse selectie en foutafhandeling gecontroleerd.
   De apps zijn in deze ronde niet opnieuw gestart voor acceptatie.
-- Commitgrens: klaar voor `Add local build and test workflow`.
-- Volgende stap: draai de runner ook op Rene’s Mac zodra de wijziging in
-  diens checkout staat. De fysieke iPhone-acceptatie blijft open.
+- Rene’s Mac · 13 december 2026 · schone clone van `main` op `68d50d0`,
+  Flutter 3.50.3, Dart 3.14.3 en Xcode 27.2. De eerste volledige run eindigde met
+  exitcode 1. Zie `.test-logs/2026-12-13T15-22-24.194118Z-asP86G/summary.log`.
+- Geslaagd: AUTO-PUB, AUTO-ANALYZE, AUTO-TESTS (25) en AUTO-TRANSLATIONS
+  (100 teksten in drie talen).
+- Builds: AUTO-WEB (release) en AUTO-ANDROID (debug-APK) geslaagd.
+  AUTO-MACOS (debug) en AUTO-IOS (simulator) mislukt bij het oplossen van
+  Swift-packages door Xcode in de Codex-sandbox
+  (`sandbox-exec: sandbox_apply: Operation not permitted`).
+- Herhaling in Terminal buiten de sandbox op dezelfde commit geslaagd.
+  AUTO-PUB, AUTO-MACOS en AUTO-IOS eindigden met exitcode 0. De overige
+  vijf stappen zijn overgeslagen. Daarmee zijn alle acht stappen over
+  beide runs geslaagd. Zie `.test-logs/2026-12-13T15-27-40.946737Z-kAYNfd/summary.log`.
+- Losse selectie geslaagd (exitcode 0). AUTO-PUB en AUTO-TRANSLATIONS
+  geslaagd, zes overige stappen als overgeslagen gemeld. Zie
+  `.test-logs/2026-12-13T15-24-02.798515Z-brfvFG/summary.log`.
+- Handmatige acceptatie op alle vier platforms buiten deze ronde.
+  De fysieke iPhone-test staat voor woensdag 16 december gepland.
+- Commitgrens: alleen het testverslag van de lokale runner op Rene’s Mac.
+- Volgende stap: bouw en test woensdag de getekende app op de fysieke iPhone.
 
 ## Rene’s Mac · 12 december 2026
 
