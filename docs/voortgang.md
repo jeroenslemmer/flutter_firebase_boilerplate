@@ -124,6 +124,13 @@ woensdag 16 december de [testprocedure](testing/cheatsheet.md).
   analyse, 25 Flutter-tests, 100 vertalingen en builds voor web, macOS,
   iOS-simulator en Android. Losse selectie en foutafhandeling gecontroleerd.
   De apps zijn in deze ronde niet opnieuw gestart voor acceptatie.
+- Runner op Jeroens Mac afgevinkt op `main` (`68d50d0`), met Flutter
+  3.50.3 en Dart 3.14.3. Alle acht stapcodes slaagden in één run vanuit
+  zijn normale werkmap: lockfile, analyse, 25 Flutter-tests, 100 vertalingen
+  en builds voor web, macOS, iOS-simulator en Android.
+- De eerste run strandde bij `AUTO-MACOS` op oude buildproducten. Na het
+  apart zetten daarvan slaagden de losse macOS-build en de volledige run.
+  Dit is buildvalidatie. Handmatige appacceptatie staat hierboven.
 - Rene’s Mac · 13 december 2026 · schone clone van `main` op `68d50d0`,
   Flutter 3.50.3, Dart 3.14.3 en Xcode 27.2. De eerste volledige run eindigde met
   exitcode 1. Zie `.test-logs/2026-12-13T15-22-24.194118Z-asP86G/summary.log`.
