@@ -39,14 +39,18 @@ const _checks = <String, List<String>>{
   ],
 };
 
+const _firestore = 'firestore';
+
 String _code(String name) => 'AUTO-${name.toUpperCase()}';
 
 void _usage(IOSink output) {
   output.writeln(
-    'Gebruik: dart tool/testing/run.dart [all | checks | builds | ${_checks.keys.join(' | ')}] ...',
+    'Gebruik: dart tool/testing/run.dart [all | checks | builds | ${_checks.keys.join(' | ')} | AUTO-FIRESTORE] ...',
   );
   output.writeln('Gebruik ook stapcodes, bijvoorbeeld AUTO-IOS.');
-  output.writeln('Zonder argumenten draait alles. Logs staan in .test-logs/.');
+  output.writeln(
+    'Zonder argumenten draaien de Flutter-stappen. Logs staan in .test-logs/.',
+  );
 }
 
 Future<void> main(List<String> args) async {
@@ -66,7 +70,7 @@ Future<void> main(List<String> args) async {
     final group = groups[key];
     if (group != null) {
       selected.addAll(group);
-    } else if (_checks.containsKey(key)) {
+    } else if (_checks.containsKey(key) || key == _firestore) {
       selected.add(key);
     } else {
       stderr.writeln('Onbekend onderdeel: $name');
@@ -83,23 +87,30 @@ Future<void> main(List<String> args) async {
   stdout.writeln('Logs: ${run.path}');
 
   final outcomes = <String, String>{};
-  final pub = await _run(root, run, 'pub', [
-    'flutter',
-    'pub',
-    'get',
-    '--enforce-lockfile',
-  ]);
-  outcomes['pub'] = pub == 0 ? 'geslaagd' : 'mislukt ($pub)';
+  final needsFlutter = _checks.keys.any(selected.contains);
+  final pub = needsFlutter
+      ? await _run(root, run, 'pub', [
+          ['flutter', 'pub', 'get', '--enforce-lockfile'],
+        ])
+      : null;
+  outcomes['pub'] = pub == null ? 'overgeslagen' : _status(pub);
   for (final MapEntry(key: name, value: command) in _checks.entries) {
     if (!selected.contains(name)) {
       outcomes[name] = 'overgeslagen';
     } else if (pub != 0) {
       outcomes[name] = 'geblokkeerd door pub';
     } else {
-      final result = await _run(root, run, name, command);
-      outcomes[name] = result == 0 ? 'geslaagd' : 'mislukt ($result)';
+      outcomes[name] = _status(await _run(root, run, name, [command]));
     }
   }
+  outcomes[_firestore] = selected.contains(_firestore)
+      ? _status(
+          await _run('$root/firebase-tests', run, _firestore, [
+            ['npm', 'ci', '--no-audit', '--no-fund'],
+            ['npm', 'test'],
+          ]),
+        )
+      : 'overgeslagen';
 
   final summary = outcomes.entries
       .map((result) => '${_code(result.key)}: ${result.value}')
@@ -111,32 +122,39 @@ Future<void> main(List<String> args) async {
       : 0;
 }
 
+String _status(int code) => code == 0 ? 'geslaagd' : 'mislukt ($code)';
+
 Future<int> _run(
-  String root,
+  String workingDirectory,
   Directory logs,
   String name,
-  List<String> command,
+  List<List<String>> commands,
 ) async {
   final codeLabel = _code(name);
   stdout.writeln('Bezig: $codeLabel');
   final log = File('${logs.path}/$codeLabel.log').openWrite();
-  log.writeln(command.join(' '));
   try {
-    final process = await Process.start(
-      command.first,
-      command.skip(1).toList(),
-      workingDirectory: root,
-    );
-    await Future.wait([
-      process.stdout.forEach(log.add),
-      process.stderr.forEach(log.add),
-    ]);
-    final code = await process.exitCode;
-    log.writeln('\nExitcode: $code');
-    return code;
-  } on ProcessException catch (error) {
-    log.writeln(error);
-    return 127;
+    for (final command in commands) {
+      log.writeln(command.join(' '));
+      try {
+        final process = await Process.start(
+          command.first,
+          command.skip(1).toList(),
+          workingDirectory: workingDirectory,
+        );
+        await Future.wait([
+          process.stdout.forEach(log.add),
+          process.stderr.forEach(log.add),
+        ]);
+        final code = await process.exitCode;
+        log.writeln('\nExitcode: $code');
+        if (code != 0) return code;
+      } on ProcessException catch (error) {
+        log.writeln(error);
+        return 127;
+      }
+    }
+    return 0;
   } finally {
     await log.close();
   }

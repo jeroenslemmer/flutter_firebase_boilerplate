@@ -82,7 +82,7 @@ Logs en de samenvatting per uitvoering staan in `.test-logs/`.
 Zie de [testprocedure](docs/testing/README.md) voor de stapcodes en
 de [handmatige acceptatie](docs/testing/acceptatie.md) voor de vervolgtests.
 
-Firestore Security Rules apart: `cd firebase-tests && npm ci && npm test`.
+Firestore Security Rules apart: `dart tool/testing/run.dart AUTO-FIRESTORE`.
 
 Meldt de macOS-build `No profiles for … were found`? Zie
 [macOS-ondertekening](docs/authentication-setup.md#macos-ondertekening).
