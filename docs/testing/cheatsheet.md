@@ -52,6 +52,16 @@ Kies voor de fysieke iPhone eerst in Xcode **Runner → Signing & Capabilities �
 Tijdens een debugrun in Terminal werkt **r** voor hot reload, **R** voor
 hot restart en **q** om te stoppen.
 
+### Tekst van de Mac naar de iPhone-simulator kopiëren
+
+Als plakken vanaf de Mac niet werkt, laat dan één simulator draaien.
+
+1. Zet `pbpaste | xcrun simctl pbcopy booted` in een nieuw Terminal-tabblad.
+   Druk **nog niet op Enter**.
+2. Kopieer de gewenste tekst op je Mac met **⌘C**.
+3. Ga terug naar Terminal en druk op **Enter**.
+4. Houd het invoerveld in de simulator ingedrukt en kies **Plak**.
+
 ## Handmatig controleren
 
 - **Inloggen** · Controleer profiel en **Menu → Info**. Log uit en herstart.
