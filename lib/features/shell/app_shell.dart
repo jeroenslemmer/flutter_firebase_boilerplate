@@ -60,8 +60,7 @@ class _AppShellState extends State<AppShell> {
                           : l10n.versionValue(BuildInfo.versionName),
                       children: [
                         const SizedBox(height: 8),
-                        if (BuildInfo.buildNumber case final number?)
-                          Text(l10n.buildNumberValue(number)),
+                        Text(l10n.buildNumberValue(BuildInfo.buildNumber)),
                         if (BuildInfo.gitBranch.isNotEmpty)
                           Text(l10n.branchValue(BuildInfo.gitBranch)),
                         if (BuildInfo.gitCommit.isNotEmpty)

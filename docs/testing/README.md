@@ -44,3 +44,37 @@ via `npm test` de lokale Firestore-emulator voor
 
 De runner bouwt lokaal. Voor installatie, aanmelden en wachtwoordherstel is
 er een afzonderlijke [handmatige acceptatieprocedure](acceptatie.md).
+
+## Ontwikkelmelding
+
+1. Start een debugversie via `dart tool/flutter_dev.dart -d chrome` of
+   gebruik de apparaat-ID van de Mac, iOS-simulator of Android-emulator.
+2. Vergelijk op het inlogscherm de taak en revisie met
+   `lib/core/test_revision.dart`. Controleer na inloggen dezelfde melding
+   op Home en vergelijk het nummer met **Menu → Info**. Controleer ook
+   een smal scherm en opnieuw starten met een bestaande sessie.
+3. Bij een lege taak of revisie 000 hoort geen melding te staan.
+   Test de verborgen stand met `--dart-define=SHOW_DEV_WORK=false`.
+   Gewone profiel- en releasebuilds verbergen de melding standaard.
+   Gebruik alleen voor interne tests desgewenst
+   `--dart-define=SHOW_DEV_WORK=true`. Publiceer die testbuild niet.
+
+## Gezamenlijke webtest
+
+[Firebase Preview test](https://base-app-f5a6e--test-lfnhpc4r.web.app)
+is openbaar en gebruikt de gedeelde Firebase-backend. Gebruik testaccounts.
+Controleer de revisie op het inlogscherm. Controleer aanmelding en herstel
+apart, want een herstelmail kan naar de live omgeving verwijzen.
+Publiceer met toestemming steeds naar hetzelfde kanaal vóór de vervaldatum.
+Controleer de teruggegeven URL en datum. Voor een webpreview volstaat
+de werkmap. Voor macOS, iOS en Android op de andere Mac is een gepushte
+testcommit met dezelfde code en revisie nodig.
+
+Voer vanuit de projectmap met de aangemelde Firebase CLI de volgende
+stappen uit. Stop bij fouten. Gebruik de aparte buildmap alleen voor previews.
+
+```sh
+dart tool/flutter_dev.dart build web --release --dart-define=SHOW_DEV_WORK=true --output=build/preview/web
+python3 -c 'import json; h=json.load(open("firebase.json"))["hosting"]; h["public"]="web"; json.dump({"hosting":h},open("build/preview/firebase.json","w"))'
+(cd build/preview && firebase hosting:channel:deploy test --project base-app-f5a6e --expires 30d)
+```

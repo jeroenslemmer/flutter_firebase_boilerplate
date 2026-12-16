@@ -11,6 +11,7 @@ import 'widgets/apple_sign_in_button.dart';
 import 'widgets/google_sign_in_button.dart';
 import '../../core/preferences/preferences_service_provider.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/development_note.dart';
 import '../../core/widgets/password_field.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -18,8 +19,8 @@ import '../../l10n/app_localizations.dart';
 // suggestions for first-time sign-in and native password managers.
 List<String> loginEmailHints({required bool web, required bool remembered}) =>
     web && remembered
-        ? const [AutofillHints.email]
-        : const [AutofillHints.username, AutofillHints.email];
+    ? const [AutofillHints.email]
+    : const [AutofillHints.username, AutofillHints.email];
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -110,6 +111,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  const DevelopmentNote(),
                   Text(
                     l10n.login,
                     style: Theme.of(context).textTheme.headlineMedium,

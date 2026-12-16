@@ -135,20 +135,32 @@ Pak `build/admin-windows-test.zip` op de Windows-pc uit en start `start.cmd`.
 Node.js 22 en Java 21+ zijn eenmalig nodig; Blaze en productieaccounts niet.
 Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
 
+## Actuele bug of feature
+
+In debugmodus tonen het inlogscherm en Home de revisie en de actuele
+taak uit `activeWork` in `lib/core/test_revision.dart`. Bij een lege taak
+of revisie 000 verdwijnt de melding. De tekst hoort bij de geïnstalleerde
+build en wordt pas bijgewerkt bij een nieuwe build.
+Zie [de handmatige controle](docs/testing/README.md#ontwikkelmelding).
+
 ## App-informatie
 
 Open na het inloggen het menu en kies **Info**, direct onder **Instellingen**.
-Het infovenster toont de appnaam, versie, buildnummer, Git-branch, korte
+Het infovenster toont de appnaam, versie, buildnummer met testrevisie, Git-branch, korte
 Git-commit, lokale bouwdatum in `DD-MM-YYYY HH:mm` en platform. Via het venster kun je de
 opensourcelicenties bekijken.
+
+Zie [testrevisies](docs/testrevisies.md) voor de wijzigingen per platform.
+Bijvoorbeeld **3.001** betekent build 3, revisie 001.
 
 Start of bouw vanaf de hoofdmap met `dart tool/flutter_dev.dart`. Gebruik
 `dart tool/flutter_dev.dart build <platform> [opties]` voor de build.
 De runner leest het gedeelde buildnummer uit `pubspec.yaml`, verwerkt
-eventueel `--build-name` en stempelt de actuele bouwtijd. Verhoog het
-buildnummer in `pubspec.yaml` voor een volgende Play-upload. De runner weigert
+eventueel `--build-name` en stempelt de actuele bouwtijd. Gebruik voor een volgende
+Play-upload een goedgekeurde build met een hoger buildnummer. De runner weigert
 een afwijkend `--build-number`. Bij een rechtstreeks `flutter build` of
-`flutter run` levert Flutter deze appmetadata niet mee.
+`flutter run` blijft het nummer met revisie zichtbaar, maar ontbreken
+versie, Git-gegevens en bouwdatum.
 
 ## Android-testversie delen
 

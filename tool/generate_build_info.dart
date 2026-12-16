@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
+
 List<String> buildInfoDefines(List<String> options) {
   final pubspec = File('pubspec.yaml').readAsStringSync();
   final version = RegExp(
@@ -8,6 +10,12 @@ List<String> buildInfoDefines(List<String> options) {
   ).firstMatch(pubspec)!.group(1)!.split('+');
   final buildName = _option(options, '--build-name') ?? version.first;
   final buildNumber = version.elementAtOrNull(1);
+  if (!RegExp(r'^\d+\.\d{3,}$').hasMatch(testRevision) ||
+      testRevision.split('.').first != buildNumber) {
+    throw const FormatException(
+      'Match lib/core/test_revision.dart to pubspec.yaml (e.g. 3.001).',
+    );
+  }
   final requestedBuildNumber = _option(options, '--build-number');
   if (requestedBuildNumber != null && requestedBuildNumber != buildNumber) {
     throw const FormatException(

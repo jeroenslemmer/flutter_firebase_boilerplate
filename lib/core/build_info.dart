@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import 'test_revision.dart';
+
 class BuildInfo {
   static const version = String.fromEnvironment('APP_BUILD_VERSION');
   static const utcBuildDate = String.fromEnvironment('APP_BUILD_DATE');
@@ -7,7 +9,7 @@ class BuildInfo {
   static const gitCommit = String.fromEnvironment('APP_BUILD_COMMIT');
 
   static String get versionName => version.split('+').first;
-  static String? get buildNumber => version.split('+').elementAtOrNull(1);
+  static const buildNumber = testRevision;
 
   static String get platform => kIsWeb ? 'web' : defaultTargetPlatform.name;
 

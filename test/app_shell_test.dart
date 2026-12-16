@@ -1,5 +1,7 @@
+import 'package:flutter_firebase_boilerplate/core/widgets/development_note.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
 import 'package:flutter_firebase_boilerplate/core/models/app_user.dart';
 import 'package:flutter_firebase_boilerplate/core/preferences/preferences_provider.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_provider.dart';
@@ -37,6 +39,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(
+      find.text('$testRevision · $activeWork'),
+      DevelopmentNote.enabled &&
+              activeWork.isNotEmpty &&
+              !testRevision.endsWith('.000')
+          ? findsOneWidget
+          : findsNothing,
+    );
     expect(find.text(email), findsNothing);
     expect(find.textContaining('Versie:'), findsNothing);
     expect(find.text('Platform: $platform'), findsNothing);
@@ -64,16 +74,12 @@ void main() {
     const version = String.fromEnvironment('APP_BUILD_VERSION');
     const buildDate = String.fromEnvironment('APP_BUILD_DATE');
     final versionParts = version.split('+');
-    final buildNumber = versionParts.elementAtOrNull(1);
     const commit = String.fromEnvironment('APP_BUILD_COMMIT');
     expect(
       find.text('Versie: ${versionParts.first}'),
       version.isEmpty ? findsNothing : findsOneWidget,
     );
-    expect(
-      find.text('Buildnummer: $buildNumber'),
-      buildNumber == null ? findsNothing : findsOneWidget,
-    );
+    expect(find.text('Buildnummer: $testRevision'), findsOneWidget);
     expect(
       find.text('Commit: $commit'),
       commit.isEmpty ? findsNothing : findsOneWidget,

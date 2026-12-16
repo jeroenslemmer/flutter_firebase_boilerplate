@@ -1,6 +1,23 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 13 december 2026.
+Laatst bijgewerkt op 16 december 2026.
+
+## Testrevisies · 16 december 2026
+
+- Vanaf main 2e54c7a: 3.001 voegde de revisie aan Info toe. 3.002 toont
+  de taak en revisie op inlogscherm en Home in debug. Zie [logboek](testrevisies.md).
+- Analyse, vertalingen, 36 tests en 7 extra controles met verborgen melding geslaagd.
+  Web-release gebouwd zonder taaktekst. macOS-debug gebouwd en gestart vanuit
+  de Codex-werkmap. iOS-simulator en Android-debug gebouwd. Handmatige
+  acceptatie op alle vier open. Alle 15 bestanden zijn overgezet naar de vaste projectmap
+  `~/projecten/flutter_firebase_boilerplate` en byte voor byte gecontroleerd.
+  De eerdere builds en tests zijn daar nog niet herhaald.
+- Firebase Preview test: 3.002 gepubliceerd met melding, geldig tot 15 januari
+  2027. HTML, bootstrap en main.dart.js gelijk aan de lokale preview.
+  Zie [webtest](testing/README.md#gezamenlijke-webtest). Login nog te testen.
+- Voor de andere platforms is een testcommit en push nodig. Nog niet uitgevoerd. Volgende stap:
+  vergelijk op macOS de melding op Home met Info (3.002). Houd de eerdere
+  hersteltest met twee accounts apart.
 
 ## Overdracht tussen beide Macs · 13 december 2026
 

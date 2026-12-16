@@ -1,3 +1,5 @@
+import 'package:flutter_firebase_boilerplate/core/widgets/development_note.dart';
+import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_firebase_boilerplate/core/firebase/auth_service.dart';
 import 'package:flutter_firebase_boilerplate/core/firebase/firestore_service.dart';
@@ -86,6 +88,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(
+      find.text('$testRevision · $activeWork'),
+      DevelopmentNote.enabled &&
+              activeWork.isNotEmpty &&
+              !testRevision.endsWith('.000')
+          ? findsOneWidget
+          : findsNothing,
+    );
   }
 
   testWidgets(
