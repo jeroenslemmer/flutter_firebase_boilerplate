@@ -14,7 +14,7 @@ test('profile edits cannot inject roles or timestamps', () => {
   for (const extra of [{role: 'admin'}, {createdAt: 0}, {lastLogin: 0}]) {
     assert.throws(() => profilePatch({...profile, ...extra}));
   }
-  for (const invalid of [{language: 'de'}, {themeMode: 'sepia'}, {profileComplete: 'true'}]) {
+  for (const invalid of [{language: 'xx'}, {language: ''}, {language: 'no'}, {themeMode: 'sepia'}, {profileComplete: 'true'}]) {
     assert.throws(() => profilePatch({...profile, ...invalid}));
   }
 });

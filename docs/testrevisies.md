@@ -9,6 +9,33 @@ build. Een oudere installatie bevat de nieuwe wijziging nog niet.
 
 | Versie | Build.revisie | Wijziging | Web | macOS | iOS | Android |
 | --- | --- | --- | --- | --- | --- | --- |
+| 1.0.0 | 3.029 | Elf profieltalen in beheer, alleen lokaal | Gebouwd | Gebouwd | Simulator gebouwd | APK gebouwd |
+| 1.0.0 | 3.028 | Achtergrond van 3.026 hersteld | Testkanaal | Gestart | Simulators gestart, toestel geïnstalleerd | Gestart |
+| 1.0.0 | 3.027 | Doorlopende schermachtergrond | Testkanaal | Gestart | Geïnstalleerd | Gestart |
+| 1.0.0 | 3.026 | Alfabetische taallijst | Testkanaal | Gestart | Gestart | Gestart |
+| 1.0.0 | 3.025 | Welkomstscherm behoudt de gekozen taal | Testkanaal | Gestart | Geïnstalleerd | Gestart |
+| 1.0.0 | 3.024 | Vijf kleurenschema’s per apparaat | Testkanaal | Gestart | Geïnstalleerd | Gestart |
+| 1.0.0 | 3.023 | Elf talen in compacte taallijst | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.022 | App-taal onder Instellingen | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.021 | Grotere naam en compacte knoppen onderaan Welkom | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.020 | WatchApp boven kleiner logo op Welkom | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.019 | Welkom met Inloggen en Nieuw account | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.018 | Updatecontrole bij hervatten testwebsite | Testbaar | — | — | — |
+| 1.0.0 | 3.017 | Effen uitklapmenu en gelijke schermachtergronden | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.016 | Uitklapmenu en gelijke achtergronden | In code | In code | In code | In code |
+| 1.0.0 | 3.015 | Thema onder Instellingen | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.014 | Welkomstscherm zonder accountnummer | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.013 | Adaptief Android-icoon zonder witte rand | — | — | — | Getest op Moto |
+| 1.0.0 | 3.012 | Vaste revisietekst onderaan alle schermen | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.011 | Inloggen onder het logo met compacte links en revisie | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.010 | Inloggen met dezelfde achtergrond als Home | Testbaar | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.009 | WatchApp-achtergrond op alle schermen | Testbaar | Testbaar | Testbaar (simulator) | Testbaar |
+| 1.0.0 | 3.008 | WatchApp-achtergrond met oranje verloop | Testbaar | Testbaar | Testbaar (simulator) | Testbaar |
+| 1.0.0 | 3.007 | WatchApp-appicoon en favicon | Testbaar | Testbaar | Testbaar (simulator) | Testbaar |
+| 1.0.0 | 3.006 | Instelbare inlogmethoden | Testbaar (lokaal) | Testbaar | Testbaar (simulator) | Testbaar |
+| 1.0.0 | 3.005 | Apple-knop ook op macOS | In code | Testbaar | In code | In code |
+| 1.0.0 | 3.004 | Google-knop gelijk aan Inloggen, zonder logo | Akkoord | Testbaar | Testbaar | Testbaar |
+| 1.0.0 | 3.003 | Lokale tussenstap met logo, niet gepubliceerd | In code | In code | In code | In code |
 | 1.0.0 | 3.002 | Actuele taak op inlog- en startscherm | Testbaar in debug, verborgen in release | Testbaar | Testbaar | Testbaar |
 | 1.0.0 | 3.001 | Info toont de gedeelde testrevisie | Testbaar | Testbaar | Testbaar | Testbaar |
 

@@ -65,7 +65,11 @@ async function detail(uid) {
   panel.append(facts, element('hr'), element('h2', 'Firestore-profiel'));
   if (profile) {
     const form = element('form');
-    const language = select('Taal', [['nl', 'Nederlands'], ['en', 'English'], ['fr', 'Français']], profile.language);
+    const language = select('Taal', [
+      ['da', 'Deens'], ['de', 'Duits'], ['en', 'Engels'], ['fr', 'Frans'],
+      ['it', 'Italiaans'], ['nl', 'Nederlands'], ['nb', 'Noors (Bokmål)'],
+      ['pl', 'Pools'], ['pt', 'Portugees'], ['es', 'Spaans'], ['sv', 'Zweeds'],
+    ], profile.language);
     const theme = select('Thema', [['system', 'Systeem'], ['light', 'Licht'], ['dark', 'Donker']], profile.themeMode);
     const check = element('label', undefined, 'check'), complete = element('input'); complete.type = 'checkbox'; complete.checked = profile.profileComplete;
     check.append(complete, document.createTextNode('Profiel compleet'));

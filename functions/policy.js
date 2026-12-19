@@ -9,7 +9,7 @@ export function canManage(actorRole, targetRole) {
 export function profilePatch(input) {
   if (!input || typeof input !== 'object' || Array.isArray(input) ||
       Object.keys(input).sort().join(',') !== 'language,profileComplete,themeMode' ||
-      !['nl', 'en', 'fr'].includes(input.language) ||
+      !['da', 'de', 'en', 'fr', 'it', 'nl', 'nb', 'pl', 'pt', 'es', 'sv'].includes(input.language) ||
       !['system', 'light', 'dark'].includes(input.themeMode) ||
       typeof input.profileComplete !== 'boolean') throw new Error('invalid-profile');
   return {language: input.language, themeMode: input.themeMode, profileComplete: input.profileComplete};

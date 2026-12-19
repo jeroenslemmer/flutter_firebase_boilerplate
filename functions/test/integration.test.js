@@ -45,6 +45,17 @@ integration('manager updates only allowed profile fields and logs the action', a
   const logs = await db.collection('adminAudit').where('action', '==', 'profile.update').get();
   assert.ok(logs.docs.some(d => d.data().actorUid === 'manager' && d.data().targetUid === 'ordinary'));
 });
+integration('all app languages survive an admin profile update and reload', async () => {
+  for (const language of ['da', 'de', 'en', 'fr', 'it', 'nl', 'nb', 'pl', 'pt', 'es', 'sv']) {
+    const profile = {language, themeMode: 'dark', profileComplete: true};
+    await api.adminUpdateProfile.run(request('manager', {uid: 'ordinary', profile}));
+    const saved = await api.adminGetUser.run(request('manager', {uid: 'ordinary'}));
+    assert.equal(saved.profile.language, language);
+  }
+  await assert.rejects(api.adminUpdateProfile.run(request('manager', {
+    uid: 'ordinary', profile: {language: 'xx', themeMode: 'dark', profileComplete: true},
+  })), error => error.code === 'invalid-argument');
+});
 integration('ordinary user and manager cannot elevate roles', async () => {
   for (const uid of ['ordinary', 'manager']) await denied(() => api.adminSetRole.run(request(uid, {uid: 'ordinary', role: 'admin'})));
   await denied(() => api.adminSetRole.run(request('admin', {uid: 'admin', role: 'user'})));

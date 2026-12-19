@@ -1,23 +1,93 @@
 # Voortgang en hervatten
 
-Laatst bijgewerkt op 16 december 2026.
+Laatst bijgewerkt op 19 december 2026.
 
-## Testrevisies · 16 december 2026
+## Huidige stand · 19 december 2026
 
-- Vanaf main 2e54c7a: 3.001 voegde de revisie aan Info toe. 3.002 toont
-  de taak en revisie op inlogscherm en Home in debug. Zie [logboek](testrevisies.md).
-- Analyse, vertalingen, 36 tests en 7 extra controles met verborgen melding geslaagd.
-  Web-release gebouwd zonder taaktekst. macOS-debug gebouwd en gestart vanuit
-  de Codex-werkmap. iOS-simulator en Android-debug gebouwd. Handmatige
-  acceptatie op alle vier open. Alle 15 bestanden zijn overgezet naar de vaste projectmap
-  `~/projecten/flutter_firebase_boilerplate` en byte voor byte gecontroleerd.
-  De eerdere builds en tests zijn daar nog niet herhaald.
-- Firebase Preview test: 3.002 gepubliceerd met melding, geldig tot 15 januari
-  2027. HTML, bootstrap en main.dart.js gelijk aan de lokale preview.
-  Zie [webtest](testing/README.md#gezamenlijke-webtest). Login nog te testen.
-- Voor de andere platforms is een testcommit en push nodig. Nog niet uitgevoerd. Volgende stap:
-  vergelijk op macOS de melding op Home met Info (3.002). Houd de eerdere
-  hersteltest met twee accounts apart.
+Versie 1.0.0, build 3, lokale revisie 3.029. De beheerpagina en profielvalidatie ondersteunen dezelfde elf talen als WatchApp. LOGIN_EMAIL=false verandert alleen het inlogscherm. Welkom en /register laten registratie toe. Geen wijzigingen aan de werkafspraken.
+
+- Analyse, 56 Flutter-tests, 55 Chrome-tests, 115 teksten per taal en de preview-updatecontrole geslaagd. Webrelease, macOS-debug met gecontroleerde handtekening, iOS-simulator en Android-debug gebouwd.
+- 12 beheertests met Node 22 en 15 Firestore-regeltests geslaagd in lokale demo-emulators. De beheerfunctie accepteert alle elf talen en weigert onbekende codes. Het beheerformulier is afzonderlijk in Chrome gecontroleerd met gesimuleerde gegevens.
+- Geen installatie of publicatie van 3.029. Testapparaten en testkanaal blijven op 3.028. Nog handmatig te controleren zijn de volledige beheerroute met testaccount en de stappen in docs/testing/acceptatie.md. Controleer voor gezamenlijk gebruik de commit op origin/main.
+- Voorgestelde commitgrenzen zijn huisstijl, vertalingen, aanmelden, instellingen, preview, acceptatiedocumentatie en beheer. De basis bij de controle was c7ab85f. Volgende stap is de overdracht na toestemming controleren op GitHub.
+
+## Testomgeving · 3.028
+
+Versie 1.0.0, build 3, revisie 3.028. De achtergrondwijziging uit 3.027 is teruggedraaid. De app gebruikt weer de achtergrond van 3.026. Eerdere functionaliteit is behouden. De onderstaande oudere notities zijn historische testresultaten.
+
+- Analyse, 56 Flutter-tests, 55 Chrome-tests, 115 teksten in 11 talen en de preview-updatecontrole geslaagd.
+- Webrelease gebouwd en aparte testpreview gecontroleerd. macOS-debug gebouwd, handtekening gecontroleerd en gestart. Android-debug gestart op Moto en emulator. iOS-debug gestart op beide simulators. Getekende profielbuild geïnstalleerd op iPhone 14. Start op dit toestel nog handmatig controleren vanwege vergrendeling.
+- In lokale demo-emulators slaagden 15 Firestore-regeltests en 11 beheertests. De beheertests slaagden met Node 24 en opnieuw met de voorgeschreven Node 22.
+- Geen productiepublicatie voor 3.028. Geen commit of push bij deze controle. Basis was c7ab85f. De buildinformatie toont de Git-basis van vóór de overdracht.
+- Volgende stap is de handmatige controle van 3.028 volgens docs/testing/acceptatie.md. De beheercorrectie is alleen in 3.029 lokaal getest.
+
+## Historische resultaten
+
+## Alfabetische taalkeuze · 19 december 2026
+
+1.0.0 build 3 revisie 3.026 sorteert op vertaalde taalnamen. Analyse schoon, 56 Flutter-tests en vier Chrome-tests geslaagd. Volgorde voor alle elf talen vergeleken met Intl.Collator. Webbuild op testkanaal geverifieerd. Gestart op Moto, emulator, Mac, iPhone 14 en twee simulators. Klaar voor aparte commit, geen commit of push uitgevoerd. Volgende stap is handmatige acceptatie via docs/testing/acceptatie.md.
+
+## Welkomsttaal · 19 december 2026
+
+1.0.0 build 3 revisie 3.025 bewaart de laatste profieltaal lokaal voor het welkomstscherm na uitloggen en herstart. Analyse schoon, 56 Flutter-tests en de Chrome-test voor elf talen geslaagd. Testkanaal gecontroleerd. Gestart op Moto, emulator, Mac en beide actieve iPhone-simulators. Geïnstalleerd op iPhone 14. Geen commit of push. Afzonderlijke commit voor taalbehoud. Volgende stap is de taalwisseling en het uitloggen handmatig controleren op de vier platformen.
+
+## Kleurenschema’s · 19 december 2026
+
+1.0.0 build 3 revisie 3.024 voegt vijf paletten per apparaat toe, los van de lichtmodus. Analyse schoon, 55 Flutter-tests geslaagd inclusief Android-, iOS- en macOS-themavarianten. Vier palettests geslaagd in Chrome. Firebase-kanaal test gepubliceerd en JavaScript vergeleken. Gestart op Mac, Moto, emulator en beide actieve iPhone-simulators. Op iPhone 14 geïnstalleerd. Volgende stap is de handmatige acceptatie van de paletten op alle platformen. Aparte commit voorgesteld voor de kleurkeuze. Eerder werk blijft ongecommit.
+
+## Elf talen · 19 december 2026
+
+3.023 breidt de bestaande talen nl, en en fr uit met de, es, pt, it, pl, sv, da en nb. Compacte rijen met gemarkeerde keuze. Taal per account. Vertalingen technisch gecontroleerd, nog geen taalreview door moedertaalsprekers.
+
+109 teksten per taal, 51 Flutter-tests, negen Chrome-tests en 15 lokale Firestore-tests geslaagd. Testkanaal geverifieerd. Gestart op de Moto en Android-emulator. Gestart op de Mac, beide simulators en de fysieke iPhone 14. Alle elf talen op 320 × 580 getest.
+
+De beheerfunctie accepteert nog drie talen. Geen commit of push.
+
+## Firestore-beveiliging · 19 december 2026
+
+De openbare regels zijn vervangen door de eigenaarregels uit firestore.rules op de gedeelde standaarddatabase van base-app-f5a6e. Alle 15 emulatortests slaagden. De actieve bron is identiek aan de geteste regels. Een anonieme leescontrole op een willekeurig testpad gaf HTTP 403 PERMISSION_DENIED. Geen app- of hostingrelease. Controleer bestaande adminAccess-rollen tegen een onafhankelijke beheerderslijst en onderzoek beschikbare toegangslogs vanwege de eerdere publieke schrijftoegang.
+
+## WatchApp boven het logo · 19 december 2026
+
+3.021 toont WatchApp groter en iets lager boven het logo. De twee compacte knoppen staan onderaan het welkomstscherm voor uitgelogde gebruikers. Ingelogde gebruikers behouden hun sessie en gaan naar Home. De bestaande verificatie en herstelroutes blijven beschikbaar.
+
+Analyse schoon. 51 Flutter-tests en negen Chrome-tests geslaagd, inclusief beide knoppen, terugnavigatie en sessieregels. Webpreview met updatecontrole geverifieerd. Gestart op de Moto en Android-emulator. Gestart op de Mac, beide simulators en de fysieke iPhone 14. Twee extra controles op kleine schermen geslaagd. Geen echt account aangemaakt.
+
+Geen commit of push uitgevoerd. Volgende stap is op de apparaten MAN-START en MAN-LOGIN uit docs/testing/acceptatie.md controleren.
+
+## Uitklapbaar zijmenu · 19 december 2026
+
+Revisie 3.017 laat Instellingen en Thema binnen het rechterzijmenu in- en uitklappen. Het menu gebruikt een effen themakleur. Profiel, registratie, e-mailcontrole en wachtwoordherstel gebruiken dezelfde WatchApp-achtergrond als Home en Inloggen. De tussenversie 3.016 is vervangen.
+
+Analyse schoon, 49 Flutter-tests en zeven Chrome-tests geslaagd. Voorbeelden van het menu in beide thema’s gecontroleerd. Testkanaal geverifieerd. Gestart op de Moto en WatchApp-emulator. Ook gestart op de Mac, beide simulators en de fysieke iPhone 14. Handmatige acceptatie blijft open.
+
+Geen commit of push uitgevoerd. Volgende stap is op de telefoon de themakeuze na herstart controleren.
+
+## WatchApp-icoon · 18 december 2026
+
+Versie 1.0.0, build 3, revisie 3.007. Origineel PNG van 241 × 241 pixels,
+generator en iconen toegevoegd. Analyse schoon, 46 tests geslaagd.
+Android-APK, macOS-debug en iOS-simulator gebouwd en ingesloten iconen
+bekeken. Windows-icoon gegenereerd, geen Windows-build. Webpreview test
+gepubliceerd tot 17 januari 2027, favicon, webiconen en JS geverifieerd.
+Geen productiepublicatie of apparaatinstallaties. Inlogmethoden van 3.006
+inbegrepen met Apple uit. Apple-provider en geschikt profiel ontbreken.
+Klaar voor testcommit, geen commit of push. Volgende stap: controleer het
+tabbladicoon in Safari na verversen van de [testsite](https://test.watchapp.nl).
+
+## Google-knop · 18 december 2026
+
+Versie 1.0.0, build 3, revisie 3.004. Eén brede tekstknop zonder logo.
+Web opent een Firebase-popup. Alleen preview test gepubliceerd (tot 17 januari
+2027). Safari-knop en volledige Google-login door gebruiker bevestigd.
+Analyse, 39 Flutter-tests en drie Chrome-widgettests geslaagd.
+macOS-debug en iOS op iPhone 17-simulator gestart en knoppen visueel
+gecontroleerd. Android-debug als update op emulator en Motorola gestart.
+Native Google-login op deze revisie nog handmatig te bevestigen.
+Klaar voor testcommit, geen commit of push uitgevoerd. De iOS Profile-build 3.004 is ook geïnstalleerd op een fysieke iPhone 14.
+Ondertekening gecontroleerd, profiel geldig tot 25 december 2026.
+Start op de fysieke iPhone bevestigd.
+Zie [testlogboek](testrevisies.md) en [inlogtests](authentication-setup.md).
 
 ## Overdracht tussen beide Macs · 13 december 2026
 

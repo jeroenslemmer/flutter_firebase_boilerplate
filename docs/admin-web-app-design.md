@@ -28,8 +28,7 @@ rol wijzigen is niet mogelijk. Accounts worden niet verwijderd via deze eerste v
 - Blokkeren/deblokkeren met bevestiging en uitleg over bestaande sessies.
 
 Desktop gebruikt twee kolommen; smalle schermen tonen gebruikers en details
-onder elkaar. De beheerinterface is Nederlandstalig. NL/EN/FR zijn beschikbaar
-als profieltaal voor de Flutter-gebruikersapp. Er zijn geen native beheerbuilds.
+onder elkaar. De beheerinterface is Nederlandstalig. Alle elf talen van de Flutter-app zijn beschikbaar als profieltaal. Er zijn geen native beheerbuilds.
 
 ## Beveiliging
 

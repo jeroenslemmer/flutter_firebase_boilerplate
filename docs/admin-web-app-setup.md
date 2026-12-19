@@ -22,7 +22,7 @@ De laatste admin wordt bij rolwijzigingen beschermd.
 
 - Authentication bevat e-mail, providers, verificatie en blokkering.
 - `users/{uid}` blijft het appprofiel. Beheer kan uitsluitend `language`
-  (`nl`, `en`, `fr`), `themeMode` (`system`, `light`, `dark`) en de boolean
+  (`da`, `de`, `en`, `fr`, `it`, `nl`, `nb`, `pl`, `pt`, `es`, `sv`), `themeMode` (`system`, `light`, `dark`) en de boolean
   `profileComplete` aanpassen. UID, aanmaakdatum en laatste login zijn alleen-lezen.
 - Ontbrekende appprofielen worden getoond, niet automatisch aangemaakt; de
   gebruikersapp maakt ze bij aanmelden aan.
@@ -39,8 +39,10 @@ De laatste admin wordt bij rolwijzigingen beschermd.
   projectoperators bekijken dit via Firestore Console.
 
 De browser krijgt geen directe beheerrechten op Firestore. De bestaande
-owner-only regels blijven gelden. De enige wijziging aan het profielcontract
-is het toestaan van `fr`, in overeenstemming met de bestaande taalkeuze.
+owner-only regels blijven gelden. De beheerpagina en de beheerfunctie moeten dezelfde elf taalcodes ondersteunen.
+Controleer vóór gebruik welke versie van beide onderdelen actief is. Een lokale
+wijziging werkt niet door naar de online beheeromgeving. Controleer in de
+demo-omgeving per taal dat de keuze na opslaan en herladen behouden blijft.
 
 ## Lokaal installeren
 
