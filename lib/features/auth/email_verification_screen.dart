@@ -1,3 +1,5 @@
+import '../../core/widgets/watchapp_background.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,9 +28,8 @@ class _EmailVerificationScreenState
       await ref.read(authControllerProvider).reloadCurrentUser();
       final user = ref.read(authControllerProvider).currentUser;
       if (mounted && user?.emailVerified != true) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.emailNotVerifiedYet)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.emailNotVerifiedYet)));
       }
     } catch (error) {
       if (mounted) {
@@ -75,9 +76,9 @@ class _EmailVerificationScreenState
     final l10n = AppLocalizations.of(context)!;
     final email = ref.watch(authStateProvider).value?.email;
 
-    return Scaffold(
+    return WatchAppScreen(
       body: Center(
-        child: SingleChildScrollView(
+        child: Padding(
           padding: AppSpacing.formPadding,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 520),

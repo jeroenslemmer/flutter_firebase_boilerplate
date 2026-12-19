@@ -27,6 +27,39 @@ nodig.
 Gebruik nooit Firebase-configuratie of OAuth-client-id's van de boilerplate in
 een productie-app.
 
+## Inlogmethoden kiezen
+
+Stel per afgeleide app en per build in welke knoppen het inlogscherm toont.
+De waarden werken op Android, iOS, macOS en web.
+
+| Flutter-optie | Standaard | Op het inlogscherm |
+| --- | --- | --- |
+| `LOGIN_EMAIL` | `true` | E-mail en wachtwoord, registratie en wachtwoordherstel |
+| `LOGIN_GOOGLE` | `true` | Inloggen met Google |
+| `LOGIN_APPLE` | `false` | Inloggen met Apple |
+
+Bewaar de gewenste waarden in een JSON-bestand per app, bijvoorbeeld
+`login.json` met `{"LOGIN_EMAIL": true, "LOGIN_GOOGLE": true, "LOGIN_APPLE": true}`.
+Gebruik steeds hetzelfde bestand voor de betreffende builds. Zet er geen
+geheimen in. Voer na aanpassingen een nieuwe build uit.
+
+```sh
+dart tool/flutter_dev.dart -d macos --dart-define-from-file=login.json
+dart tool/flutter_dev.dart build web --dart-define-from-file=login.json
+dart tool/flutter_dev.dart build apk --debug --dart-define=LOGIN_GOOGLE=false
+```
+
+Houd ten minste één werkende methode aan. Als alles uitstaat, verschijnt
+een melding. Deze instellingen regelen alleen het inlogscherm. Ze wijzigen
+geen Firebase-providers, sessies of toegang voor bestaande accounts.
+Bij `LOGIN_EMAIL=false` verdwijnen de e-mailvelden, de registratielink en
+wachtwoordherstel op het inlogscherm. **Nieuw account** op Welkom en de
+route `/register` blijven beschikbaar. Deze optie blokkeert geen registratie
+bij Firebase.
+
+Test met alle drie de knoppen, daarna elke methode afzonderlijk. Controleer
+ook dat een sociaal account zonder ingevulde e-mail kan aanmelden.
+
 ## 2. Google-login
 
 - Android: registreer de debug- en release-SHA-certificaten in Firebase.
@@ -37,9 +70,12 @@ een productie-app.
   om een Firebase ID-token te verkrijgen. Gebruik hier geen Android client-id.
 - iOS/macOS: controleer URL schemes en het gegenereerde
   `GoogleService-Info.plist`.
-- Web: vervang de Google web client-id in `lib/core/firebase/auth_service.dart`
-  door die van de afgeleide app. Maak dit bij verdere productisering bij
-  voorkeur onderdeel van de buildconfiguratie.
+- Web gebruikt Firebase Auth via `signInWithPopup(GoogleAuthProvider())`.
+  Controleer in Firebase Authentication of Google actief is en het webdomein
+  is toegestaan. Test in Safari of de Google-knop even breed en afgerond is
+  als Inloggen, zonder logo. Controleer accountkeuze, annuleren, opnieuw
+  aanmelden en terugkeer naar Home. De webclient-ID in AuthService blijft
+  nodig voor Android.
 
 ## 3. Apple-login
 
@@ -48,8 +84,18 @@ een productie-app.
    Service ID, Team ID, Key ID en private key in.
 3. Open `ios/Runner.xcworkspace` en controleer bij **Signing & Capabilities** dat
    Sign in with Apple gekoppeld is aan het juiste team en bundle-id.
-De iOS-entitlement staat al in het project; Apple Developer en Firebase
-moeten nog per afgeleide app worden gekoppeld.
+4. Voor macOS open je `macos/Runner.xcworkspace`. Gebruik een geschikt
+   ontwikkelteam en voeg **Sign in with Apple** toe aan Runner voor de
+   gewenste buildconfiguratie. Controleer dat het ondertekende profiel
+   `com.apple.developer.applesignin` toestaat. Het huidige persoonlijke
+   debugprofiel bevat dit recht niet.
+5. Registreer voor web en Android de Apple Services ID met het Firebase
+   auth-domein en de terugkeer-URL `https://<auth-domein>/__/auth/handler`.
+   Controleer in Firebase ook de toegestane webdomeinen en de SHA-1 van
+   de Android-app. Web gebruikt een pop-up en Android de browser via Firebase.
+6. Activeer `--dart-define=LOGIN_APPLE=true` alleen voor ingerichte builds.
+   Controleer op ieder platform de Apple-knop, accountkeuze, annuleren en
+   terugkeer naar Home. Vergelijk bij hetzelfde Apple-account ook de Firebase-UID.
 
 ## 4. Firestore en accountverwijdering
 

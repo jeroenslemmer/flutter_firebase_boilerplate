@@ -1,7 +1,10 @@
+import '../../core/widgets/watchapp_background.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../core/preferences/preferences_service_provider.dart';
 import '../../core/router/open_recovery_link.dart';
 import '../../core/router/recovery_return.dart';
@@ -165,9 +168,9 @@ class _EmailActionScreenState extends ConsumerState<EmailActionScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return WatchAppScreen(
       body: Center(
-        child: SingleChildScrollView(
+        child: Padding(
           padding: AppSpacing.formPadding,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),

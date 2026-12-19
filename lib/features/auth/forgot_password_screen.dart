@@ -1,3 +1,5 @@
+import '../../core/widgets/watchapp_background.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -74,10 +76,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.resetPassword)),
+    return WatchAppScreen(
+      title: Text(l10n.resetPassword),
       body: Center(
-        child: SingleChildScrollView(
+        child: Padding(
           padding: AppSpacing.formPadding,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),

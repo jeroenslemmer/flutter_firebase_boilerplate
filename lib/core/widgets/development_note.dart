@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../test_revision.dart';
-import '../theme/app_spacing.dart';
 
 class DevelopmentNote extends StatelessWidget {
   const DevelopmentNote({super.key});
@@ -11,36 +10,44 @@ class DevelopmentNote extends StatelessWidget {
     'SHOW_DEV_WORK',
     defaultValue: kDebugMode,
   );
+  static bool get visible =>
+      enabled && activeWork.isNotEmpty && !testRevision.endsWith('.000');
+
+  // Reserve space outside the navigator so routes never scroll over the note.
+  static Widget wrap(BuildContext context, Widget? child) {
+    final content = child ?? const SizedBox.shrink();
+    if (!visible) return content;
+    return ColoredBox(
+      color: Theme.of(context).colorScheme.surface,
+      child: SafeArea(
+        top: false,
+        left: false,
+        right: false,
+        child: Column(
+          children: [
+            Expanded(child: content),
+            const DevelopmentNote(),
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
-    if (!enabled || activeWork.isEmpty || testRevision.endsWith('.000')) {
-      return const SizedBox.shrink();
-    }
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      child: Container(
-        constraints: const BoxConstraints(maxWidth: 480),
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: colors.secondaryContainer,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          children: [
-            Icon(Icons.construction, color: colors.onSecondaryContainer),
-            const SizedBox(width: AppSpacing.sm),
-            Expanded(
-              child: Text(
-                '$testRevision · $activeWork',
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.onSecondaryContainer,
-                ),
-              ),
-            ),
-          ],
+    return SafeArea(
+      top: false,
+      bottom: false,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+        child: Text(
+          '$testRevision · $activeWork',
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodySmall?.copyWith(
+            fontSize: 11,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
       ),
     );

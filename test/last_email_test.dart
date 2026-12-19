@@ -80,6 +80,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
+          builder: DevelopmentNote.wrap,
           locale: Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -105,8 +106,14 @@ void main() {
       final field = find.byType(EditableText).first;
       expect(tester.widget<EditableText>(field).controller.text, isEmpty);
       await tester.enterText(field, 'typed@example.test');
+      final note = find.byType(DevelopmentNote);
+      final before = DevelopmentNote.visible ? tester.getCenter(note) : null;
       await tester.tap(find.text('Forgot password?'));
       await tester.pumpAndSettle();
+      if (before != null) {
+        expect(note, findsOneWidget);
+        expect(tester.getCenter(note), before);
+      }
       expect(find.text('typed@example.test'), findsOneWidget);
       await tester.enterText(field, ' new@example.test ');
       await tester.tap(find.text('Send reset link'));

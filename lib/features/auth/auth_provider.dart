@@ -10,14 +10,7 @@ import '../../core/router/router_refresh_notifier.dart';
 import 'auth_controller.dart';
 
 final authServiceProvider = Provider<AuthService>((ref) {
-  return AuthService(
-    onSignedIn: (uid) =>
-        ref.read(firestoreServiceProvider).createUserIfNeeded(uid),
-  );
-});
-
-final googleInitializationProvider = FutureProvider<void>((ref) {
-  return ref.watch(authServiceProvider).googleInitialization;
+  return AuthService();
 });
 
 final authControllerProvider = Provider<AuthController>((ref) {
