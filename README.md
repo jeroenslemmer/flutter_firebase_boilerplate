@@ -166,9 +166,10 @@ Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
 ## App-informatie
 
 In ontwikkel- en acceptatiebuilds opent **Test** rechtsboven op Welkom,
-Inloggen en Home een dialoog met de aangeboden issues, commit, bouwtijd,
+Inloggen en Home een dialoog met de open tests voor dit platform en deze testsoort, commit, bouwtijd,
 versie, buildnummer, buildsoort, branch en platform. De gegevens zijn bij
-het bouwen vastgelegd en blijven offline beschikbaar. Zie de
+het bouwen vastgelegd en blijven offline beschikbaar. Ook afgekeurde tests en
+hertests blijven zichtbaar. De testvoorraad begrenst de lijst niet. Zie de
 [buildopties en controles](docs/testing/README.md#testinformatie).
 
 **Menu → Info** toont appnaam, versie, buildnummer, bouwdatum, platform

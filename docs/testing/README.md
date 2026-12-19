@@ -55,21 +55,31 @@ Gebruik voor een gedeelde test expliciet `APP_BUILD_KIND=acceptance`.
 De runner controleert dan een schone werkmap en dezelfde commit op de
 gekoppelde remote branch. Gebruik voor lokale controles development.
 
-Voor testbuilds leest de runner met de aangemelde GitHub CLI open issues met
-het label **Te accepteren**. Bij ontwikkeling komen open verwijzingen als
-`#14` uit de laatste commit erbij. Voor een specifieke selectie, bijvoorbeeld
-bij ongecommitte werk of de eerste aanbieding, vervangt `APP_TEST_ISSUES`
-de automatische selectie. Geef alleen nummers op die in deze build zitten.
-De runner haalt titels op en neemt uitsluitend nummers en titels op in de app.
-Zonder verbinding kan de standaard ontwikkelbuild terugvallen op nummers
-uit de laatste commit. Acceptatie vereist een niet-lege selectie.
+De runner leest bij het bouwen met de aangemelde GitHub CLI de open issues
+en hun testmatrix. Controleer vooraf of de labels bij de gedeelde code passen.
+De app toont uit deze momentopname alleen de eigen platformrij.
+
+- Ontwikkeling gebruikt kolom D van **In ontwikkeling** en **Te accepteren**.
+- Acceptatie gebruikt kolom A van **Te accepteren**.
+- Toon ⬜ open, ❌ afgekeurd en 🔄 opnieuw testen. ✅ en ➖ vervallen voor
+  die testsoort op dat platform. Het maximum van vijf beperkt de lijst niet.
+- Gebruik het aanvullende label `test:beheer` voor de aparte beheerwebsite,
+  `test:apple-login` voor builds met `--dart-define=LOGIN_APPLE=true` en
+  `test:webpreview` voor de webpreview in `build/preview/web`.
+  Pas het label aan zodra de functionaliteit breder beschikbaar wordt.
+- Volg de matrixindeling met het symbool vooraan.
+  Een ontbrekende rij of onbekend symbool levert geen testregel op.
+  De laatste commit en `APP_TEST_ISSUES` bepalen de selectie niet meer.
+
+Testbuilds vereisen toegang tot GitHub bij het bouwen. Herstart via de runner
+na wijzigingen in GitHub. Hot reload vernieuwt de momentopname niet.
 
 ```sh
-APP_TEST_ISSUES=14,7 dart tool/flutter_dev.dart -d chrome
-APP_BUILD_KIND=acceptance APP_TEST_ISSUES=14,7 dart tool/flutter_dev.dart -d macos
+dart tool/flutter_dev.dart -d chrome
+APP_BUILD_KIND=acceptance dart tool/flutter_dev.dart -d macos
 ```
 
-Vervang zo nodig de apparaat-ID en de voorbeeldselectie. Houd testbuilds buiten
+Vervang zo nodig de apparaat-ID. Houd testbuilds buiten
 productie. Controleer op alle vier platformen **Test** via
 [MAN-TEST en MAN-INFO](acceptatie.md). GitHub wordt alleen bij het bouwen
 geraadpleegd. Controleer ook zonder verbinding na het laden van de app.

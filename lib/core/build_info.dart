@@ -1,6 +1,6 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
+
+import 'test_issues.dart';
 
 class BuildInfo {
   static const version = String.fromEnvironment('APP_BUILD_VERSION');
@@ -19,10 +19,14 @@ class BuildInfo {
   static String get commitLabel =>
       '${gitCommit.length > 12 ? gitCommit.substring(0, 12) : gitCommit}${local ? ' + lokaal' : ''}';
   static const _snapshot = String.fromEnvironment('APP_ISSUES');
-  static final issues = _snapshot.isEmpty
-      ? const <String>[]
-      : (jsonDecode(utf8.decode(base64Url.decode(_snapshot))) as List)
-            .cast<String>();
+  static final issues = testing
+      ? testIssuesFor(
+          _snapshot,
+          platform: platform,
+          appleLogin: const bool.fromEnvironment('LOGIN_APPLE'),
+          preview: const bool.fromEnvironment('APP_WEB_PREVIEW'),
+        )
+      : const <String>[];
 
   static String get platform => kIsWeb ? 'web' : defaultTargetPlatform.name;
 

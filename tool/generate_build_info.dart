@@ -65,67 +65,80 @@ List<String> buildInfoDefines(
       );
     }
   }
-  final issues = _issues(kind, env['APP_TEST_ISSUES']);
+  final issues = _issues(kind);
+  final preview = _option(options, '--output') == 'build/preview/web';
   return [
     ...result,
     '--dart-define=APP_BUILD_BRANCH=${_git(['branch', '--show-current'])}',
     '--dart-define=APP_BUILD_COMMIT=$commit',
     '--dart-define=APP_LOCAL=$dirty',
+    '--dart-define=APP_WEB_PREVIEW=$preview',
     '--dart-define=APP_ISSUES=${base64Url.encode(utf8.encode(jsonEncode(issues)))}',
   ];
 }
 
-List<String> _issues(String kind, String? selection) {
-  final ids = <int>{};
-  if (selection != null) {
-    for (final n in selection.split(',')) {
-      ids.add(int.parse(n));
-    }
-  } else if (kind == 'development') {
-    final message = _git(['log', '-1', '--format=%B']);
-    ids.addAll(
-      RegExp(r'#(\d+)').allMatches(message).map((m) => int.parse(m[1]!)),
-    );
-  }
+List<Map<String, Object>> _issues(String kind) {
   final response = Process.runSync('gh', [
-    'issue',
-    'list',
-    '--state',
-    'open',
-    '--limit',
-    '500',
-    '--json',
-    'number,title,labels',
+    'api',
+    '--paginate',
+    'repos/{owner}/{repo}/issues?state=open&per_page=100',
+    '--jq',
+    '.[] | select(.pull_request == null) | {number,title,body,labels:[.labels[].name]} | @json',
   ]);
   if (response.exitCode != 0) {
-    if (kind == 'acceptance' || selection != null) {
-      throw const FormatException('GitHub Issues niet beschikbaar.');
-    }
-    stderr.writeln(
-      'GitHub offline. Alleen nummers uit de laatste commit beschikbaar.',
+    throw const FormatException(
+      'Testinformatie ontbreekt. Controleer de GitHub CLI en verbinding.',
     );
-    return [for (final n in ids) '#$n'];
   }
-  final list = jsonDecode(response.stdout as String) as List;
-  if (selection == null) {
-    for (final issue in list) {
-      if ((issue['labels'] as List).any((l) => l['name'] == 'Te accepteren')) {
-        ids.add(issue['number'] as int);
+  final rows = const LineSplitter()
+      .convert(response.stdout as String)
+      .map((line) => jsonDecode(line) as Map<String, dynamic>);
+  final result = issueSnapshot(rows, acceptance: kind == 'acceptance');
+  if (kind == 'acceptance' && result.isEmpty) {
+    throw const FormatException('Geen open tests aangeboden voor acceptatie.');
+  }
+  return result;
+}
+
+List<Map<String, Object>> issueSnapshot(
+  Iterable<Map<String, dynamic>> issues, {
+  required bool acceptance,
+}) {
+  final result = <Map<String, Object>>[];
+  for (final issue in issues) {
+    final labels = (issue['labels'] as List).cast<String>();
+    if (labels.contains('test:beheer') ||
+        !(labels.contains('Te accepteren') ||
+            (!acceptance && labels.contains('In ontwikkeling')))) {
+      continue;
+    }
+    final row = <String, Object>{};
+    final body = issue['body'] as String? ?? '';
+    for (final line in const LineSplitter().convert(body)) {
+      final cells = line.split('|').map((s) => s.trim()).toList();
+      if (cells.length != 5 ||
+          cells.first.isNotEmpty ||
+          cells.last.isNotEmpty) {
+        continue;
+      }
+      final platform = cells[1].toLowerCase();
+      if (!const ['web', 'macos', 'ios', 'android'].contains(platform)) {
+        continue;
+      }
+      final cell = cells[acceptance ? 3 : 2];
+      for (final status in ['⬜', '❌', '🔄']) {
+        if (cell.startsWith(status)) row[platform] = status;
       }
     }
+    if (row.isEmpty) continue;
+    row['number'] = issue['number'] as int;
+    row['title'] = issue['title'] as String;
+    if (labels.contains('test:apple-login')) row['apple'] = true;
+    if (labels.contains('test:webpreview')) row['preview'] = true;
+    result.add(row);
   }
-  final titles = {for (final issue in list) issue['number']: issue['title']};
-  if (selection != null && !ids.every(titles.containsKey)) {
-    throw const FormatException('Onbekend of gesloten testissue.');
-  }
-  final items = [
-    for (final n in ids)
-      if (titles.containsKey(n)) '#$n ${titles[n]}',
-  ];
-  if (kind == 'acceptance' && items.isEmpty) {
-    throw const FormatException('Geen testissues voor acceptatie.');
-  }
-  return items;
+  result.sort((a, b) => (a['number'] as int).compareTo(b['number'] as int));
+  return result;
 }
 
 String? _option(List<String> options, String name) {
