@@ -75,6 +75,10 @@ stappen uit. Stop bij fouten. Gebruik de aparte buildmap alleen voor previews.
 
 ```sh
 dart tool/flutter_dev.dart build web --release --dart-define=SHOW_DEV_WORK=true --output=build/preview/web
-python3 -c 'import json; h=json.load(open("firebase.json"))["hosting"]; h["public"]="web"; json.dump({"hosting":h},open("build/preview/firebase.json","w"))'
+python3 tool/testing/prepare_preview.py
+node tool/testing/preview_update_test.cjs
 (cd build/preview && firebase hosting:channel:deploy test --project base-app-f5a6e --expires 30d)
 ```
+
+
+De voorbereiding voegt alleen in de preview een revisiebestand, updatecontrole en cache-instellingen toe. Voer deze stap na iedere verse webbuild uit. Bij het hervatten van een oudere preview vanaf 3.018 kan de gebruiker de nieuwe versie laden of doorgaan. Controleer bij een oudere installatie eerst de revisie na volledig afsluiten en openen via het beginscherm. Vergelijk met de actuele kanaal-URL in Safari.
