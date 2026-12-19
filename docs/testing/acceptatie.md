@@ -16,7 +16,9 @@ Gebruik per gestart platform deze stappen en meld bijvoorbeeld
 
 | Code | Verwacht resultaat |
 | --- | --- |
-| `MAN-LOGIN` | Inloggen brengt je naar het beginscherm. |
+| `MAN-START` | Open zonder sessie. Controleer dat WatchApp boven het kleinere logo staat. Controleer dat Inloggen en Nieuw account onderaan staan en ook op lage schermen door scrollen bereikbaar zijn. Controleer beide formulieren en keer met de terugknop terug naar Welkom. |
+| `MAN-TAAL` | Kies via Menu → Instellingen → App-taal een andere taal. Controleer de menuteksten en de keuze na herstart. Controleer dat Profiel geen taalkiezer meer bevat. |
+| `MAN-LOGIN` | Log in en herstart de app. Je komt direct op de persoonlijke Home. Na uitloggen verschijnt Welkom met beide knoppen. |
 | `MAN-INSTANCE` | Voer na het inloggen de [starttest per platform](#starttest-per-platform) uit. |
 | `MAN-EMAIL` | Log uit en herstart de app. Controleer het vorige adres en het lege wachtwoordveld. Typ een ander testadres en open wachtwoordherstel. Controleer dat dit adres is overgenomen. Vraag herstel aan en controleer het gewijzigde adres bij terugkeer en na een herstart. |
 | `MAN-PROFILE` | Het bestaande Firestore-profiel verschijnt. |
@@ -54,3 +56,21 @@ Noteer deze platforms tot die tijd als niet van toepassing.
   aparte Play-route en verschillen in signing.
 
 Leg relevante resultaten vast in [voortgang.md](../voortgang.md).
+
+## 3.024 · Kleuren
+
+Controleer op web, macOS, iOS en Android via Instellingen → Kleurenschema de vijf opties in licht en donker. Vergelijk stalen, knoppen, bovenbalk en verloop op Home, profiel en na uitloggen. Controleer het effen zijmenu, leesbaarheid, revisie onderaan en behoud van beide voorkeuren na herstart. Klassiek moet de oorspronkelijke kleuren herstellen.
+
+## 3.025 · Taal van het welkomstscherm
+
+Kies via Instellingen → App-taal een andere taal. Controleer de persoonlijke begroeting. Log uit en controleer de begroeting en de knoppen voor inloggen en registratie. Herstart de app of herlaad de pagina en controleer dezelfde teksten. Log in met een ander testaccount en controleer of de taal van dat account voorrang krijgt.
+
+## 3.026 · Alfabetische taalkeuze
+
+Controleer bij App-taal dat de Nederlandse lijst van Deens tot Zweeds loopt. Kies Duits en controleer dat Dänisch vóór Deutsch staat en Deutsch geselecteerd blijft. Kies Frans en controleer dat Néerlandais vóór Norvégien staat.
+
+## 3.028 · Herstelde achtergrond en overdracht
+
+Controleer eerst via Menu → Info de revisie. Vergelijk Home, Profiel en Inloggen met 3.026. De navigatiebalk en testtekst hebben weer een eigen achtergrond. Probeer licht en donker, scrol en draai het scherm. Controleer het icoon na herstart en op web ook de snelkoppeling vanaf het beginscherm.
+
+Test op web, macOS, iOS en Android de stappen MAN-START, MAN-LOGIN, MAN-PROFILE, MAN-TAAL, MAN-EMAIL en MAN-INSTANCE. Controleer met een testaccount ook registratie en verificatie, Google-aanmelding en annuleren, en de herstelstappen hierboven. Apple is alleen zichtbaar in een daarvoor ingerichte build. Gebruik de procedure in [de inloghandleiding](../authentication-setup.md). Noteer per platform de geteste revisie, stapcode en concrete afwijking. Een geslaagde build is geen handmatige acceptatie.

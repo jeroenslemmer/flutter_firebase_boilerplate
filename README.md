@@ -2,6 +2,27 @@
 
 A new Flutter project.
 
+## Starten
+
+Zonder sessie verschijnt **WatchApp** boven het logo, gevolgd door **Welkom** en onderaan de compacte knoppen **Inloggen** en **Nieuw account**. Deze openen de bestaande formulieren. Met een geldige sessie opent de persoonlijke Home direct. E-mailverificatie en herstel via een link blijven beschikbaar.
+
+## App-taal
+
+Kies na het inloggen **Menu → Instellingen → App-taal** en selecteer Deens, Duits, Engels, Frans, Italiaans, Nederlands, Noors (Bokmål), Pools, Portugees, Spaans of Zweeds. De lijst is alfabetisch gesorteerd op de namen in de actieve taal. De taal wordt per account bewaard. Na uitloggen gebruikt het welkomstscherm de laatst gebruikte taal op dit apparaat of in dit browserprofiel. Zonder eerdere keuze is dat Nederlands. Na inloggen heeft de taal van het account voorrang.
+
+## WatchApp-icoon
+
+Alle schermen op web, Android, iOS en macOS gebruiken hetzelfde WatchApp-beeldmerk. Home, profiel en alle aanmeld- en herstelschermen tonen het logo met het gekozen verloop (standaard oranje). Het zijmenu heeft een effen achtergrond in de gekozen modus. Controleer bij Inloggen dat de titel en velden onder het logo staan, de twee tekstlinks naast elkaar onder de laatste knop en de testrevisie onderaan. Controleer dat de revisie op elk scherm onderaan blijft staan, ook tijdens scrollen en onder de navigatiebalk. Kies via Instellingen → Kleurenschema uit Klassiek, Oceaan, Bos, Lavendel en Koraal. De drie stalen tonen bovenkleur, primaire kleur en oppervlak. De keuze wordt per apparaat bewaard. Klap in het zijmenu Instellingen en daarna Thema uit. Controleer de opties Systeem, Licht en Donker en klap beide onderdelen weer in. Controleer na opnieuw openen of de keuze is bewaard. Home toont alleen de accountnaam onder Welkom. Controleer ook de leesbaarheid bij inloggen met geopend toetsenbord en bij het scrollen door het profiel. De gekozen achtergrond vervaagt van 100% bovenaan naar 0% onderaan.
+
+Vanaf Android 8 gebruikt het startscherm een adaptief pictogram met een oranje achtergrond. Controleer na installatie dat er geen witte rand rond het beeldmerk verschijnt.
+
+Het bronlogo staat in `assets/branding/watchapp.png`. Genereer de formaten op macOS
+met `swift tool/generate_watchapp_icons.swift` vanuit de projectmap. De app gebruikt de
+platformiconen in Android mipmap, de Apple AppIcon-sets en de Windows-resource.
+Controleer na een nieuwe installatie het beginscherm of Dock. Controleer op
+web het tabblad, het Apple Touch-icoon en de iconen in `web/manifest.json`.
+Verhoog bij een nieuw favicon ook de cacheversie in `web/index.html`.
+
 ## Werk hervatten
 
 Zeg tegen Codex **“Pak de draad op”**. De actuele overdracht staat in
@@ -33,10 +54,15 @@ samples, guidance on mobile development, and a full API reference.
 - [x] Firebase Authentication met verificatie, herstel en accountverwijdering
 - [x] Firestore user profile
 - [x] Email/password login
-- [x] Google Sign-In (web)
+- [x] Google Sign-In (web via Firebase-popup)
 - [x] Google Sign-In (iOS)
+- [ ] Google Sign-In (macOS, knop getest, accountaanmelding nog te controleren)
 - [ ] Google Sign-In (Android: OAuth-configuratie aanwezig; apparaatacceptatie nog nodig)
-- [x] Apple Sign-In (iOS; configuratie per afgeleide app vereist)
+- [x] Instelbare Apple-knop voor web, Android, iOS en macOS
+
+De inlogknoppen zijn op alle vier de platforms even breed en afgerond, zonder
+logo. E-mail en Google staan standaard aan. Apple staat uit totdat de app
+ervoor is ingericht. Zie [inlogmethoden kiezen](docs/authentication-setup.md#inlogmethoden-kiezen).
 
 Na een aanmelding of geslaagde herstelaanvraag onthoudt de app het
 e-mailadres lokaal. Bij inloggen en wachtwoordherstel blijft het adres
@@ -81,6 +107,8 @@ Kies losse onderdelen met bijvoorbeeld `checks`, `builds` of `AUTO-IOS`.
 Logs en de samenvatting per uitvoering staan in `.test-logs/`.
 Zie de [testprocedure](docs/testing/README.md) voor de stapcodes en
 de [handmatige acceptatie](docs/testing/acceptatie.md) voor de vervolgtests.
+
+Appgebruikers hebben alleen toegang tot hun eigen profiel. De regels blokkeren het opvragen van de gebruikerslijst en directe clienttoegang tot beheerrollen en auditgegevens.
 
 Firestore Security Rules apart: `dart tool/testing/run.dart AUTO-FIRESTORE`.
 
@@ -166,3 +194,5 @@ versie, Git-gegevens en bouwdatum.
 
 Zie [Android-testdistributie](docs/android-test-distribution.md) voor de interne
 testtrack op Google Play, APK-downloadlinks, Firebase App Distribution en signing.
+
+De webpreview controleert bij hervatten of er een andere testrevisie beschikbaar is. Zie [testprocedure](docs/testing/README.md).
