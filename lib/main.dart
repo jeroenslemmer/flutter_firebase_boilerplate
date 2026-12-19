@@ -1,3 +1,5 @@
+import 'core/widgets/development_note.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_links/app_links.dart';
@@ -8,7 +10,7 @@ import 'core/router/url_strategy.dart';
 import 'core/router/recovery_return.dart';
 import 'core/router/native_recovery_listener.dart';
 import 'core/theme/app_theme.dart';
-import 'features/auth/user_profile_provider.dart';
+import 'core/preferences/app_locale.dart';
 import 'l10n/app_localizations.dart';
 
 import 'features/settings/device/device_settings.dart';
@@ -16,6 +18,7 @@ import 'features/settings/device/device_settings_provider.dart';
 import 'features/settings/device/device_settings_controller_provider.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'core/preferences/preferences_provider.dart';
 
 void main() async {
@@ -34,6 +37,7 @@ void main() async {
 
   await container.read(deviceSettingsControllerProvider).loadSettings();
 
+  rememberAppLanguage(container);
   Widget app = const MyApp();
   if (nativeLinks != null) {
     app = NativeRecoveryListener(
@@ -51,19 +55,15 @@ class MyApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(deviceSettingsProvider);
-    final profile = ref.watch(userProfileProvider).value;
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
+      builder: DevelopmentNote.wrap,
 
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: AppTheme.build(settings.palette, Brightness.light),
+      darkTheme: AppTheme.build(settings.palette, Brightness.dark),
 
-      locale: Locale(switch (profile?.language) {
-        'en' => 'en',
-        'fr' => 'fr',
-        _ => 'nl',
-      }),
+      locale: ref.watch(appLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
 

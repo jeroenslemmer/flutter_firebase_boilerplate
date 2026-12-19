@@ -1,3 +1,5 @@
+import '../../core/widgets/watchapp_background.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -16,31 +18,8 @@ class ProfileScreen extends ConsumerStatefulWidget {
 }
 
 class _ProfileScreenState extends ConsumerState<ProfileScreen> {
-  bool _isSavingLanguage = false;
   bool _isDeletingAccount = false;
   bool _isChangingPassword = false;
-
-  Future<void> _setLanguage(String uid, String language) async {
-    setState(() => _isSavingLanguage = true);
-
-    try {
-      await ref
-          .read(firestoreServiceProvider)
-          .updateUserLanguage(uid, language);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(AppLocalizations.of(context)!.languageSaveFailed),
-          ),
-        );
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _isSavingLanguage = false);
-      }
-    }
-  }
 
   Future<void> _deleteAccount() async {
     final l10n = AppLocalizations.of(context)!;
@@ -190,9 +169,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             newPassword: newPasswordController.text,
           );
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(l10n.passwordChanged)));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(l10n.passwordChanged)));
       }
     } catch (error) {
       if (mounted) {
@@ -215,8 +193,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final l10n = AppLocalizations.of(context)!;
     final profile = ref.watch(userProfileProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.profile)),
+    return WatchAppScreen(
+      title: Text(l10n.profile),
       body: profile.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) =>
@@ -226,86 +204,64 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             return Center(child: Text(l10n.noProfileFound));
           }
 
-          return ListView(
+          return Padding(
             padding: AppSpacing.screenPadding,
-            children: [
-              DropdownButtonFormField<String>(
-                initialValue: switch (profile.language) {
-                  'en' => 'en',
-                  'fr' => 'fr',
-                  _ => 'nl',
-                },
-                decoration: InputDecoration(
-                  labelText: l10n.appLanguage,
-                  prefixIcon: const Icon(Icons.language),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(l10n.themeValue(_themeName(profile.themeMode, l10n))),
+                Text(
+                  l10n.profileCompleteValue(
+                    profile.profileComplete ? l10n.yes : l10n.no,
+                  ),
                 ),
-                items: [
-                  DropdownMenuItem(value: 'nl', child: Text(l10n.dutch)),
-                  DropdownMenuItem(value: 'en', child: Text(l10n.english)),
-                  DropdownMenuItem(value: 'fr', child: Text(l10n.french)),
+                Text(
+                  l10n.createdAtValue(
+                    profile.createdAt?.toString() ?? l10n.notAvailable,
+                  ),
+                ),
+                Text(
+                  l10n.lastLoginValue(
+                    profile.lastLogin?.toString() ?? l10n.notAvailable,
+                  ),
+                ),
+                AppSpacing.gapLg,
+                const Divider(),
+                AppSpacing.gapMd,
+                Text(
+                  l10n.account,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                AppSpacing.gapMd,
+                if (ref.watch(authStateProvider).value?.usesPassword ==
+                    true) ...[
+                  FilledButton.tonalIcon(
+                    onPressed: _isChangingPassword ? null : _changePassword,
+                    icon: _isChangingPassword
+                        ? const SizedBox.square(
+                            dimension: 18,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.password_outlined),
+                    label: Text(l10n.changePassword),
+                  ),
+                  AppSpacing.gapSm,
                 ],
-                onChanged: _isSavingLanguage
-                    ? null
-                    : (language) {
-                        if (language != null && language != profile.language) {
-                          _setLanguage(profile.uid, language);
-                        }
-                      },
-              ),
-              if (_isSavingLanguage) ...[
-                const SizedBox(height: 8),
-                const LinearProgressIndicator(),
-              ],
-              const SizedBox(height: 24),
-              Text(l10n.themeValue(_themeName(profile.themeMode, l10n))),
-              Text(
-                l10n.profileCompleteValue(
-                  profile.profileComplete ? l10n.yes : l10n.no,
-                ),
-              ),
-              Text(
-                l10n.createdAtValue(
-                  profile.createdAt?.toString() ?? l10n.notAvailable,
-                ),
-              ),
-              Text(
-                l10n.lastLoginValue(
-                  profile.lastLogin?.toString() ?? l10n.notAvailable,
-                ),
-              ),
-              AppSpacing.gapLg,
-              const Divider(),
-              AppSpacing.gapMd,
-              Text(l10n.account, style: Theme.of(context).textTheme.titleLarge),
-              AppSpacing.gapMd,
-              if (ref.watch(authStateProvider).value?.usesPassword ==
-                  true) ...[
                 FilledButton.tonalIcon(
-                  onPressed: _isChangingPassword ? null : _changePassword,
-                  icon: _isChangingPassword
+                  onPressed: _isDeletingAccount ? null : _deleteAccount,
+                  icon: _isDeletingAccount
                       ? const SizedBox.square(
                           dimension: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(Icons.password_outlined),
-                  label: Text(l10n.changePassword),
+                      : const Icon(Icons.delete_forever_outlined),
+                  label: Text(l10n.deleteAccount),
+                  style: FilledButton.styleFrom(
+                    foregroundColor: Theme.of(context).colorScheme.error,
+                  ),
                 ),
-                AppSpacing.gapSm,
               ],
-              FilledButton.tonalIcon(
-                onPressed: _isDeletingAccount ? null : _deleteAccount,
-                icon: _isDeletingAccount
-                    ? const SizedBox.square(
-                        dimension: 18,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : const Icon(Icons.delete_forever_outlined),
-                label: Text(l10n.deleteAccount),
-                style: FilledButton.styleFrom(
-                  foregroundColor: Theme.of(context).colorScheme.error,
-                ),
-              ),
-            ],
+            ),
           );
         },
       ),

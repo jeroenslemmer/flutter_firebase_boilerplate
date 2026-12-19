@@ -16,11 +16,7 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _index = 0;
 
-  final List<Widget> _pages = [
-    HomeScreen(),
-    const ProfileScreen(),
-    const SettingsScreen(),
-  ];
+  final List<Widget> _pages = [HomeScreen(), const ProfileScreen()];
 
   @override
   Widget build(BuildContext context) {
@@ -42,65 +38,78 @@ class _AppShellState extends State<AppShell> {
               onPressed: () => setState(() => _index = 0),
             ),
             const Spacer(),
-            PopupMenuButton<_MenuDestination>(
-              tooltip: l10n.menu,
-              icon: const Icon(Icons.menu),
-              onSelected: (destination) {
-                switch (destination) {
-                  case _MenuDestination.profile:
-                    setState(() => _index = 1);
-                  case _MenuDestination.settings:
-                    setState(() => _index = 2);
-                  case _MenuDestination.info:
-                    showAboutDialog(
-                      context: context,
-                      applicationName: 'Base App',
-                      applicationVersion: BuildInfo.version.isEmpty
-                          ? null
-                          : l10n.versionValue(BuildInfo.versionName),
-                      children: [
-                        const SizedBox(height: 8),
-                        Text(l10n.buildNumberValue(BuildInfo.buildNumber)),
-                        if (BuildInfo.gitBranch.isNotEmpty)
-                          Text(l10n.branchValue(BuildInfo.gitBranch)),
-                        if (BuildInfo.gitCommit.isNotEmpty)
-                          Text(l10n.commitValue(BuildInfo.gitCommit)),
-                        if (BuildInfo.formattedBuildDate case final date?)
-                          Text(l10n.builtValue(date)),
-                        Text(l10n.platformValue(BuildInfo.platform)),
-                      ],
-                    );
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value: _MenuDestination.profile,
-                  child: ListTile(
-                    leading: const Icon(Icons.person),
-                    title: Text(l10n.profile),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _MenuDestination.settings,
-                  child: ListTile(
-                    leading: const Icon(Icons.settings),
-                    title: Text(l10n.settings),
-                  ),
-                ),
-                PopupMenuItem(
-                  value: _MenuDestination.info,
-                  child: ListTile(
-                    leading: const Icon(Icons.info_outline),
-                    title: Text(l10n.info),
-                  ),
-                ),
-              ],
+            Builder(
+              builder: (context) => IconButton(
+                tooltip: l10n.menu,
+                icon: const Icon(Icons.menu),
+                onPressed: Scaffold.of(context).openEndDrawer,
+              ),
             ),
           ],
+        ),
+      ),
+      endDrawer: Drawer(
+        width: 312,
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        child: SafeArea(
+          child: Column(
+            children: [
+              ListTile(
+                title: Text(
+                  l10n.menu,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                trailing: const CloseButton(),
+              ),
+              const Divider(height: 1),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: const Icon(Icons.person_outline),
+                        title: Text(l10n.profile),
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          setState(() => _index = 1);
+                        },
+                      ),
+                      const SettingsMenu(),
+                      ListTile(
+                        leading: const Icon(Icons.info_outline),
+                        title: Text(l10n.info),
+                        onTap: () {
+                          Navigator.of(context).pop();
+                          showAboutDialog(
+                            context: context,
+                            applicationName: 'Base App',
+                            applicationVersion: BuildInfo.version.isEmpty
+                                ? null
+                                : l10n.versionValue(BuildInfo.versionName),
+                            children: [
+                              const SizedBox(height: 8),
+                              Text(
+                                l10n.buildNumberValue(BuildInfo.buildNumber),
+                              ),
+                              if (BuildInfo.gitBranch.isNotEmpty)
+                                Text(l10n.branchValue(BuildInfo.gitBranch)),
+                              if (BuildInfo.gitCommit.isNotEmpty)
+                                Text(l10n.commitValue(BuildInfo.gitCommit)),
+                              if (BuildInfo.formattedBuildDate case final date?)
+                                Text(l10n.builtValue(date)),
+                              Text(l10n.platformValue(BuildInfo.platform)),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
-
-enum _MenuDestination { profile, settings, info }

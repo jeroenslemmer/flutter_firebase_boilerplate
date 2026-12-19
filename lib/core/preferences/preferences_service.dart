@@ -25,6 +25,11 @@ class PreferencesService {
     }
   }
 
+  String? get paletteName => prefs.getString('colorPalette');
+  Future<void> savePalette(String name) async {
+    await prefs.setString('colorPalette', name);
+  }
+
   Future<void> saveThemeMode(String value) async {
     await prefs.setString(_themeModeKey, value);
   }
