@@ -1,5 +1,7 @@
 # Handmatige acceptatie
 
+Begin met **Vooraf** en de genummerde stappen in het [GitHub Issue](../github-issues.md#een-testbaar-issue-schrijven). Vergelijk per stap het verwachte resultaat en noteer bij afwijkingen het stapnummer en wat er gebeurde. Gebruik onderstaande controles als aanvulling.
+
 Noteer per ronde de commit, het platform of toestel, en per stapcode wat
 geslaagd is. Gebruik een bestaand testaccount. De bijbehorende automatische
 buildcodes staan in de [lokale testprocedure](README.md).

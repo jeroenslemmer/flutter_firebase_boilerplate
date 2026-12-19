@@ -45,6 +45,7 @@ via `npm test` de lokale Firestore-emulator voor
 De runner bouwt lokaal. Voor installatie, aanmelden en wachtwoordherstel is
 er een afzonderlijke [handmatige acceptatieprocedure](acceptatie.md).
 
+Registreer resultaten volgens de [GitHub-werkwijze](../github-issues.md).
 Noteer de commit van de geteste build.
 
 ## Testinformatie
@@ -67,7 +68,7 @@ De app toont uit deze momentopname alleen de eigen platformrij.
   `test:apple-login` voor builds met `--dart-define=LOGIN_APPLE=true` en
   `test:webpreview` voor de webpreview in `build/preview/web`.
   Pas het label aan zodra de functionaliteit breder beschikbaar wordt.
-- Volg de matrixindeling met het symbool vooraan.
+- Volg de [matrixindeling](../github-issues.md) met het symbool vooraan.
   Een ontbrekende rij of onbekend symbool levert geen testregel op.
   De laatste commit en `APP_TEST_ISSUES` bepalen de selectie niet meer.
 

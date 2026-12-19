@@ -163,6 +163,19 @@ Pak `build/admin-windows-test.zip` op de Windows-pc uit en start `start.cmd`.
 Node.js 22 en Java 21+ zijn eenmalig nodig; Blaze en productieaccounts niet.
 Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
 
+## Ontwikkeling en acceptatie
+
+Volg op beide Macs de [acht werkafspraken](docs/github-issues.md).
+[GitHub Issues](https://github.com/jeroenslemmer/flutter_firebase_boilerplate/issues)
+bevat per wijziging [teststappen met verwachte resultaten](docs/github-issues.md#een-testbaar-issue-schrijven),
+de actuele testmatrix en historie. Begin bij **Vooraf** in het issue en
+vermeld bij een afwijking het stapnummer en wat je zag. Vermeld het
+issue in commits en registreer de werkelijk geteste commit. Vanaf drie open
+acceptaties volgt een waarschuwing, bij vijf geldt een stop op nieuw werk
+behoudens de afgesproken uitzonderingen.
+
+Het [migratieplan](docs/migratie-issues.md) beschrijft de overgang.
+
 ## App-informatie
 
 In ontwikkel- en acceptatiebuilds opent **Test** rechtsboven op Welkom,

@@ -164,7 +164,10 @@ Beheerendpoints controleren de actuele Auth-status wel bij iedere aanvraag.
 
 De beheerinterface is Nederlandstalig en responsive. Er zijn geen aparte native
 beheerapps voor macOS, iOS of Android; op die platformen gebruik je de browser.
-Profieltalen NL/EN/FR worden in de gebruikersapp ondersteund.
+Controleer voor issue #1 alle elf profieltalen (nl, en, fr, de, es, pt, it,
+pl, sv, da en nb). Controleer ook dat de backend een onbekende taalcode weigert.
+Leg de geteste versies van beheerwebsite en backend vast volgens de
+[GitHub-werkwijze](github-issues.md).
 
 Voer op web/desktop (macOS), Safari op iOS en Chrome op Android uit:
 
