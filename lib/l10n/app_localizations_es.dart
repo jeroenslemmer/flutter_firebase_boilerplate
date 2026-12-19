@@ -399,4 +399,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Coral';
+
+  @override
+  String get developmentBuild => 'Desarrollo';
+
+  @override
+  String get acceptanceBuild => 'Aceptación';
+
+  @override
+  String get localChanges => 'Cambios locales';
 }

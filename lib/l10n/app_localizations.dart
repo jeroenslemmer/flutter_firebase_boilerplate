@@ -802,6 +802,24 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Koraal'**
   String get paletteCoral;
+
+  /// Testinformatie – Ontwikkeling
+  ///
+  /// In nl, this message translates to:
+  /// **'Ontwikkeling'**
+  String get developmentBuild;
+
+  /// Testinformatie – Acceptatie
+  ///
+  /// In nl, this message translates to:
+  /// **'Acceptatie'**
+  String get acceptanceBuild;
+
+  /// Testinformatie – Lokale wijzigingen
+  ///
+  /// In nl, this message translates to:
+  /// **'Lokale wijzigingen'**
+  String get localChanges;
 }
 
 class _AppLocalizationsDelegate

@@ -402,4 +402,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Koralle';
+
+  @override
+  String get developmentBuild => 'Entwicklung';
+
+  @override
+  String get acceptanceBuild => 'Abnahme';
+
+  @override
+  String get localChanges => 'Lokale Änderungen';
 }

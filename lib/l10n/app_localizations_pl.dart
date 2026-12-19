@@ -401,4 +401,13 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Koral';
+
+  @override
+  String get developmentBuild => 'Rozwój';
+
+  @override
+  String get acceptanceBuild => 'Akceptacja';
+
+  @override
+  String get localChanges => 'Zmiany lokalne';
 }

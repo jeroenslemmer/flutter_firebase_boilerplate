@@ -1,3 +1,6 @@
+import '../../core/build_info.dart';
+import '../../core/widgets/test_button.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,7 +18,7 @@ class WelcomeScreen extends StatelessWidget {
       minimumSize: const Size.fromHeight(42),
       tapTargetSize: MaterialTapTargetSize.padded,
     );
-    return WatchAppScreen(
+    final page = WatchAppScreen(
       logoFraction: .48,
       aboveLogo: Text(
         'WatchApp',
@@ -59,6 +62,17 @@ class WelcomeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+    if (!BuildInfo.testing) return page;
+    return Stack(
+      children: [
+        page,
+        const Positioned(
+          top: 4,
+          right: 8,
+          child: SafeArea(child: TestButton()),
+        ),
+      ],
     );
   }
 }

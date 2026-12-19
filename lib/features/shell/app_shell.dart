@@ -1,3 +1,5 @@
+import '../../core/widgets/test_button.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../home/home_screen.dart';
@@ -82,7 +84,7 @@ class _AppShellState extends State<AppShell> {
                           Navigator.of(context).pop();
                           showAboutDialog(
                             context: context,
-                            applicationName: 'Base App',
+                            applicationName: 'WatchApp',
                             applicationVersion: BuildInfo.version.isEmpty
                                 ? null
                                 : l10n.versionValue(BuildInfo.versionName),
@@ -91,10 +93,10 @@ class _AppShellState extends State<AppShell> {
                               Text(
                                 l10n.buildNumberValue(BuildInfo.buildNumber),
                               ),
-                              if (BuildInfo.gitBranch.isNotEmpty)
-                                Text(l10n.branchValue(BuildInfo.gitBranch)),
-                              if (BuildInfo.gitCommit.isNotEmpty)
-                                Text(l10n.commitValue(BuildInfo.gitCommit)),
+                              if (BuildInfo.testing) const BuildDetails(),
+                              if (BuildInfo.testing &&
+                                  BuildInfo.gitCommit.isNotEmpty)
+                                Text(l10n.commitValue(BuildInfo.commitLabel)),
                               if (BuildInfo.formattedBuildDate case final date?)
                                 Text(l10n.builtValue(date)),
                               Text(l10n.platformValue(BuildInfo.platform)),

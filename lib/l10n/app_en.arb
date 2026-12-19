@@ -117,5 +117,8 @@
   "paletteOcean": "Ocean",
   "paletteForest": "Forest",
   "paletteLavender": "Lavender",
-  "paletteCoral": "Coral"
+  "paletteCoral": "Coral",
+  "developmentBuild": "Development",
+  "acceptanceBuild": "Acceptance",
+  "localChanges": "Local changes"
 }

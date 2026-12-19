@@ -22,7 +22,8 @@ Gebruik per gestart platform deze stappen en meld bijvoorbeeld
 | `MAN-INSTANCE` | Voer na het inloggen de [starttest per platform](#starttest-per-platform) uit. |
 | `MAN-EMAIL` | Log uit en herstart de app. Controleer het vorige adres en het lege wachtwoordveld. Typ een ander testadres en open wachtwoordherstel. Controleer dat dit adres is overgenomen. Vraag herstel aan en controleer het gewijzigde adres bij terugkeer en na een herstart. |
 | `MAN-PROFILE` | Het bestaande Firestore-profiel verschijnt. |
-| `MAN-INFO` | Menu → Info toont de verwachte branch, commit en het platform. |
+| `MAN-TEST` | Open en sluit Test rechtsboven op Welkom, Inloggen en Home. Controleer titels, nummers, commit, versie, buildnummer, soort, platform, tijd en eventueel + lokaal. Controleer kleine schermen en scrollen. De vaste onderbalk is weg. Bij publicatie ontbreekt Test. |
+| `MAN-INFO` | Menu → Info toont versie, buildnummer, bouwdatum en platform. Controleer branch en commit alleen in testbuilds. In publicatie ontbreken interne gegevens. |
 | `MAN-RECOVERY` | Vraag een nieuwe herstelmail aan. Stel in de browser een nieuw wachtwoord in en log daarmee weer in. |
 | `MAN-RETURN-WARM` | Alleen native. Gebruik **Inloggen op app** na herstel terwijl de app op de achtergrond staat. Het inlogscherm van de app verschijnt. |
 | `MAN-RETURN-COLD` | Alleen native. Vraag een nieuwe herstelmail aan, rond het herstel af en sluit de app volledig voordat je op **Inloggen op app** tikt. De app start op het inlogscherm. |
@@ -59,7 +60,7 @@ Leg relevante resultaten vast in [voortgang.md](../voortgang.md).
 
 ## 3.024 · Kleuren
 
-Controleer op web, macOS, iOS en Android via Instellingen → Kleurenschema de vijf opties in licht en donker. Vergelijk stalen, knoppen, bovenbalk en verloop op Home, profiel en na uitloggen. Controleer het effen zijmenu, leesbaarheid, revisie onderaan en behoud van beide voorkeuren na herstart. Klassiek moet de oorspronkelijke kleuren herstellen.
+Controleer op web, macOS, iOS en Android via Instellingen → Kleurenschema de vijf opties in licht en donker. Vergelijk stalen, knoppen, bovenbalk en verloop op Home, profiel en na uitloggen. Controleer het effen zijmenu, leesbaarheid en behoud van beide voorkeuren na herstart. Klassiek moet de oorspronkelijke kleuren herstellen.
 
 ## 3.025 · Taal van het welkomstscherm
 
@@ -71,6 +72,6 @@ Controleer bij App-taal dat de Nederlandse lijst van Deens tot Zweeds loopt. Kie
 
 ## 3.028 · Herstelde achtergrond en overdracht
 
-Controleer eerst via Menu → Info de revisie. Vergelijk Home, Profiel en Inloggen met 3.026. De navigatiebalk en testtekst hebben weer een eigen achtergrond. Probeer licht en donker, scrol en draai het scherm. Controleer het icoon na herstart en op web ook de snelkoppeling vanaf het beginscherm.
+Controleer eerst via Test de commit. Vergelijk Home, Profiel en Inloggen met 3.026. Controleer de achtergrond van de navigatiebalk. Probeer licht en donker, scrol en draai het scherm. Controleer het icoon na herstart en op web ook de snelkoppeling vanaf het beginscherm.
 
-Test op web, macOS, iOS en Android de stappen MAN-START, MAN-LOGIN, MAN-PROFILE, MAN-TAAL, MAN-EMAIL en MAN-INSTANCE. Controleer met een testaccount ook registratie en verificatie, Google-aanmelding en annuleren, en de herstelstappen hierboven. Apple is alleen zichtbaar in een daarvoor ingerichte build. Gebruik de procedure in [de inloghandleiding](../authentication-setup.md). Noteer per platform de geteste revisie, stapcode en concrete afwijking. Een geslaagde build is geen handmatige acceptatie.
+Test op web, macOS, iOS en Android de stappen MAN-START, MAN-LOGIN, MAN-PROFILE, MAN-TAAL, MAN-EMAIL en MAN-INSTANCE. Controleer met een testaccount ook registratie en verificatie, Google-aanmelding en annuleren, en de herstelstappen hierboven. Apple is alleen zichtbaar in een daarvoor ingerichte build. Gebruik de procedure in [de inloghandleiding](../authentication-setup.md). Noteer per platform de geteste commit, stapcode en concrete afwijking. Een geslaagde build is geen handmatige acceptatie.

@@ -1,5 +1,4 @@
-import 'package:flutter_firebase_boilerplate/core/widgets/development_note.dart';
-import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
+import 'package:flutter_firebase_boilerplate/core/build_info.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_firebase_boilerplate/core/firebase/auth_service.dart';
 import 'package:flutter_firebase_boilerplate/core/firebase/firestore_service.dart';
@@ -80,7 +79,6 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: const MaterialApp(
-          builder: DevelopmentNote.wrap,
           locale: Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -90,12 +88,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      find.text('$testRevision · $activeWork'),
-      DevelopmentNote.enabled &&
-              activeWork.isNotEmpty &&
-              !testRevision.endsWith('.000')
-          ? findsOneWidget
-          : findsNothing,
+      find.text('Test'),
+      BuildInfo.testing ? findsOneWidget : findsNothing,
     );
   }
 
@@ -106,14 +100,9 @@ void main() {
       final field = find.byType(EditableText).first;
       expect(tester.widget<EditableText>(field).controller.text, isEmpty);
       await tester.enterText(field, 'typed@example.test');
-      final note = find.byType(DevelopmentNote);
-      final before = DevelopmentNote.visible ? tester.getCenter(note) : null;
       await tester.tap(find.text('Forgot password?'));
       await tester.pumpAndSettle();
-      if (before != null) {
-        expect(note, findsOneWidget);
-        expect(tester.getCenter(note), before);
-      }
+
       expect(find.text('typed@example.test'), findsOneWidget);
       await tester.enterText(field, ' new@example.test ');
       await tester.tap(find.text('Send reset link'));

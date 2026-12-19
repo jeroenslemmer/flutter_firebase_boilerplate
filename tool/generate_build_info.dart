@@ -1,8 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
-
-List<String> buildInfoDefines(List<String> options) {
+List<String> buildInfoDefines(
+  List<String> options, {
+  bool build = false,
+  Map<String, String>? environment,
+}) {
   final pubspec = File('pubspec.yaml').readAsStringSync();
   final version = RegExp(
     r'^version:\s*([^\s#]+)',
@@ -10,12 +13,6 @@ List<String> buildInfoDefines(List<String> options) {
   ).firstMatch(pubspec)!.group(1)!.split('+');
   final buildName = _option(options, '--build-name') ?? version.first;
   final buildNumber = version.elementAtOrNull(1);
-  if (!RegExp(r'^\d+\.\d{3,}$').hasMatch(testRevision) ||
-      testRevision.split('.').first != buildNumber) {
-    throw const FormatException(
-      'Match lib/core/test_revision.dart to pubspec.yaml (e.g. 3.001).',
-    );
-  }
   final requestedBuildNumber = _option(options, '--build-number');
   if (requestedBuildNumber != null && requestedBuildNumber != buildNumber) {
     throw const FormatException(
@@ -26,12 +23,109 @@ List<String> buildInfoDefines(List<String> options) {
       ? buildName
       : '$buildName+$buildNumber';
 
-  return [
+  final env = environment ?? Platform.environment;
+  final kind =
+      env['APP_BUILD_KIND'] ??
+      (options.contains('--release') ||
+              options.contains('--profile') ||
+              (build && !options.contains('--debug'))
+          ? 'publication'
+          : 'development');
+  if (!['development', 'acceptance', 'publication'].contains(kind)) {
+    throw const FormatException('Unknown APP_BUILD_KIND');
+  }
+  final stamp = DateTime.now().toUtc().toIso8601String();
+  final result = [
     '--dart-define=APP_BUILD_VERSION=$buildVersion',
-    '--dart-define=APP_BUILD_DATE=${DateTime.now().toUtc().toIso8601String()}',
-    '--dart-define=APP_BUILD_BRANCH=${_git(['branch', '--show-current'])}',
-    '--dart-define=APP_BUILD_COMMIT=${_git(['rev-parse', '--short', 'HEAD'])}',
+    '--dart-define=APP_BUILD_DATE=$stamp',
+    '--dart-define=APP_BUILD_KIND=$kind',
   ];
+  if (kind == 'publication') return result;
+  final commit = _git(['rev-parse', 'HEAD']);
+  final dirty = _git(['status', '--porcelain']).isNotEmpty;
+  if (kind == 'acceptance') {
+    if (dirty) {
+      throw const FormatException('Acceptatie vereist een schone werkmap.');
+    }
+    final remote = _git([
+      'config',
+      '--get',
+      'branch.${_git(['branch', '--show-current'])}.remote',
+    ]);
+    final ref = _git([
+      'config',
+      '--get',
+      'branch.${_git(['branch', '--show-current'])}.merge',
+    ]);
+    if (remote == '.' ||
+        _git(['ls-remote', '--exit-code', remote, ref]).split('\t').first !=
+            commit) {
+      throw const FormatException(
+        'Acceptatie vereist de gedeelde branchcommit.',
+      );
+    }
+  }
+  final issues = _issues(kind, env['APP_TEST_ISSUES']);
+  return [
+    ...result,
+    '--dart-define=APP_BUILD_BRANCH=${_git(['branch', '--show-current'])}',
+    '--dart-define=APP_BUILD_COMMIT=$commit',
+    '--dart-define=APP_LOCAL=$dirty',
+    '--dart-define=APP_ISSUES=${base64Url.encode(utf8.encode(jsonEncode(issues)))}',
+  ];
+}
+
+List<String> _issues(String kind, String? selection) {
+  final ids = <int>{};
+  if (selection != null) {
+    for (final n in selection.split(',')) {
+      ids.add(int.parse(n));
+    }
+  } else if (kind == 'development') {
+    final message = _git(['log', '-1', '--format=%B']);
+    ids.addAll(
+      RegExp(r'#(\d+)').allMatches(message).map((m) => int.parse(m[1]!)),
+    );
+  }
+  final response = Process.runSync('gh', [
+    'issue',
+    'list',
+    '--state',
+    'open',
+    '--limit',
+    '500',
+    '--json',
+    'number,title,labels',
+  ]);
+  if (response.exitCode != 0) {
+    if (kind == 'acceptance' || selection != null) {
+      throw const FormatException('GitHub Issues niet beschikbaar.');
+    }
+    stderr.writeln(
+      'GitHub offline. Alleen nummers uit de laatste commit beschikbaar.',
+    );
+    return [for (final n in ids) '#$n'];
+  }
+  final list = jsonDecode(response.stdout as String) as List;
+  if (selection == null) {
+    for (final issue in list) {
+      if ((issue['labels'] as List).any((l) => l['name'] == 'Te accepteren')) {
+        ids.add(issue['number'] as int);
+      }
+    }
+  }
+  final titles = {for (final issue in list) issue['number']: issue['title']};
+  if (selection != null && !ids.every(titles.containsKey)) {
+    throw const FormatException('Onbekend of gesloten testissue.');
+  }
+  final items = [
+    for (final n in ids)
+      if (titles.containsKey(n)) '#$n ${titles[n]}',
+  ];
+  if (kind == 'acceptance' && items.isEmpty) {
+    throw const FormatException('Geen testissues voor acceptatie.');
+  }
+  return items;
 }
 
 String? _option(List<String> options, String name) {
@@ -50,5 +144,18 @@ String? _option(List<String> options, String name) {
 String _git(List<String> args) {
   final result = Process.runSync('git', args);
   final value = result.stdout.toString().trim();
-  return result.exitCode == 0 ? value : '';
+  if (result.exitCode != 0) {
+    throw FormatException('Git-controle mislukt: ${args.first}');
+  }
+  return value;
+}
+
+Map<String, String> buildMetadata(List<String> defines) {
+  final values = <String, String>{};
+  for (final arg in defines) {
+    final pair = arg.substring('--dart-define='.length);
+    final split = pair.indexOf('=');
+    values[pair.substring(0, split)] = pair.substring(split + 1);
+  }
+  return values;
 }

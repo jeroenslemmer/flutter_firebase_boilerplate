@@ -12,7 +12,7 @@ Kies na het inloggen **Menu → Instellingen → App-taal** en selecteer Deens, 
 
 ## WatchApp-icoon
 
-Alle schermen op web, Android, iOS en macOS gebruiken hetzelfde WatchApp-beeldmerk. Home, profiel en alle aanmeld- en herstelschermen tonen het logo met het gekozen verloop (standaard oranje). Het zijmenu heeft een effen achtergrond in de gekozen modus. Controleer bij Inloggen dat de titel en velden onder het logo staan, de twee tekstlinks naast elkaar onder de laatste knop en de testrevisie onderaan. Controleer dat de revisie op elk scherm onderaan blijft staan, ook tijdens scrollen en onder de navigatiebalk. Kies via Instellingen → Kleurenschema uit Klassiek, Oceaan, Bos, Lavendel en Koraal. De drie stalen tonen bovenkleur, primaire kleur en oppervlak. De keuze wordt per apparaat bewaard. Klap in het zijmenu Instellingen en daarna Thema uit. Controleer de opties Systeem, Licht en Donker en klap beide onderdelen weer in. Controleer na opnieuw openen of de keuze is bewaard. Home toont alleen de accountnaam onder Welkom. Controleer ook de leesbaarheid bij inloggen met geopend toetsenbord en bij het scrollen door het profiel. De gekozen achtergrond vervaagt van 100% bovenaan naar 0% onderaan.
+Alle schermen op web, Android, iOS en macOS gebruiken hetzelfde WatchApp-beeldmerk. Home, profiel en alle aanmeld- en herstelschermen tonen het logo met het gekozen verloop (standaard oranje). Het zijmenu heeft een effen achtergrond in de gekozen modus. Controleer bij Inloggen dat de titel en velden onder het logo staan, en de twee tekstlinks naast elkaar onder de laatste knop staan. Kies via Instellingen → Kleurenschema uit Klassiek, Oceaan, Bos, Lavendel en Koraal. De drie stalen tonen bovenkleur, primaire kleur en oppervlak. De keuze wordt per apparaat bewaard. Klap in het zijmenu Instellingen en daarna Thema uit. Controleer de opties Systeem, Licht en Donker en klap beide onderdelen weer in. Controleer na opnieuw openen of de keuze is bewaard. Home toont alleen de accountnaam onder Welkom. Controleer ook de leesbaarheid bij inloggen met geopend toetsenbord en bij het scrollen door het profiel. De gekozen achtergrond vervaagt van 100% bovenaan naar 0% onderaan.
 
 Vanaf Android 8 gebruikt het startscherm een adaptief pictogram met een oranje achtergrond. Controleer na installatie dat er geen witte rand rond het beeldmerk verschijnt.
 
@@ -163,23 +163,17 @@ Pak `build/admin-windows-test.zip` op de Windows-pc uit en start `start.cmd`.
 Node.js 22 en Java 21+ zijn eenmalig nodig; Blaze en productieaccounts niet.
 Zie [de Windows-testhandleiding](docs/admin-windows-test.md).
 
-## Actuele bug of feature
-
-In debugmodus tonen het inlogscherm en Home de revisie en de actuele
-taak uit `activeWork` in `lib/core/test_revision.dart`. Bij een lege taak
-of revisie 000 verdwijnt de melding. De tekst hoort bij de geïnstalleerde
-build en wordt pas bijgewerkt bij een nieuwe build.
-Zie [de handmatige controle](docs/testing/README.md#ontwikkelmelding).
-
 ## App-informatie
 
-Open na het inloggen het menu en kies **Info**, direct onder **Instellingen**.
-Het infovenster toont de appnaam, versie, buildnummer met testrevisie, Git-branch, korte
-Git-commit, lokale bouwdatum in `DD-MM-YYYY HH:mm` en platform. Via het venster kun je de
-opensourcelicenties bekijken.
+In ontwikkel- en acceptatiebuilds opent **Test** rechtsboven op Welkom,
+Inloggen en Home een dialoog met de aangeboden issues, commit, bouwtijd,
+versie, buildnummer, buildsoort, branch en platform. De gegevens zijn bij
+het bouwen vastgelegd en blijven offline beschikbaar. Zie de
+[buildopties en controles](docs/testing/README.md#testinformatie).
 
-Zie [testrevisies](docs/testrevisies.md) voor de wijzigingen per platform.
-Bijvoorbeeld **3.001** betekent build 3, revisie 001.
+**Menu → Info** toont appnaam, versie, buildnummer, bouwdatum, platform
+en licenties. Alleen testbuilds tonen daar ook Git-gegevens en buildsoort.
+Bij ongecommitte code staat naast de commit `+ lokaal`.
 
 Start of bouw vanaf de hoofdmap met `dart tool/flutter_dev.dart`. Gebruik
 `dart tool/flutter_dev.dart build <platform> [opties]` voor de build.
@@ -187,12 +181,11 @@ De runner leest het gedeelde buildnummer uit `pubspec.yaml`, verwerkt
 eventueel `--build-name` en stempelt de actuele bouwtijd. Gebruik voor een volgende
 Play-upload een goedgekeurde build met een hoger buildnummer. De runner weigert
 een afwijkend `--build-number`. Bij een rechtstreeks `flutter build` of
-`flutter run` blijft het nummer met revisie zichtbaar, maar ontbreken
-versie, Git-gegevens en bouwdatum.
+`flutter run` ontbreken de door de runner aangeleverde gegevens.
 
 ## Android-testversie delen
 
 Zie [Android-testdistributie](docs/android-test-distribution.md) voor de interne
 testtrack op Google Play, APK-downloadlinks, Firebase App Distribution en signing.
 
-De webpreview controleert bij hervatten of er een andere testrevisie beschikbaar is. Zie [testprocedure](docs/testing/README.md).
+De webpreview controleert bij hervatten of er een andere testbuild beschikbaar is. Zie [testprocedure](docs/testing/README.md).

@@ -400,4 +400,13 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Koraal';
+
+  @override
+  String get developmentBuild => 'Ontwikkeling';
+
+  @override
+  String get acceptanceBuild => 'Acceptatie';
+
+  @override
+  String get localChanges => 'Lokale wijzigingen';
 }

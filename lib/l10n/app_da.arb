@@ -114,5 +114,8 @@
   "paletteOcean": "Hav",
   "paletteForest": "Skov",
   "paletteLavender": "Lavendel",
-  "paletteCoral": "Koral"
+  "paletteCoral": "Koral",
+  "developmentBuild": "Udvikling",
+  "acceptanceBuild": "Accept",
+  "localChanges": "Lokale ændringer"
 }

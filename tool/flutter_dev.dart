@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'generate_build_info.dart';
@@ -24,7 +25,7 @@ Future<void> main(List<String> args) async {
 
   final List<String> defines;
   try {
-    defines = buildInfoDefines(flutterOptions);
+    defines = buildInfoDefines(flutterOptions, build: isBuild);
   } on FormatException catch (error) {
     stderr.writeln(error.message);
     exitCode = 64;
@@ -39,4 +40,12 @@ Future<void> main(List<String> args) async {
   ], mode: ProcessStartMode.inheritStdio);
 
   exitCode = await flutter.exitCode;
+  if (exitCode == 0 &&
+      isBuild &&
+      args[1] == 'web' &&
+      flutterOptions.contains('--output=build/preview/web')) {
+    final metadata = buildMetadata(defines);
+    await File('build/preview/build-info.json')
+        .writeAsString(jsonEncode(metadata));
+  }
 }

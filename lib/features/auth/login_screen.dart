@@ -1,3 +1,5 @@
+import '../../core/build_info.dart';
+import '../../core/widgets/test_button.dart';
 import '../../core/widgets/watchapp_background.dart';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -128,11 +130,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       textStyle: theme.textTheme.labelMedium?.copyWith(fontSize: 12),
     );
     return Scaffold(
-      appBar: Navigator.of(context).canPop()
+      appBar: BuildInfo.testing || Navigator.of(context).canPop()
           ? AppBar(
               backgroundColor: watchAppHeader(context),
               foregroundColor: Colors.black,
-              leading: const BackButton(),
+              leading: Navigator.of(context).canPop()
+                  ? const BackButton()
+                  : null,
+              actions: const [
+                if (BuildInfo.testing)
+                  Padding(
+                    padding: EdgeInsets.only(right: 8),
+                    child: TestButton(),
+                  ),
+              ],
             )
           : null,
       body: LayoutBuilder(

@@ -1,3 +1,5 @@
+import '../../core/build_info.dart';
+import '../../core/widgets/test_button.dart';
 import '../../core/widgets/watchapp_background.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +40,11 @@ class HomeScreen extends ConsumerWidget {
                   ref.read(authControllerProvider).signOut();
                 },
               ),
+              if (BuildInfo.testing)
+                const Padding(
+                  padding: EdgeInsets.only(right: 8),
+                  child: TestButton(),
+                ),
             ],
           ),
 

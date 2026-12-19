@@ -399,4 +399,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Korall';
+
+  @override
+  String get developmentBuild => 'Utveckling';
+
+  @override
+  String get acceptanceBuild => 'Acceptans';
+
+  @override
+  String get localChanges => 'Lokala ändringar';
 }

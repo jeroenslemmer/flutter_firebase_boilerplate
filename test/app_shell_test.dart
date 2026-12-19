@@ -1,9 +1,8 @@
+import 'package:flutter_firebase_boilerplate/core/build_info.dart';
 import 'package:flutter_firebase_boilerplate/core/firebase/firestore_service.dart';
 import 'package:flutter_firebase_boilerplate/core/models/user_profile.dart';
-import 'package:flutter_firebase_boilerplate/core/widgets/development_note.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
 import 'package:flutter_firebase_boilerplate/core/models/app_user.dart';
 import 'package:flutter_firebase_boilerplate/core/preferences/preferences_provider.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_provider.dart';
@@ -51,7 +50,6 @@ void main() {
             sharedPreferencesProvider.overrideWithValue(preferences),
           ],
           child: const MaterialApp(
-            builder: DevelopmentNote.wrap,
             locale: Locale('nl'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
@@ -176,7 +174,6 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(preferences),
         ],
         child: const MaterialApp(
-          builder: DevelopmentNote.wrap,
           locale: Locale('nl'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
@@ -186,13 +183,16 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(
-      find.text('$testRevision · $activeWork'),
-      DevelopmentNote.enabled &&
-              activeWork.isNotEmpty &&
-              !testRevision.endsWith('.000')
-          ? findsOneWidget
-          : findsNothing,
+      find.text('Test'),
+      BuildInfo.testing ? findsOneWidget : findsNothing,
     );
+    if (BuildInfo.testing) {
+      await tester.tap(find.text('Test'));
+      await tester.pumpAndSettle();
+      expect(find.byType(AlertDialog), findsOneWidget);
+      await tester.tap(find.byType(CloseButton));
+      await tester.pumpAndSettle();
+    }
     expect(find.text(email), findsNothing);
     expect(find.textContaining('Versie:'), findsNothing);
     expect(find.text('Platform: $platform'), findsNothing);
@@ -211,11 +211,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(AboutDialog), findsOneWidget);
-    expect(find.text('Base App'), findsOneWidget);
+    expect(find.text('WatchApp'), findsOneWidget);
     expect(find.text('Platform: $platform'), findsOneWidget);
     expect(
       find.text('Branch: $branch'),
-      branch.isEmpty ? findsNothing : findsOneWidget,
+      !BuildInfo.testing || branch.isEmpty ? findsNothing : findsOneWidget,
     );
     const version = String.fromEnvironment('APP_BUILD_VERSION');
     const buildDate = String.fromEnvironment('APP_BUILD_DATE');
@@ -225,10 +225,10 @@ void main() {
       find.text('Versie: ${versionParts.first}'),
       version.isEmpty ? findsNothing : findsOneWidget,
     );
-    expect(find.text('Buildnummer: $testRevision'), findsOneWidget);
+    expect(find.text('Buildnummer: ${BuildInfo.buildNumber}'), findsOneWidget);
     expect(
-      find.text('Commit: $commit'),
-      commit.isEmpty ? findsNothing : findsOneWidget,
+      find.text('Commit: ${BuildInfo.commitLabel}'),
+      !BuildInfo.testing || commit.isEmpty ? findsNothing : findsOneWidget,
     );
     expect(
       find.textContaining(RegExp(r'^Gebouwd: \d{2}-\d{2}-\d{4} \d{2}:\d{2}$')),

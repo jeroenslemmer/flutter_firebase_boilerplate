@@ -1,4 +1,3 @@
-import 'package:flutter_firebase_boilerplate/core/widgets/development_note.dart';
 import 'package:flutter_firebase_boilerplate/core/preferences/preferences_provider.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_controller.dart';
 import 'package:flutter_firebase_boilerplate/features/auth/auth_provider.dart';
@@ -33,7 +32,6 @@ void main() {
             authControllerProvider.overrideWithValue(controller),
           ],
           child: MaterialApp(
-            builder: DevelopmentNote.wrap,
             theme: AppTheme.light,
             locale: const Locale('nl'),
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -61,12 +59,7 @@ void main() {
         tester.getBottomLeft(button).dy,
         lessThanOrEqualTo(tester.getTopLeft(links.first).dy),
       );
-      if (DevelopmentNote.visible) {
-        expect(
-          tester.getBottomLeft(links.first).dy,
-          lessThanOrEqualTo(tester.getTopLeft(find.byType(DevelopmentNote)).dy),
-        );
-      }
+
       final login = find.widgetWithText(ElevatedButton, 'Inloggen');
       expect(tester.getSize(button), tester.getSize(login));
       expect(

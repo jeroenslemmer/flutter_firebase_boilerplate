@@ -114,5 +114,8 @@
   "paletteOcean": "Oceano",
   "paletteForest": "Floresta",
   "paletteLavender": "Lavanda",
-  "paletteCoral": "Coral"
+  "paletteCoral": "Coral",
+  "developmentBuild": "Desenvolvimento",
+  "acceptanceBuild": "Aceitação",
+  "localChanges": "Alterações locais"
 }

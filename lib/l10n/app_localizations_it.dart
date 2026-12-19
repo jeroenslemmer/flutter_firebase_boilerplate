@@ -397,4 +397,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Corallo';
+
+  @override
+  String get developmentBuild => 'Sviluppo';
+
+  @override
+  String get acceptanceBuild => 'Accettazione';
+
+  @override
+  String get localChanges => 'Modifiche locali';
 }

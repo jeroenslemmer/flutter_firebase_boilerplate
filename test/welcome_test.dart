@@ -1,3 +1,4 @@
+import 'package:flutter_firebase_boilerplate/core/build_info.dart';
 import 'package:flutter_firebase_boilerplate/core/preferences/preferences_provider.dart';
 import 'package:flutter_firebase_boilerplate/core/router/app_router.dart';
 import 'package:flutter_firebase_boilerplate/core/theme/app_theme.dart';
@@ -53,6 +54,30 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      Future<void> checkTestDialog() async {
+        if (!BuildInfo.testing) {
+          expect(find.text('Test'), findsNothing);
+          return;
+        }
+        await tester.tap(find.text('Test'));
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsOneWidget);
+        expect(
+          find.text('Buildnummer: ${BuildInfo.buildNumber}'),
+          findsOneWidget,
+        );
+        for (final issue in BuildInfo.issues) {
+          expect(find.text(issue), findsOneWidget);
+        }
+        if (BuildInfo.local) {
+          expect(find.textContaining('+ lokaal'), findsOneWidget);
+        }
+        await tester.tap(find.byType(CloseButton));
+        await tester.pumpAndSettle();
+        expect(find.byType(AlertDialog), findsNothing);
+      }
+
+      await checkTestDialog();
       final logo = find.image(const AssetImage('assets/branding/watchapp.png'));
       expect(
         tester.getBottomLeft(find.text('WatchApp')).dy,
@@ -73,6 +98,7 @@ void main() {
       await tester.tap(find.text('Inloggen'));
       await tester.pumpAndSettle();
       expect(find.byType(LoginScreen), findsOneWidget);
+      await checkTestDialog();
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Nieuw account'));

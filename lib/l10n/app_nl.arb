@@ -524,5 +524,17 @@
   "paletteCoral": "Koraal",
   "@paletteCoral": {
     "description": "Kleurkeuze in het instellingenmenu – Koraal"
+  },
+  "developmentBuild": "Ontwikkeling",
+  "@developmentBuild": {
+    "description": "Testinformatie – Ontwikkeling"
+  },
+  "acceptanceBuild": "Acceptatie",
+  "@acceptanceBuild": {
+    "description": "Testinformatie – Acceptatie"
+  },
+  "localChanges": "Lokale wijzigingen",
+  "@localChanges": {
+    "description": "Testinformatie – Lokale wijzigingen"
   }
 }

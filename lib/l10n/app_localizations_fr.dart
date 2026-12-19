@@ -403,4 +403,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Corail';
+
+  @override
+  String get developmentBuild => 'Développement';
+
+  @override
+  String get acceptanceBuild => 'Recette';
+
+  @override
+  String get localChanges => 'Modifications locales';
 }

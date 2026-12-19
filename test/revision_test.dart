@@ -1,21 +1,30 @@
 import 'dart:io';
 
-import 'package:flutter_firebase_boilerplate/core/test_revision.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../tool/generate_build_info.dart';
 
 void main() {
-  test('shared revision matches the build and latest log entry', () {
-    final version = buildInfoDefines([]).first.split('=').last;
-    final parts = version.split('+');
-    expect(testRevision.split('.').first, parts.last);
-    final latest = File('docs/testrevisies.md')
-        .readAsLinesSync()
-        .firstWhere((line) => RegExp(r'^\| \d').hasMatch(line));
-    expect(latest, startsWith('| ${parts.first} | $testRevision |'));
+  test('preview metadata preserves base64 padding', () {
+    expect(buildMetadata(['--dart-define=APP_ISSUES=W10=']), {
+      'APP_ISSUES': 'W10=',
+    });
+  });
+  test('publication uses pubspec without Git or issue data', () {
+    final version = RegExp(
+      r'^version: (.+)$',
+      multiLine: true,
+    ).firstMatch(File('pubspec.yaml').readAsStringSync())![1];
+    final args = buildInfoDefines(['--release'], environment: {});
+    expect(args, contains('--dart-define=APP_BUILD_VERSION=$version'));
+    expect(args, contains('--dart-define=APP_BUILD_KIND=publication'));
+    expect(args, hasLength(3));
     expect(
       () => buildInfoDefines(['--build-number=invalid']),
+      throwsFormatException,
+    );
+    expect(
+      () => buildInfoDefines([], environment: {'APP_BUILD_KIND': 'typo'}),
       throwsFormatException,
     );
   });

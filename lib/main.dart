@@ -1,5 +1,3 @@
-import 'core/widgets/development_note.dart';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:app_links/app_links.dart';
@@ -58,7 +56,6 @@ class MyApp extends ConsumerWidget {
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
-      builder: DevelopmentNote.wrap,
 
       theme: AppTheme.build(settings.palette, Brightness.light),
       darkTheme: AppTheme.build(settings.palette, Brightness.dark),

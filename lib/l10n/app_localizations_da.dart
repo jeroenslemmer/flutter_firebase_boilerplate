@@ -398,4 +398,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get paletteCoral => 'Koral';
+
+  @override
+  String get developmentBuild => 'Udvikling';
+
+  @override
+  String get acceptanceBuild => 'Accept';
+
+  @override
+  String get localChanges => 'Lokale ændringer';
 }

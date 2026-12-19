@@ -1,5 +1,5 @@
 (() => {
-  const current = document.currentScript.dataset.revision;
+  const current = document.currentScript.dataset.build;
   let checking = false;
   let offered;
   async function check() {
@@ -10,11 +10,11 @@
         cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
       });
       if (!response.ok) return;
-      const {revision} = await response.json();
-      if (!/^\d+\.\d+$/.test(revision) || revision === current || revision === offered) return;
+      const {build} = await response.json();
+      if (typeof build !== 'string' || !/^[a-f0-9]{12}-\d{20}$/.test(build) || build === current || build === offered) return;
       if (document.hidden || location.pathname.startsWith('/auth/')) return;
-      offered = revision;
-      if (window.confirm('Testversie ' + revision + ' is beschikbaar. Nu vernieuwen? Niet-opgeslagen invoer gaat verloren.')) {
+      offered = build;
+      if (window.confirm('Een nieuwe testversie is beschikbaar. Nu vernieuwen? Niet-opgeslagen invoer gaat verloren.')) {
         location.reload();
       }
     } catch {
