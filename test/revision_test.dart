@@ -34,7 +34,7 @@ void main() {
       platform: platform,
       appleLogin: apple,
       preview: preview,
-    );
+    ).map((issue) => issue.title).toList();
   }
 
   test('development lists every open platform test, including failures and retests', () {
@@ -76,6 +76,34 @@ void main() {
       ]);
     },
   );
+
+  test('only imports setup and complete step pairs before the matrix', () {
+    const body = r'''## Doel
+Interne context
+**Vooraf** — Gebruik een testaccount.
+## Teststappen
+
+| Stap | Handeling | Verwacht resultaat |
+|---|---|---|
+| 1 | Kies Licht \| Donker | De modus verandert. |
+| 2 | Herstart | De keuze blijft. |
+
+## Teststand
+| Web | ❌ J | ✅ R |
+## Historie
+| 3 | Verouderd | Geheim |
+''';
+    final data = instructions(body.replaceAll('\n', '\r\n'));
+    expect(data, {
+      'setup': 'Gebruik een testaccount.',
+      'steps': [
+        ['1', 'Kies Licht | Donker', 'De modus verandert.'],
+        ['2', 'Herstart', 'De keuze blijft.'],
+      ],
+    });
+    expect(instructions(body.replaceFirst('De keuze blijft.', '')), isEmpty);
+    expect(instructions('## Teststand\n$body'), isEmpty);
+  });
 
   test('preview metadata preserves base64 padding', () {
     expect(buildMetadata(['--dart-define=APP_ISSUES=W10=']), {

@@ -820,6 +820,24 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Lokale wijzigingen'**
   String get localChanges;
+
+  /// Testinstructies in de uitklapbare issuelijst – Vooraf
+  ///
+  /// In nl, this message translates to:
+  /// **'Vooraf'**
+  String get testPreparation;
+
+  /// Testinstructies in de uitklapbare issuelijst – Verwacht resultaat
+  ///
+  /// In nl, this message translates to:
+  /// **'Verwacht resultaat'**
+  String get testExpectedResult;
+
+  /// Testinstructies in de uitklapbare issuelijst – Geen teststappen beschikbaar.
+  ///
+  /// In nl, this message translates to:
+  /// **'Geen teststappen beschikbaar.'**
+  String get testStepsMissing;
 }
 
 class _AppLocalizationsDelegate

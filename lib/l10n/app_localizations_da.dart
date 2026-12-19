@@ -407,4 +407,13 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get localChanges => 'Lokale ændringer';
+
+  @override
+  String get testPreparation => 'Forberedelse';
+
+  @override
+  String get testExpectedResult => 'Forventet resultat';
+
+  @override
+  String get testStepsMissing => 'Ingen testtrin tilgængelige.';
 }

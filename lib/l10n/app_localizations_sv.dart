@@ -408,4 +408,13 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get localChanges => 'Lokala ändringar';
+
+  @override
+  String get testPreparation => 'Förberedelser';
+
+  @override
+  String get testExpectedResult => 'Förväntat resultat';
+
+  @override
+  String get testStepsMissing => 'Inga teststeg tillgängliga.';
 }

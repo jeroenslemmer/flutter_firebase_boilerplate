@@ -67,7 +67,21 @@ void main() {
           findsOneWidget,
         );
         for (final issue in BuildInfo.issues) {
-          expect(find.text(issue), findsOneWidget);
+          expect(find.text(issue.title), findsOneWidget);
+        }
+        for (final issue in BuildInfo.issues.take(1)) {
+          if (issue.steps.isEmpty) continue;
+          await tester.tap(find.text(issue.title));
+          await tester.pumpAndSettle();
+          expect(find.text(issue.steps.first.expected), findsOneWidget);
+          await tester.ensureVisible(find.text(issue.steps.last.expected));
+          await tester.pumpAndSettle();
+          expect(find.byType(CloseButton).hitTestable(), findsOneWidget);
+          await tester.ensureVisible(find.text(issue.title));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(issue.title));
+          await tester.pumpAndSettle();
+          expect(find.text(issue.steps.first.expected), findsNothing);
         }
         if (BuildInfo.local) {
           expect(find.textContaining('+ lokaal'), findsOneWidget);

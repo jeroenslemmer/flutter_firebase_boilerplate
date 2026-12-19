@@ -72,6 +72,13 @@ De app toont uit deze momentopname alleen de eigen platformrij.
   Een ontbrekende rij of onbekend symbool levert geen testregel op.
   De laatste commit en `APP_TEST_ISSUES` bepalen de selectie niet meer.
 
+Kies **Test** en tik op een issuetitel. De voorbereiding en de stappen uit
+GitHub verschijnen onder de titel. Per stap staat het verwachte resultaat
+direct onder de handeling. Je kunt meerdere issues tegelijk openhouden.
+Tik op dezelfde titel om in te klappen. Met het kruisje sluit je het venster.
+Bij ontbrekende stappen controleer je de tabel in GitHub. Het openen of
+sluiten van een issue verandert de teststand niet.
+
 Testbuilds vereisen toegang tot GitHub bij het bouwen. Herstart via de runner
 na wijzigingen in GitHub. Hot reload vernieuwt de momentopname niet.
 
@@ -93,7 +100,7 @@ Controleer commit en issues via **Test**. Controleer aanmelding en herstel
 apart, want een herstelmail kan naar de live omgeving verwijzen.
 Publiceer met toestemming steeds naar hetzelfde kanaal vóór de vervaldatum.
 Controleer de teruggegeven URL en datum. Gebruik voor acceptatie op alle platformen dezelfde gedeelde commit.
-Controleer vóór publicatie dat alle opgenomen issuetitels openbaar mogen zijn.
+Controleer vóór publicatie dat alle opgenomen titels, voorbereidingen en stappen openbaar mogen zijn, ook voor andere platformen die in de momentopname zitten.
 
 Voer vanuit de projectmap met de aangemelde Firebase CLI de volgende
 stappen uit. Stop bij fouten. Gebruik de aparte buildmap alleen voor previews.

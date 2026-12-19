@@ -407,4 +407,13 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get localChanges => 'Lokale endringer';
+
+  @override
+  String get testPreparation => 'Forberedelser';
+
+  @override
+  String get testExpectedResult => 'Forventet resultat';
+
+  @override
+  String get testStepsMissing => 'Ingen testtrinn tilgjengelig.';
 }

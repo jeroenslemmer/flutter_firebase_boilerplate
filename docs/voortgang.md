@@ -1,8 +1,19 @@
-# Voortgang en hervatten
+# Voortgang · 19 december 2026
 
-Laatst bijgewerkt op 19 december 2026.
+Versie 1.0.0 · build 3. De [Test-pop-up](testing/README.md#testinformatie)
+toont per platform de open tests met uitklapbare instructies uit GitHub.
+De eerdere webafkeuring van #14 blijft staan tot de hertest.
 
-## Huidige stand · 19 december 2026
+- Vóór de commits zijn web, macOS-debug, iOS-simulator en Android-debug
+  gebouwd. De analyse, 62 gedeelde Flutter-tests, 56 Chrome-tests en
+  vertaalcontrole zijn geslaagd. Handmatige acceptatie staat overal open.
+- De selectie, werkafspraken en instructies zijn afzonderlijk vastgelegd.
+  Geen deployment. Volgende stap is MAN-STAPPEN op web. Klap #17 en #20
+  uit en vergelijk de handelingen en verwachte resultaten met GitHub.
+
+## Historische overdracht vóór de omschakeling
+
+## Eerdere stand · 19 december 2026
 
 Versie 1.0.0, build 3, lokale revisie 3.029. De beheerpagina en profielvalidatie ondersteunen dezelfde elf talen als WatchApp. LOGIN_EMAIL=false verandert alleen het inlogscherm. Welkom en /register laten registratie toe. Geen wijzigingen aan de werkafspraken.
 

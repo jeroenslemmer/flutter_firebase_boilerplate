@@ -26,7 +26,7 @@ class BuildInfo {
           appleLogin: const bool.fromEnvironment('LOGIN_APPLE'),
           preview: const bool.fromEnvironment('APP_WEB_PREVIEW'),
         )
-      : const <String>[];
+      : const <TestIssue>[];
 
   static String get platform => kIsWeb ? 'web' : defaultTargetPlatform.name;
 

@@ -100,6 +100,56 @@ List<Map<String, Object>> _issues(String kind) {
   return result;
 }
 
+// Only import the instructions before the matrix, never history or attachments.
+Map<String, Object> instructions(String body) {
+  final lines = const LineSplitter()
+      .convert(body.split('## Teststand').first)
+      .map((line) => line.trim())
+      .toList();
+  final start = lines.indexWhere(
+    (line) => const {
+      '## Teststappen',
+      '## Reproductiestappen',
+      '## Onderzoeksstappen',
+    }.contains(line),
+  );
+  if (start < 0) return {};
+  final section = lines
+      .skip(start + 1)
+      .skipWhile((line) => line.isEmpty)
+      .toList();
+  final header = RegExp(
+    r'^\|\s*Stap\s*\|\s*Handeling\s*\|\s*Verwacht resultaat\s*\|$',
+  );
+  if (section.length < 3 || !header.hasMatch(section.first)) return {};
+  final steps = <List<String>>[];
+  for (final line in section.skip(2)) {
+    if (!line.startsWith('|')) break;
+    final cells = line
+        .split(RegExp(r'(?<!\\)\|'))
+        .map((cell) => cell.trim().replaceAll(r'\|', '|'))
+        .toList();
+    if (cells.length != 5 ||
+        cells.last.isNotEmpty ||
+        int.tryParse(cells[1]) == null ||
+        cells[2].isEmpty ||
+        cells[3].isEmpty) {
+      return {};
+    }
+    steps.add(cells.sublist(1, 4));
+  }
+  if (steps.isEmpty) return {};
+  final setup = lines
+      .take(start)
+      .where((line) => line.startsWith('**Vooraf**'))
+      .firstOrNull;
+  return {
+    if (setup != null)
+      'setup': setup.replaceFirst(RegExp(r'^\*\*Vooraf\*\*\s*[—:-]?\s*'), ''),
+    'steps': steps,
+  };
+}
+
 List<Map<String, Object>> issueSnapshot(
   Iterable<Map<String, dynamic>> issues, {
   required bool acceptance,
@@ -131,6 +181,7 @@ List<Map<String, Object>> issueSnapshot(
       }
     }
     if (row.isEmpty) continue;
+    row.addAll(instructions(body));
     row['number'] = issue['number'] as int;
     row['title'] = issue['title'] as String;
     if (labels.contains('test:apple-login')) row['apple'] = true;

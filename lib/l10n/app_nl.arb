@@ -536,5 +536,17 @@
   "localChanges": "Lokale wijzigingen",
   "@localChanges": {
     "description": "Testinformatie – Lokale wijzigingen"
+  },
+  "testPreparation": "Vooraf",
+  "@testPreparation": {
+    "description": "Testinstructies in de uitklapbare issuelijst – Vooraf"
+  },
+  "testExpectedResult": "Verwacht resultaat",
+  "@testExpectedResult": {
+    "description": "Testinstructies in de uitklapbare issuelijst – Verwacht resultaat"
+  },
+  "testStepsMissing": "Geen teststappen beschikbaar.",
+  "@testStepsMissing": {
+    "description": "Testinstructies in de uitklapbare issuelijst – Geen teststappen beschikbaar."
   }
 }

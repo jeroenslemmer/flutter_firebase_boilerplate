@@ -120,5 +120,8 @@
   "paletteCoral": "Coral",
   "developmentBuild": "Development",
   "acceptanceBuild": "Acceptance",
-  "localChanges": "Local changes"
+  "localChanges": "Local changes",
+  "testPreparation": "Before you start",
+  "testExpectedResult": "Expected result",
+  "testStepsMissing": "No test steps available."
 }

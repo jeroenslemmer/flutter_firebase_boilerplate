@@ -181,7 +181,9 @@ Het [migratieplan](docs/migratie-issues.md) beschrijft de overgang.
 In ontwikkel- en acceptatiebuilds opent **Test** rechtsboven op Welkom,
 Inloggen en Home een dialoog met de open tests voor dit platform en deze testsoort, commit, bouwtijd,
 versie, buildnummer, buildsoort, branch en platform. De gegevens zijn bij
-het bouwen vastgelegd en blijven offline beschikbaar. Ook afgekeurde tests en
+het bouwen vastgelegd en blijven offline beschikbaar. Tik op een issue om de
+voorbereiding en de genummerde handelingen met het verwachte resultaat te
+bekijken. Tik opnieuw om het in te klappen. Ook afgekeurde tests en
 hertests blijven zichtbaar. De testvoorraad begrenst de lijst niet. Zie de
 [buildopties en controles](docs/testing/README.md#testinformatie).
 

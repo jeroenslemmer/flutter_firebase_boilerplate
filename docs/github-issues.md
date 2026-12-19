@@ -71,6 +71,14 @@ eventuele tweede installatie of benodigde rechten.
 | 3 | Herstart en open Kleurenschema opnieuw. | Oceaan is nog geselecteerd. |
 ```
 
+De build leest de regel **Vooraf** en de eerste instructietabel vóór
+`## Teststand`. Gebruik `## Teststappen`, `## Reproductiestappen` of
+`## Onderzoeksstappen` en behoud de kolommen van het voorbeeld.
+Gebruik één regel per stap, een geheel stapnummer en tekst in beide velden.
+Schrijf een verticale streep in een cel als `\|`. De instructies verschijnen
+als platte tekst in de oorspronkelijke taal, ook in een openbare testpreview.
+Neem geen vertrouwelijke informatie op.
+
 - Vervang de voorbeeldtekst en dek elk afgesproken acceptatiecriterium af.
   Beschrijf waar nodig terugnavigatie, annuleren, foutgedrag, herstart en
   herstel van de beginsituatie. Benoem voorwaardelijke stappen per platform.

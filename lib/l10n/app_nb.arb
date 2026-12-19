@@ -117,5 +117,8 @@
   "paletteCoral": "Korall",
   "developmentBuild": "Utvikling",
   "acceptanceBuild": "Godkjenning",
-  "localChanges": "Lokale endringer"
+  "localChanges": "Lokale endringer",
+  "testPreparation": "Forberedelser",
+  "testExpectedResult": "Forventet resultat",
+  "testStepsMissing": "Ingen testtrinn tilgjengelig."
 }

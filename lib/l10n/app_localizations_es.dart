@@ -408,4 +408,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get localChanges => 'Cambios locales';
+
+  @override
+  String get testPreparation => 'Preparación';
+
+  @override
+  String get testExpectedResult => 'Resultado esperado';
+
+  @override
+  String get testStepsMissing => 'No hay pasos de prueba disponibles.';
 }
