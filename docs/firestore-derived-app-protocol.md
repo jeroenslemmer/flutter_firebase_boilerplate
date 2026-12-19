@@ -187,7 +187,7 @@ uitgeschakeld. De volgende velden zijn verplicht:
 | `createdAt` | timestamp | bij create gelijk aan `request.time`, daarna immutable |
 | `lastLogin` | timestamp | bij wijziging gelijk aan `request.time` |
 | `profileComplete` | boolean | door eigenaar wijzigbaar |
-| `language` | string | `nl` of `en` |
+| `language` | string | `da`, `de`, `en`, `fr`, `it`, `nl`, `nb`, `pl`, `pt`, `es`, `sv` |
 | `themeMode` | string | `system`, `light` of `dark` |
 
 Voeg bij een afgeleide app nieuwe collecties als afzonderlijke, geteste

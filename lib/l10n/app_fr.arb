@@ -3,6 +3,7 @@
   "login": "Se connecter",
   "email": "E-mail",
   "password": "Mot de passe",
+  "newAccount": "Nouveau compte",
   "createNewAccount": "Créer un compte",
   "signInWithGoogle": "Se connecter avec Google",
   "googleSignInPreparing": "Préparation de la connexion avec Google…",
@@ -102,5 +103,19 @@
   "invalidEmailActionLink": "Ce lien est invalide ou a expiré. Demandez un nouvel e-mail dans l’application.",
   "openNativeApp": "Se connecter dans l’application",
   "nativeAppReturnHint": "Ouvre l’application sur cet appareil. Si elle ne s’ouvre pas, ouvrez-la manuellement ou connectez-vous ci-dessous dans le navigateur.",
-  "loginInBrowser": "Se connecter sur le web"
+  "loginInBrowser": "Se connecter sur le web",
+  "german": "Allemand",
+  "spanish": "Espagnol",
+  "portuguese": "Portugais",
+  "italian": "Italien",
+  "polish": "Polonais",
+  "swedish": "Suédois",
+  "danish": "Danois",
+  "norwegian": "Norvégien",
+  "colorPalette": "Couleurs",
+  "paletteClassic": "Classique",
+  "paletteOcean": "Océan",
+  "paletteForest": "Forêt",
+  "paletteLavender": "Lavande",
+  "paletteCoral": "Corail"
 }

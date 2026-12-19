@@ -12,6 +12,8 @@
   "@password": {
     "description": "Label voor het wachtwoordveld."
   },
+  "newAccount": "Nieuw account",
+  "@newAccount": {"description": "Knop op het welkomstscherm die het registratieformulier opent."},
   "createNewAccount": "Nieuw account maken",
   "@createNewAccount": {
     "description": "Actie waarmee een gebruiker naar registratie gaat."
@@ -466,5 +468,61 @@
   "loginInBrowser": "Inloggen op web",
   "@loginInBrowser": {
     "description": "Alternatief voor native terugkeer: inloggen in de webapp."
+  },
+  "german": "Duits",
+  "@german": {
+    "description": "Taalnaam in de lijst App-taal voor Duits."
+  },
+  "spanish": "Spaans",
+  "@spanish": {
+    "description": "Taalnaam in de lijst App-taal voor Spaans."
+  },
+  "portuguese": "Portugees",
+  "@portuguese": {
+    "description": "Taalnaam in de lijst App-taal voor Portugees."
+  },
+  "italian": "Italiaans",
+  "@italian": {
+    "description": "Taalnaam in de lijst App-taal voor Italiaans."
+  },
+  "polish": "Pools",
+  "@polish": {
+    "description": "Taalnaam in de lijst App-taal voor Pools."
+  },
+  "swedish": "Zweeds",
+  "@swedish": {
+    "description": "Taalnaam in de lijst App-taal voor Zweeds."
+  },
+  "danish": "Deens",
+  "@danish": {
+    "description": "Taalnaam in de lijst App-taal voor Deens."
+  },
+  "norwegian": "Noors",
+  "@norwegian": {
+    "description": "Taalnaam in de lijst App-taal voor Noors."
+  },
+  "colorPalette": "Kleurenschema",
+  "@colorPalette": {
+    "description": "Kleurkeuze in het instellingenmenu – Kleurenschema"
+  },
+  "paletteClassic": "Klassiek",
+  "@paletteClassic": {
+    "description": "Kleurkeuze in het instellingenmenu – Klassiek"
+  },
+  "paletteOcean": "Oceaan",
+  "@paletteOcean": {
+    "description": "Kleurkeuze in het instellingenmenu – Oceaan"
+  },
+  "paletteForest": "Bos",
+  "@paletteForest": {
+    "description": "Kleurkeuze in het instellingenmenu – Bos"
+  },
+  "paletteLavender": "Lavendel",
+  "@paletteLavender": {
+    "description": "Kleurkeuze in het instellingenmenu – Lavendel"
+  },
+  "paletteCoral": "Koraal",
+  "@paletteCoral": {
+    "description": "Kleurkeuze in het instellingenmenu – Koraal"
   }
 }

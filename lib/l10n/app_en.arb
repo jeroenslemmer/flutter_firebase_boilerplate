@@ -3,6 +3,7 @@
   "login": "Log in",
   "email": "Email",
   "password": "Password",
+  "newAccount": "New account",
   "createNewAccount": "Create a new account",
   "signInWithGoogle": "Sign in with Google",
   "googleSignInPreparing": "Preparing Google sign-in…",
@@ -102,5 +103,19 @@
   "invalidEmailActionLink": "This link is invalid or expired. Request a new email in the app.",
   "openNativeApp": "Sign in to the app",
   "nativeAppReturnHint": "Opens the app on this device. If it does not open, open it manually or sign in below in the browser.",
-  "loginInBrowser": "Sign in on the web"
+  "loginInBrowser": "Sign in on the web",
+  "german": "German",
+  "spanish": "Spanish",
+  "portuguese": "Portuguese",
+  "italian": "Italian",
+  "polish": "Polish",
+  "swedish": "Swedish",
+  "danish": "Danish",
+  "norwegian": "Norwegian",
+  "colorPalette": "Colors",
+  "paletteClassic": "Classic",
+  "paletteOcean": "Ocean",
+  "paletteForest": "Forest",
+  "paletteLavender": "Lavender",
+  "paletteCoral": "Coral"
 }

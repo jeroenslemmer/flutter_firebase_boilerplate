@@ -83,8 +83,7 @@ Nederlandse metadata uit het vertaalbestand indien gewenst. Daarna vertaalt de
 vertaler alleen de berichtwaarden. Voorbeelden zijn `app_de.arb` en
 `app_fr.arb`.
 
-De app ondersteunt een nieuwe taal pas nadat ook de taalkeuze en de toegestane
-taalwaarden in het gebruikersprofiel en de Firestore Rules zijn uitgebreid.
+Controleer bij uitbreiding de taalkeuze in SettingsMenu, de geaccepteerde taalcodes in firestore.rules en de bijbehorende emulatortests. De gebruikersapp leest de ondersteunde talen uit de gegenereerde catalogi. De afzonderlijke beheerapp en de functie voor profielbeheer hebben een eigen taallijst.
 
 ## Verplichte controle
 

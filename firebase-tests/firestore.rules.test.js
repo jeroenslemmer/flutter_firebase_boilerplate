@@ -115,7 +115,7 @@ test('a profile rejects unsupported language and theme values', async () => {
   const db = testEnvironment.authenticatedContext('alice').firestore();
 
   await assertFails(
-    setDoc(doc(db, 'users', 'alice'), validProfile({ language: 'de' })),
+    setDoc(doc(db, 'users', 'alice'), validProfile({ language: 'xx' })),
   );
   await assertFails(
     setDoc(doc(db, 'users', 'alice'), validProfile({ themeMode: 'sepia' })),
@@ -205,4 +205,14 @@ test('French profiles work and clients cannot read or modify admin roles or audi
     await assertFails(setDoc(doc(db, collectionName, 'alice'), {role: 'admin'}));
     await assertFails(getDocs(collection(db, collectionName)));
   }
+});
+
+test('owners can save every supported app language', async () => {
+  const db = testEnvironment.authenticatedContext('alice').firestore();
+  const profile = doc(db, 'users', 'alice');
+  await assertSucceeds(setDoc(profile, validProfile()));
+  for (const language of ['nl', 'en', 'fr', 'de', 'es', 'pt', 'it', 'pl', 'sv', 'da', 'nb']) {
+    await assertSucceeds(updateDoc(profile, { language }));
+  }
+  await assertFails(updateDoc(profile, { language: 'xx' }));
 });

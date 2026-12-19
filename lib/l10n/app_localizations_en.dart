@@ -19,6 +19,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get password => 'Password';
 
   @override
+  String get newAccount => 'New account';
+
+  @override
   String get createNewAccount => 'Create a new account';
 
   @override
@@ -354,4 +357,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginInBrowser => 'Sign in on the web';
+
+  @override
+  String get german => 'German';
+
+  @override
+  String get spanish => 'Spanish';
+
+  @override
+  String get portuguese => 'Portuguese';
+
+  @override
+  String get italian => 'Italian';
+
+  @override
+  String get polish => 'Polish';
+
+  @override
+  String get swedish => 'Swedish';
+
+  @override
+  String get danish => 'Danish';
+
+  @override
+  String get norwegian => 'Norwegian';
+
+  @override
+  String get colorPalette => 'Colors';
+
+  @override
+  String get paletteClassic => 'Classic';
+
+  @override
+  String get paletteOcean => 'Ocean';
+
+  @override
+  String get paletteForest => 'Forest';
+
+  @override
+  String get paletteLavender => 'Lavender';
+
+  @override
+  String get paletteCoral => 'Coral';
 }

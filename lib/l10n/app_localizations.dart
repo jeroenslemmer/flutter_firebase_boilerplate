@@ -5,9 +5,17 @@ import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_da.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_nb.dart';
 import 'app_localizations_nl.dart';
+import 'app_localizations_pl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_sv.dart';
 
 // ignore_for_file: type=lint
 
@@ -92,9 +100,17 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('da'),
+    Locale('de'),
     Locale('en'),
+    Locale('es'),
     Locale('fr'),
+    Locale('it'),
+    Locale('nb'),
     Locale('nl'),
+    Locale('pl'),
+    Locale('pt'),
+    Locale('sv'),
   ];
 
   /// Primaire knop waarmee de gebruiker inlogt.
@@ -114,6 +130,12 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Wachtwoord'**
   String get password;
+
+  /// Knop op het welkomstscherm die het registratieformulier opent.
+  ///
+  /// In nl, this message translates to:
+  /// **'Nieuw account'**
+  String get newAccount;
 
   /// Actie waarmee een gebruiker naar registratie gaat.
   ///
@@ -696,6 +718,90 @@ abstract class AppLocalizations {
   /// In nl, this message translates to:
   /// **'Inloggen op web'**
   String get loginInBrowser;
+
+  /// Taalnaam in de lijst App-taal voor Duits.
+  ///
+  /// In nl, this message translates to:
+  /// **'Duits'**
+  String get german;
+
+  /// Taalnaam in de lijst App-taal voor Spaans.
+  ///
+  /// In nl, this message translates to:
+  /// **'Spaans'**
+  String get spanish;
+
+  /// Taalnaam in de lijst App-taal voor Portugees.
+  ///
+  /// In nl, this message translates to:
+  /// **'Portugees'**
+  String get portuguese;
+
+  /// Taalnaam in de lijst App-taal voor Italiaans.
+  ///
+  /// In nl, this message translates to:
+  /// **'Italiaans'**
+  String get italian;
+
+  /// Taalnaam in de lijst App-taal voor Pools.
+  ///
+  /// In nl, this message translates to:
+  /// **'Pools'**
+  String get polish;
+
+  /// Taalnaam in de lijst App-taal voor Zweeds.
+  ///
+  /// In nl, this message translates to:
+  /// **'Zweeds'**
+  String get swedish;
+
+  /// Taalnaam in de lijst App-taal voor Deens.
+  ///
+  /// In nl, this message translates to:
+  /// **'Deens'**
+  String get danish;
+
+  /// Taalnaam in de lijst App-taal voor Noors.
+  ///
+  /// In nl, this message translates to:
+  /// **'Noors'**
+  String get norwegian;
+
+  /// Kleurkeuze in het instellingenmenu – Kleurenschema
+  ///
+  /// In nl, this message translates to:
+  /// **'Kleurenschema'**
+  String get colorPalette;
+
+  /// Kleurkeuze in het instellingenmenu – Klassiek
+  ///
+  /// In nl, this message translates to:
+  /// **'Klassiek'**
+  String get paletteClassic;
+
+  /// Kleurkeuze in het instellingenmenu – Oceaan
+  ///
+  /// In nl, this message translates to:
+  /// **'Oceaan'**
+  String get paletteOcean;
+
+  /// Kleurkeuze in het instellingenmenu – Bos
+  ///
+  /// In nl, this message translates to:
+  /// **'Bos'**
+  String get paletteForest;
+
+  /// Kleurkeuze in het instellingenmenu – Lavendel
+  ///
+  /// In nl, this message translates to:
+  /// **'Lavendel'**
+  String get paletteLavender;
+
+  /// Kleurkeuze in het instellingenmenu – Koraal
+  ///
+  /// In nl, this message translates to:
+  /// **'Koraal'**
+  String get paletteCoral;
 }
 
 class _AppLocalizationsDelegate
@@ -708,8 +814,19 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'fr', 'nl'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+    'da',
+    'de',
+    'en',
+    'es',
+    'fr',
+    'it',
+    'nb',
+    'nl',
+    'pl',
+    'pt',
+    'sv',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -718,12 +835,28 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'da':
+      return AppLocalizationsDa();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
     case 'fr':
       return AppLocalizationsFr();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'nb':
+      return AppLocalizationsNb();
     case 'nl':
       return AppLocalizationsNl();
+    case 'pl':
+      return AppLocalizationsPl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'sv':
+      return AppLocalizationsSv();
   }
 
   throw FlutterError(
